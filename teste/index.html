@@ -1184,6 +1184,270 @@ html:not(.tema) .cont .btn,html:not(.tema) .cont a.btn{color:var(--tinta)}
 .liga-escada li{flex:1;text-align:center;font-size:20px;padding:6px 0;border-radius:10px;background:var(--soft2);opacity:.5}
 .liga-escada li.ja{opacity:.85}
 .liga-escada li.eu{opacity:1;background:var(--amareloS);outline:2px solid var(--tinta)}
+/* ================= TUTOR COM A CARA DO MENTOR ================= */
+.tsala .chatbox{border:1.5px solid var(--tinta);box-shadow:5px 5px 0 var(--mc)}
+.tsala .chatbox .hd2{background:color-mix(in srgb,var(--mc) 10%,#fff);border-bottom:1.5px solid var(--tinta);padding:12px 16px}
+.tsala .tava-img{width:60px;height:60px;border:2.5px solid var(--tinta);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--mc);transition:transform .3s}
+.tsala .hd2 b{font:800 19px var(--disp);font-stretch:92%}
+.tsala .hd2>div{flex:1}
+.ts-troca{flex:none}
+.tsala .msgs{gap:12px}
+.tsala .mb{position:relative;font-size:15.5px}
+.tsala .mb.a{margin-left:46px;border:1.5px solid}
+.tsala .mb.a::before{content:"";position:absolute;left:-46px;bottom:-2px;width:36px;height:36px;border-radius:50%;border:2px solid var(--tinta);background:#fff 50% 8%/cover no-repeat}
+.ts-ola{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:end;gap:6px;margin:auto 0 0}
+.ts-ola img{width:110px;height:110px;object-fit:cover;object-position:50% 6%}
+.ts-ola-b{background:#fff;border:1.5px solid var(--tinta);border-radius:16px;padding:10px 13px 12px;box-shadow:4px 4px 0 var(--mc);margin-bottom:14px}
+.ts-ola-b b{display:block;font:700 14px var(--mao);color:var(--mc)}
+.ts-ola-b p{font-weight:600;font-size:15.5px;line-height:1.45}
+.tsala .typing{display:inline-flex;align-items:center;gap:2px}
+.tsala .typing i{background:var(--mc)}
+.tsala .typing::after{margin-left:8px;font:700 13.5px var(--mao);color:var(--mc)}
+.tsala .quick button{border-color:color-mix(in srgb,var(--mc) 45%,#fff)}
+.tsala .chatf .btn{background:var(--mc)}
+
+/* Bia: azul do moletom, bolinhas suaves, tudo arredondado */
+.ts-bia .chatbox .msgs{background:#F5F8FF radial-gradient(circle,rgba(47,99,214,.10) 2px,transparent 2.5px) 0 0/22px 22px}
+.ts-bia .mb{border-radius:20px}
+.ts-bia .mb.a{background:#FFFFFF;border-color:#B9CCF5;border-bottom-left-radius:6px}
+.ts-bia .mb.u{background:#2F63D6;border-bottom-right-radius:6px}
+.ts-bia .mb.a::before{background-image:url(mentores/bia-feliz.webp)}
+.ts-bia .typing::after{content:"Bia está digitando… 💙"}
+.ts-bia .quick button{border-radius:999px;background:#EEF3FF}
+
+/* Rafa: papel quadriculado de engenharia, mostarda e xadrez, cantos retos */
+.ts-rafa .chatbox .msgs{background-color:#FFFDF5;background-image:linear-gradient(rgba(33,72,192,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(33,72,192,.09) 1px,transparent 1px);background-size:20px 20px}
+.ts-rafa .mb{border-radius:6px}
+.ts-rafa .mb.a{background:#FFF4CC;border-color:#E2BE3A}
+.ts-rafa .mb.u{background:#1E2F6B}
+.ts-rafa .mb.a::before{border-radius:8px;background-image:url(mentores/rafa-feliz.webp)}
+.ts-rafa .typing::after{content:"Rafa está calculando…"}
+.ts-rafa .quick button{border-radius:8px;background:#FFFBEA}
+
+/* Prof.ª Marta: folha pautada com margem vermelha, vinho e creme */
+.ts-marta .chatbox .msgs{background-color:#FFFDF8;background-image:linear-gradient(90deg,transparent 30px,rgba(214,70,90,.45) 30px,rgba(214,70,90,.45) 31.5px,transparent 31.5px),repeating-linear-gradient(transparent 0 27px,rgba(70,110,180,.18) 27px 28px)}
+.ts-marta .mb{border-radius:12px}
+.ts-marta .mb.a{background:#FBF1EC;border-color:#D7AAB5;border-left:4px solid #8E1B35}
+.ts-marta .mb.u{background:#8E1B35}
+.ts-marta .mb.a::before{background-image:url(mentores/marta-normal.webp)}
+.ts-marta .typing::after{content:"A professora está corrigindo…"}
+.ts-marta .quick button{border-radius:10px;background:#FBF3EE}
+.ts-marta .hd2 b::after{content:" ✎";color:#8E1B35}
+@media (max-width:700px){
+  .tsala .top p{display:none}
+  .tsala .quick{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tsala .quick button{flex:none;white-space:nowrap}
+  .tsala .hd2 .small{font-size:12.5px}
+}
+
+/* fontes de cada mentor */
+@font-face{font-family:"Baloo 2";src:url(fonts/baloo-500.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Baloo 2";src:url(fonts/baloo-700.woff2) format("woff2");font-weight:700 800;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/grotesk-400.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/grotesk-700.woff2) format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Libre Baskerville";src:url(fonts/bask-400.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Libre Baskerville";src:url(fonts/bask-700.woff2) format("woff2");font-weight:600 800;font-display:swap}
+.ts-bia{--mf:"Baloo 2",var(--body);--mfs:16.5px;--mlh:1.45}
+.ts-rafa{--mf:"Space Grotesk",var(--body);--mfs:15.5px;--mlh:1.5}
+.ts-marta{--mf:"Libre Baskerville",Georgia,serif;--mfs:14.5px;--mlh:1.7}
+.tsala .hd2 b{font-family:var(--mf);font-stretch:normal;font-size:19px;white-space:nowrap}
+.tsala .mb.a{font-family:var(--mf);font-size:var(--mfs);line-height:var(--mlh)}
+
+/* palco de boas-vindas */
+.ts-palco{margin:auto 0;display:grid;gap:16px;padding:4px 0}
+.ts-cena{display:grid;grid-template-columns:minmax(140px,43%) minmax(0,1fr);align-items:end;gap:4px;border-bottom:2px solid var(--tinta)}
+.ts-fig{width:100%;max-width:230px;aspect-ratio:1;object-fit:contain;object-position:50% 100%;animation:gbMentorEntra .6s cubic-bezier(.2,.8,.2,1) both,gbRespira 4.6s ease-in-out .6s infinite;transform-origin:50% 100%}
+.ts-bal{position:relative;align-self:center;margin-bottom:26%;background:#fff;border:2px solid var(--tinta);border-radius:20px;padding:12px 16px 14px;box-shadow:5px 5px 0 var(--mc);animation:gbSobe .45s cubic-bezier(.2,.8,.2,1) .15s both}
+.ts-bal::before{content:"";position:absolute;left:-10px;bottom:24px;width:18px;height:18px;background:#fff;border-left:2px solid var(--tinta);border-bottom:2px solid var(--tinta);transform:rotate(45deg)}
+.ts-nome{display:block;font:700 15px var(--mao);color:var(--mc)}
+.ts-l1{font:800 clamp(20px,5vw,26px)/1.2 var(--mf);color:var(--tinta);min-height:1.2em}
+.ts-l2{margin-top:6px;font:500 15.5px/1.45 var(--mf);color:#3E434F;transition:opacity .35s}
+.ts-l2.esconde{opacity:0}
+.ts-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ts-card{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:1.5px solid var(--tinta);border-radius:14px;padding:12px;box-shadow:3px 3px 0 var(--mc);animation:gbSobe .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.35s + var(--i)*.07s);transition:transform .12s,box-shadow .12s}
+.ts-card:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--mc)}
+.ts-card:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--mc)}
+.ts-card span{font-size:24px;flex:none}
+.ts-card b{font:700 14.5px/1.3 var(--mf)}
+.ts-rafa .ts-card,.ts-rafa .ts-bal{border-radius:8px}
+.ts-marta .ts-bal{border-left:6px solid #8E1B35}
+.tsala .msgs:has(.ts-palco)~.quick{display:none}
+@media (min-width:860px){.ts-fig{max-width:260px}.ts-cards{grid-template-columns:repeat(4,1fr)}.ts-card{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){.ts-fig,.ts-bal,.ts-card{animation:none}}
+
+/* cenário desenhado de cada mentor */
+.ts-bia .chatbox .msgs{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='none' stroke='%232F63D6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' opacity='.22'%3E%0A%3Cpath d='M28 52c0-10 14-12 15-1 1-11 15-9 15 1 0 12-15 19-15 25 0-6-15-13-15-25z'/%3E%0A%3Cpath d='M196 34l4 10 10 4-10 4-4 10-4-10-10-4 10-4z'/%3E%0A%3Ccircle cx='70' cy='190' r='6'/%3E%3Ccircle cx='82' cy='182' r='6'/%3E%3Ccircle cx='84' cy='196' r='6'/%3E%3Ccircle cx='72' cy='204' r='6'/%3E%3Ccircle cx='62' cy='196' r='6'/%3E%3Ccircle cx='73' cy='193' r='3' fill='%232F63D6'/%3E%0A%3Cpath d='M150 210q10-9 20 0t20 0t20 0' stroke='%23E8C93A' stroke-width='7' opacity='.9'/%3E%0A%3Cpath d='M120 110c0-6 8-7 9-1 1-6 9-5 9 1 0 7-9 11-9 15 0-4-9-8-9-15z'/%3E%0A%3Cpath d='M222 140l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%0A%3C/svg%3E"),radial-gradient(circle,rgba(47,99,214,.10) 2px,transparent 2.5px);background-size:260px 260px,22px 22px;background-color:#F5F8FF}
+.ts-rafa .chatbox .msgs{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='%231E2F6B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' opacity='.2'%3E%0A%3Crect x='20' y='30' width='90' height='18' rx='2'/%3E%3Cpath d='M30 30v7M40 30v5M50 30v7M60 30v5M70 30v7M80 30v5M90 30v7M100 30v5'/%3E%0A%3Cpath d='M190 40l50 0-50 50z'/%3E%3Cpath d='M200 50l24 0-24 24z'/%3E%0A%3Ctext x='40' y='150' font-family='Georgia,serif' font-size='30' fill='%231E2F6B' stroke='none'%3E%CF%80%3C/text%3E%0A%3Ctext x='150' y='160' font-family='Georgia,serif' font-size='24' fill='%231E2F6B' stroke='none'%3Ex%C2%B2%2By%C2%B2%3C/text%3E%0A%3Ctext x='210' y='230' font-family='Georgia,serif' font-size='28' fill='%231E2F6B' stroke='none'%3E%E2%88%9A%3C/text%3E%0A%3Ccircle cx='80' cy='230' r='16'/%3E%3Cpath d='M80 206v8M80 246v8M56 230h8M96 230h8M63 213l6 6M91 241l6 6M97 213l-6 6M69 241l-6 6'/%3E%3Ccircle cx='80' cy='230' r='5'/%3E%0A%3Cpath d='M130 90l60 -16' stroke='%23D99A00' stroke-width='5'/%3E%3Cpath d='M190 74l8 -2-6 6z' fill='%231E2F6B'/%3E%0A%3C/svg%3E"),linear-gradient(rgba(33,72,192,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(33,72,192,.09) 1px,transparent 1px);background-size:280px 280px,20px 20px,20px 20px;background-color:#FFFDF5}
+.ts-marta .chatbox .msgs{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='%238E1B35' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' opacity='.2'%3E%0A%3Cpath d='M70 70c-14-10-34 0-30 22 3 18 18 30 30 24 12 6 27-6 30-24 4-22-16-32-30-22z'/%3E%3Cpath d='M70 70c0-8 3-14 9-17'/%3E%3Cpath d='M73 60c8-6 16-4 18 1-8 4-14 3-18-1z'/%3E%0A%3Ctext x='180' y='80' font-family='Georgia,serif' font-weight='bold' font-size='34' fill='%23C2223B' stroke='none'%3EA%2B%3C/text%3E%0A%3Crect x='40' y='200' width='56' height='12' rx='6' transform='rotate(-18 68 206)'/%3E%0A%3Cpath d='M170 190l14 16 30-36' stroke='%23C2223B' stroke-width='4'/%3E%0A%3Cpath d='M150 130h70M150 140h50' stroke-width='1.6'/%3E%0A%3Ccircle cx='236' cy='236' r='9'/%3E%3Ccircle cx='262' cy='236' r='9'/%3E%3Cpath d='M245 236h8'/%3E%0A%3C/svg%3E"),linear-gradient(90deg,transparent 30px,rgba(214,70,90,.45) 30px,rgba(214,70,90,.45) 31.5px,transparent 31.5px),repeating-linear-gradient(transparent 0 27px,rgba(70,110,180,.18) 27px 28px);background-size:280px 280px,auto,auto;background-color:#FFFDF8}
+
+/* mais vivo: rosto muda com a resposta, mensagens entram animadas */
+.tsala .mb.a::before{background-image:var(--av)}
+.tsala .mb.novo{animation:tsEntra .38s cubic-bezier(.3,1.4,.5,1) both}
+.tsala .mb.u.novo{transform-origin:100% 100%}.tsala .mb.a.novo{transform-origin:0 100%}
+@keyframes tsEntra{from{opacity:0;transform:scale(.85) translateY(10px)}}
+.tsala .mb.a.novo::before{animation:gbPula .5s cubic-bezier(.3,1.6,.5,1) .15s both}
+.tsala .hd2 .tava-img.pula{animation:gbPula .55s cubic-bezier(.3,1.6,.5,1)}
+@media (prefers-reduced-motion:reduce){.tsala .mb.novo,.tsala .mb.a.novo::before,.tsala .hd2 .tava-img.pula{animation:none}}
+
+/* respostas estruturadas */
+.tsala .mb.a{white-space:normal}
+.tsala .mb.a p+p{margin-top:8px}
+.tsala .mb.a .ts-h{font-weight:800;margin-top:10px}
+.ts-passos{list-style:none;margin:8px 0;padding:0;display:grid;gap:7px}
+.ts-passos li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start}
+.ts-passos li>span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 12.5px var(--body);color:#fff;background:var(--mc)}
+.ts-rafa .ts-passos li>span{border-radius:6px}
+.ts-marta .ts-passos li>span{background:none;color:#8E1B35;border:2px solid #8E1B35}
+.ts-lista{margin:6px 0;padding-left:20px;display:grid;gap:4px}
+.ts-bia .ts-lista li::marker{content:"♡  ";color:#2F63D6}
+.ts-rafa .ts-lista li::marker{content:"▸  ";color:#D99A00}
+.ts-marta .ts-lista li::marker{content:"—  ";color:#8E1B35}
+.ts-macete{margin-top:10px;border-radius:12px;padding:9px 12px;background:#fff;border:1.5px dashed var(--mc)}
+.ts-rafa .ts-macete{background:#1E2F6B;color:#fff;border:0;border-radius:8px}
+.ts-rafa .ts-macete b{color:#FFDD3C}
+.ts-macete b{font-size:14px}.ts-macete p{margin-top:2px}
+.ts-tarefa{margin-top:10px;border-radius:10px;padding:10px 12px 12px;background:#fff;border:1.5px solid #8E1B35;box-shadow:3px 3px 0 #8E1B35;display:grid;gap:4px;justify-items:start;transform:rotate(-.6deg)}
+.ts-tarefa b{font:700 15px var(--mao);color:#8E1B35}
+.ts-tarefa .btn{margin-top:6px;background:#8E1B35;font-family:var(--body);font-size:13.5px}
+.ts-bia .ts-tarefa,.ts-rafa .ts-tarefa{border-color:var(--mc);box-shadow:3px 3px 0 var(--mc);transform:none}
+.ts-bia .ts-tarefa b,.ts-rafa .ts-tarefa b{color:var(--mc)}.ts-bia .ts-tarefa .btn,.ts-rafa .ts-tarefa .btn{background:var(--mc)}
+.ts-anima{font:700 17px var(--mao)!important;color:#2F63D6}
+.ts-reage{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 0 46px;animation:gbSobe .35s ease .2s both}
+.ts-reage button{border:1.5px solid var(--mc);background:#fff;color:var(--tinta);border-radius:999px;padding:6px 12px;font:700 13px var(--mf)}
+.ts-rafa .ts-reage button{border-radius:6px}
+.ts-reage button:active{transform:scale(.96)}
+
+/* digitando com a cara de cada um */
+.ts-bia .typing i{width:auto;height:auto;background:none;font-style:normal;font-size:11px;animation:bater 1s ease-in-out infinite}
+.ts-bia .typing i::before{content:"💙"}
+.ts-bia .typing i:nth-child(2){animation-delay:.15s}.ts-bia .typing i:nth-child(3){animation-delay:.3s}
+@keyframes bater{50%{transform:scale(1.35) translateY(-2px)}}
+.ts-rafa .typing i{border-radius:2px;animation:girar 1.1s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+.ts-marta .typing i{display:none}
+.ts-marta .typing::before{content:"✎";font-size:16px;color:#8E1B35;display:inline-block;animation:escrever 1s ease-in-out infinite}
+@keyframes escrever{0%,100%{transform:translateX(0) rotate(-8deg)}50%{transform:translateX(10px) rotate(6deg)}}
+.tsala .msgs:has(.ts-reage)~.quick{display:none}
+
+/* relação no topo */
+.ts-laco{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:3px;font-weight:700;color:var(--ink2)}
+.ts-on{display:inline-flex;align-items:center;gap:5px;color:var(--verde)}
+.ts-on i{width:8px;height:8px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 0 rgba(21,137,90,.5);animation:onl 2s infinite}
+@keyframes onl{70%{box-shadow:0 0 0 6px rgba(21,137,90,0)}100%{box-shadow:0 0 0 0 rgba(21,137,90,0)}}
+/* ouvir */
+.tsala .mb.a{padding-right:38px}
+.ts-ouvir{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--mc) 40%,#fff);background:#fff;font-size:13px;display:grid;place-items:center;opacity:.8}
+.ts-ouvir.on{opacity:1;border-color:var(--mc);animation:bater 1s ease-in-out infinite}
+/* vídeo como cartão */
+.tsala .mb a.vl{display:flex;align-items:center;gap:10px;margin-top:8px;padding:9px 12px;border-radius:12px;background:#fff;border:1.5px solid var(--tinta);color:var(--tinta);text-decoration:none;font-weight:700;font-family:var(--body);font-size:14px;box-shadow:3px 3px 0 var(--mc)}
+/* figurinha */
+.ts-fig-pop{position:fixed;right:12px;bottom:110px;z-index:9400;display:flex;align-items:center;gap:8px;pointer-events:none;animation:figIn 2.4s cubic-bezier(.3,1.4,.5,1) forwards}
+.ts-fig-pop img{width:120px;height:120px;object-fit:cover;object-position:50% 8%;border-radius:50%;border:3px solid var(--tinta);background:#fff;box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
+.ts-fig-pop b{order:-1;font:700 20px var(--mao);background:#fff;border:2px solid var(--tinta);border-radius:14px;padding:6px 12px;box-shadow:3px 3px 0 var(--amarelo);transform:rotate(-4deg)}
+@keyframes figIn{0%{transform:translateX(160px) rotate(12deg);opacity:0}14%{transform:none;opacity:1}82%{transform:none;opacity:1}100%{transform:translateX(160px) rotate(12deg);opacity:0}}
+/* chat mais alto no celular */
+@media (max-width:700px){.tsala .chatbox{height:calc(100dvh - 210px);min-height:440px}.tsala .top{margin-bottom:8px}}
+.ts-troca .tt-s{display:none;font-size:18px}
+@media (max-width:700px){
+  .ts-troca{width:40px;height:40px;padding:0;border-radius:50%}
+  .ts-troca .tt-l{display:none}.ts-troca .tt-s{display:inline}
+  .ts-laco{gap:2px 10px;font-size:12px}
+  .tsala .hd2 .small{line-height:1.35}
+  .tsala .tava-img{width:54px;height:54px}
+}
+
+/* ---------- ficha do mentor ---------- */
+#modal:has(.ficha){z-index:9500;padding:12px}
+#modal .card:has(.ficha){max-width:540px;padding:0;text-align:left;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:18px}
+.ficha{position:relative;color:var(--tinta);font-size:14px;line-height:1.45}
+.fc-x{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:16px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.fc-cab{display:flex;gap:14px;align-items:center;padding:20px 52px 16px 18px;background:linear-gradient(135deg,color-mix(in srgb,var(--mc) 18%,#fff),#fff);border-bottom:3px solid var(--mc)}
+.fc-cab img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:top;background:color-mix(in srgb,var(--mc) 25%,#fff);border:3px solid var(--mc);flex:none}
+.fc-cab h3{margin:0;font-size:22px;line-height:1.1}
+.fc-cab p{margin:4px 0 0;font-size:13px}
+.fc-mini{color:#5b6170}
+.fc-abas{display:flex;gap:6px;padding:10px 14px 0;position:sticky;top:0;background:#fff;z-index:1;border-bottom:1px solid #e3e6ec}
+.fc-abas button{flex:1;padding:10px 8px;border:0;background:none;font:inherit;font-weight:700;color:#5b6170;border-bottom:3px solid transparent;cursor:pointer}
+.fc-abas button[aria-selected=true]{color:var(--tinta);border-bottom-color:var(--mc)}
+.fc-corpo{padding:6px 18px 12px}
+.fc-corpo h4{margin:20px 0 8px;font-size:15px;color:var(--mc);border-bottom:1px solid color-mix(in srgb,var(--mc) 30%,#fff);padding-bottom:4px}
+.fc-dados{margin:14px 0 0;display:grid;gap:6px}
+.fc-dados div{display:grid;grid-template-columns:96px 1fr;gap:8px}
+.fc-dados dt{color:#5b6170;font-size:12.5px}
+.fc-dados dd{margin:0;font-weight:600}
+.fc-tl{list-style:none;margin:0;padding:0 0 0 12px;border-left:2px solid color-mix(in srgb,var(--mc) 35%,#fff)}
+.fc-tl li{position:relative;margin:0 0 10px;display:grid;gap:1px}
+.fc-tl li::before{content:"";position:absolute;left:-18px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--mc)}
+.fc-tl span{font-size:12px;color:#5b6170}
+.fc-tl small{display:block;color:#5b6170}
+.fc-conq{margin:0;padding:0;list-style:none}
+.fc-conq li{padding:4px 0 4px 26px;position:relative}
+.fc-conq li::before{content:"🏅";position:absolute;left:0}
+.fc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.fc-chips span{padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--mc) 12%,#fff);font-size:13px;font-weight:600}
+.fc-porque{margin:20px 0 4px;padding:14px 16px;border-left:4px solid var(--mc);background:color-mix(in srgb,var(--mc) 7%,#fff);font-size:16px;font-style:italic}
+.fc-porque small{display:block;font-style:normal;font-size:12px;color:#5b6170;margin-bottom:4px}
+.fc-esc{margin:-4px 0 8px;font-size:12.5px;color:#5b6170}
+.fc-tab-w{overflow-x:auto}
+.fc-tab{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.fc-tab th{font-size:11.5px;color:#5b6170;font-weight:600;padding:5px 3px;border-bottom:2px solid var(--tinta)}
+.fc-tab th:first-child,.fc-tab td:first-child{text-align:left;padding-left:0}
+.fc-tab td{text-align:center;padding:5px 3px;border-bottom:1px solid #eceef2}
+.fc-tab td.m{font-weight:800;background:color-mix(in srgb,var(--mc) 8%,#fff)}
+.fc-tab .dez,.fc-lista .dez{color:#137a3a;font-weight:800}
+.fc-tab .baixa{color:#b4561f}
+.fc-mg{display:flex;align-items:center;justify-content:space-between;margin:12px 0 0;padding:12px 16px;border:2px solid var(--tinta);border-radius:12px}
+.fc-mg small{display:block;font-size:12px;color:#5b6170}
+.fc-mg b{font-size:34px;line-height:1}
+.fc-carimbo{transform:rotate(-8deg);border:3px double #b3261e;color:#b3261e;font-weight:900;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:6px;font-size:15px;opacity:.85}
+.fc-enem{display:grid;gap:12px}
+.fc-enem section{border:1px solid #e3e6ec;border-radius:12px;padding:10px 12px}
+.fc-ano{margin:0 0 6px;font-weight:800;font-size:16px}
+.fc-ano small{font-weight:600;font-size:12px;color:#5b6170;margin-left:6px}
+.fc-areas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center}
+.fc-areas li{background:#f4f6f9;border-radius:8px;padding:6px 2px}
+.fc-areas span{display:block;font-size:10.5px;color:#5b6170}
+.fc-areas b{font-size:16px;font-variant-numeric:tabular-nums}
+.fc-areas .red{background:color-mix(in srgb,var(--mc) 15%,#fff)}
+.fc-comp{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:6px 0 0;font-size:10.5px;color:#5b6170;text-align:center}
+.fc-comp i{display:block;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--mc) var(--p),#e3e6ec var(--p));margin-bottom:2px}
+.fc-media{margin:8px 0 0;font-weight:700}
+.fc-media em{font-style:normal;color:#137a3a;margin-left:4px}
+.fc-lista{list-style:none;margin:0;padding:0}
+.fc-lista li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #e3e6ec}
+.fc-lista b{font-variant-numeric:tabular-nums}
+.fc-ass{margin:22px 0 4px;text-align:center}
+.fc-ass p{margin:0 0 14px;font-size:15px;font-style:italic}
+.fc-ass span{display:inline-block;min-width:200px;padding-top:4px;border-top:1px solid var(--tinta);font-family:"Libre Baskerville",Georgia,serif;font-style:italic;font-size:13px}
+.fc-rod{margin:0;padding:10px 18px 16px;font-size:11.5px;color:#8a909c;text-align:center}
+/* Marta: papel antigo */
+.fc-marta,.fc-marta .fc-abas{background:#F6EEDA}
+.fc-marta{font-family:"Libre Baskerville",Georgia,serif}
+.fc-marta .fc-cab{background:linear-gradient(135deg,#efdcc0,#F6EEDA)}
+.fc-marta .fc-tab td{border-bottom-color:#e4d6b6}
+.fc-marta .fc-areas li,.fc-marta .fc-enem section{background:#fbf6ea}
+.fc-marta .fc-abas{border-bottom-color:#e4d6b6}
+#modal .card:has(.fc-marta){background:#F6EEDA}
+/* ganchos */
+.tava-btn{position:relative;border:0;background:none;padding:0;cursor:pointer;flex:none;border-radius:50%}
+.tava-cv{position:absolute;right:-4px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.gbMent-ac{display:flex;flex-wrap:wrap;gap:6px}
+.gbO-fichas{margin:14px 0 0;text-align:center;font-size:14px}
+.gbO-fichas button{margin:4px 3px 0;padding:6px 12px;border-radius:99px;border:2px solid var(--mc);background:#fff;color:var(--tinta);font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.fc-corpo{animation:fcIn .25s ease}@keyframes fcIn{from{opacity:0;transform:translateY(6px)}}}
+/* ---------- professores e aulas recomendadas ---------- */
+.vid.pv{grid-template-columns:auto minmax(0,1fr)}
+.pv-th{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none;background:#e3e6ec}
+.pv-voto{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px dashed #e3e6ec}
+.pv-voto .btn{padding:4px 10px}
+.pf-cab h2{margin:0 0 6px}
+.pf-m h3{margin:0 0 8px}
+.pf-p{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #eceef2}
+.pf-p:first-of-type{border-top:0}
+.pf-p > div{display:grid}
+.pf-nota{margin:14px 4px}
+@media (max-width:520px){.pv-th{width:96px}}
+.vr-th{width:88px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none;background:#e3e6ec}
 
 .loginc{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .loginc>div{flex:1 1 260px}.loginc p{margin-top:4px;color:var(--ink2)}
@@ -4477,7 +4741,7 @@ function vidHTML(ass, mat, titulo) {
     <button class="btn ghost sm" data-act="treinarAss" data-m="${esc(mat)}" data-a="${esc(ass)}">Treinar ${esc(ass.length > 26 ? "este assunto" : ass)}</button>
     ${(() => { const o = cur[1] || (cur.length ? busca : null); return o ? `<a class="btn ghost sm" href="${esc(o.u)}" target="_blank" rel="noopener" data-act="vid" data-k="${esc(o.k)}">${cur[1] ? "Outra aula" : "Mais aulas dele"}</a>` : ""; })()}</div></div>`;
 }
-const vRow = v => `<a class="vrow" href="${esc(v.u)}" target="_blank" rel="noopener" data-act="vid" data-k="${esc(v.k)}"><span class="pl">${PLAY}</span><span><b style="display:block;font-size:14px;line-height:1.3">${esc(v.t)}</b><span class="small mute">${esc(v.c)}</span></span>${S.vistos[v.k] ? '<span class="seen">Assistido</span>' : ""}</a>`;
+const vRow = v => `<a class="vrow" href="${esc(v.u)}" target="_blank" rel="noopener" data-act="vid" data-k="${esc(v.k)}">${v.yt ? `<img class="vr-th" src="https://i.ytimg.com/vi/${esc(v.yt)}/mqdefault.jpg" alt="" loading="lazy" data-yt="${esc(v.yt)}">` : `<span class="pl">${PLAY}</span>`}<span><b style="display:block;font-size:14px;line-height:1.3">${esc(v.t)}</b><span class="small mute">${esc(v.c)}</span></span>${S.vistos[v.k] ? '<span class="seen">Assistido</span>' : ""}</a>`;
 
 /* ================= domínio ================= */
 const respScore = r => !r ? null : !r.ok ? 0 : r.cdf === "c" ? 1 : r.cdf === "d" ? .6 : r.cdf === "f" ? .3 : .85;
@@ -4681,7 +4945,7 @@ function discDetalhe(m) {
         <span class="bar dbar" style="--dcol:${AREAS[a].cor}"><i style="width:${ds ? domPct(ds) : 0}%"></i></span></div>`;
     }).join("")}</div></section>
   <aside class="stack">
-    <section class="card"><h3 style="margin-bottom:10px">Aulas do Pedro Assaad</h3><div class="vlist">${ASSUNTOS[m].flatMap(s => videosDe(s, m).cur).filter((v, i, arr) => arr.findIndex(x => x.k === v.k) === i).slice(0, 8).map(vRow).join("") || `<p class="small mute">O Pedro Assaad ainda não tem aula gratuita específica dessa matéria. O botão “Aula” de cada assunto busca no canal dele.</p>`}</div></section>
+    <section class="card"><h3 style="margin-bottom:10px">Aulas recomendadas</h3><div class="vlist">${ASSUNTOS[m].flatMap(s => videosDe(s, m).cur).filter((v, i, arr) => arr.findIndex(x => x.k === v.k) === i).slice(0, 8).map(vRow).join("") || `<p class="small mute">O Pedro Assaad ainda não tem aula gratuita específica dessa matéria. O botão “Aula” de cada assunto busca no canal dele.</p>`}</div></section>
     ${mats.length ? `<section class="card"><h3 style="margin-bottom:10px">Resumos</h3><div class="stack">${mats.map(x => `<a class="row" href="#materiais" data-act="matIr" data-q="${esc(x.t)}" style="text-decoration:none;color:inherit;gap:10px"><span class="sicon" style="width:36px;height:36px;font-size:18px;background:var(--soft2)">${I("book")}</span><span style="flex:1"><b style="font-size:14.5px">${esc(x.t)}</b></span></a>`).join("")}</div></section>` : ""}
   </aside></div>`;
 }
@@ -4774,7 +5038,7 @@ Aulas do professor Pedro Assaad que você pode recomendar (use SOMENTE estes có
 ${vmap.map((v, i) => `V${i + 1}: ${v.t} (${v.c}) sobre ${v.mat} / ${v.ass}`).join("\n") || "nenhum"}
 Regras: responda em até 170 palavras, texto simples com listas curtas de hífen quando ajudar, sem negrito nem títulos.`;
 }
-const TQUICK = () => { const f = fracos(1)[0]; return ["Monta meu estudo de hoje", f ? `Explica do zero: ${f.a}` : "Por onde eu começo?", "Me faz 3 perguntas de revisão", "Que vídeo eu assisto agora?"]; };
+let TQUICK = () => { const f = fracos(1)[0]; return ["Monta meu estudo de hoje", f ? `Explica do zero: ${f.a}` : "Por onde eu começo?", "Me faz 3 perguntas de revisão", "Que vídeo eu assisto agora?"]; };
 function renderTxt(m) {
   let h = esc(m.content || "");
   if (m.vmap) h = h.replace(/\[V(\d+)\]/g, (x, n) => { const v = m.vmap[+n - 1]; return v ? `<a class="vl" href="${esc(v.u)}" target="_blank" rel="noopener" data-act="vid" data-k="${esc(v.k)}">▶ ${esc(v.t)}</a>` : x; });
@@ -4785,9 +5049,9 @@ function vTutor() {
   const c = U.tchat, msgs = S.tutor, fr = fracos(4), vm = vmapDe(fr).slice(0, 4);
   return `<div class="top"><div><h1>Tutor IA</h1><p>Tira dúvida de qualquer matéria, monta o estudo do dia e indica o vídeo certo. Ele sabe o seu nível em cada assunto.</p></div>${msgs.length ? `<button class="btn ghost sm" data-act="tLimpar">${I("x")} Nova conversa</button>` : ""}</div>
   <div class="chat"><section class="card chatbox">
-    <div class="hd2">${tutorAva()}<div><b>${esc(tutorNome())}</b><span class="small mute" style="display:block">Feito com Gemini · não estuda por você, estuda com você</span></div></div>
+    <div class="hd2">${tutorAva()}<div><b>${esc(tutorNome())}</b><span class="small mute" style="display:block">${esc(tutorSub())}</span></div>${tutorTroca()}</div>
     <div class="msgs" id="msgs">${msgs.length ? msgs.map((m, i) => `<div class="mb ${m.role === "user" ? "u" : "a"}" ${i === msgs.length - 1 && m.role === "assistant" ? 'id="mbLast"' : ""}>${m.role === "user" ? esc(m.content) : m.content ? renderTxt(m) : '<span class="typing"><i></i><i></i><i></i></span>'}</div>`).join("")
-      : `<div class="hello"><span class="tava">${I("spark")}</span><h2>Oi, ${esc(S.nome || "estudante")}!</h2><p class="mute" style="margin-top:6px">Pergunta qualquer coisa. Se quiser um começo, toca numa das sugestões aqui embaixo.</p></div>`}</div>
+      : `${tutorOla()}`}</div>
     ${c.err ? `<p class="err" style="padding:0 18px 8px">${esc(c.err)}</p>` : ""}
     <div class="quick">${TQUICK().map(t => `<button data-act="tQ" data-t="${esc(t)}" ${c.busy ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>
     <form class="chatf" data-form="tg"><input type="text" name="t" placeholder="Escreva sua dúvida" maxlength="600" autocomplete="off" aria-label="Sua dúvida" ${c.busy ? "disabled" : ""}><button class="btn" type="submit" ${c.busy ? "disabled" : ""} aria-label="Enviar">${I("send")}</button></form>
@@ -6358,21 +6622,21 @@ document.addEventListener("click", e => { const s = e.target.closest && e.target
 
 /* ================= ENTRADA: abertura, login, mentores e boas-vindas ================= */
 const MENTORES = {
-  bia: { nome: "Bia", papel: "A parceira", desc: "Veterana de Psicologia, passou na segunda tentativa. Paciente e acolhedora.", cor: "#2F63D6", amostra: "Calma, eu também travava nisso. Bora juntos?" },
-  rafa: { nome: "Rafa", papel: "O equilibrado", desc: "Estudante de Engenharia. Claro, prático e sem enfeite.", cor: "#D99A00", amostra: "Esse tipo de questão cai todo ano. O caminho é este." },
+  bia: { nome: "Bia", papel: "A parceira", desc: "Veterana de Psicologia, passou na segunda tentativa. Acolhe, mas não deixa você parar.", cor: "#2F63D6", amostra: "Errar faz parte. Agora bora: tenta essa aqui, olha só." },
+  rafa: { nome: "Rafa", papel: "O gente boa", desc: "22 anos, estudante de Engenharia. O cara mais gente boa da turma.", cor: "#D99A00", amostra: "Suave, bora fazer esse cálculo juntos aqui." },
   marta: { nome: "Prof.ª Marta", papel: "A rígida", desc: "Trinta anos de cursinho. Firme, exigente e acredita em você.", cor: "#8E1B35", amostra: "Sem enrolação. Você vai passar, mas vai suar pra isso." },
 };
 const M_IDS = ["bia", "rafa", "marta"], M_EXP = ["normal", "feliz", "pensativo", "orgulhoso", "alerta"];
 const mImg = (m, e) => `mentores/${m}-${e || "normal"}.webp`;
 const mentorAtual = () => MENTORES[S.mentor] ? S.mentor : null;
 const FALAS = {
-  escolheu: { bia: "Ebaa! Vou estar com você em cada passo 💙", rafa: "Fechou. Vamos direto ao que importa.", marta: "Boa escolha. Comigo é disciplina, e você vai chegar lá." },
-  nome: { bia: "Primeiro, me conta: como você gosta de ser chamado?", rafa: "Pra começar: qual é o seu nome?", marta: "Sem enrolação: seu nome, por favor." },
-  curso: { bia: "Prazer, {n}! Qual curso faz seu coração bater mais forte?", rafa: "Beleza, {n}. Qual curso você quer? Assim eu sei a nota que você precisa.", marta: "Muito bem, {n}. Qual é o objetivo? Quero saber exatamente aonde vamos." },
-  data: { bia: "Quando é a sua prova? Assim eu organizo tudo com calma.", rafa: "Data da prova. Com ela eu calculo quanto tempo a gente tem.", marta: "Data da prova. Cada dia até lá conta." },
-  tempo: { bia: "Quanto tempo por dia dá pra estudar? Um pouquinho todo dia já faz diferença!", rafa: "Quanto tempo por dia você consegue, de verdade?", marta: "Quanto tempo por dia você vai dedicar? Seja honesto, porque eu vou cobrar." },
-  dific: { bia: "Em quais matérias você sente mais dificuldade? Pode marcar sem vergonha, viu?", rafa: "Onde você mais trava? Marca as matérias.", marta: "Agora os pontos fracos. Todos eles. É por aí que a gente começa." },
-  fim: { bia: "Tudo pronto, {n}! Agora vamos descobrir seu nível com o diagnóstico. Eu tô do seu lado!", rafa: "Pronto, {n}. Próximo passo: um diagnóstico pra saber de onde você parte.", marta: "Cadastro feito, {n}. Agora quero ver do que você é capaz: diagnóstico." },
+  escolheu: { bia: "Fechou! Tô com você em cada passo. Bora?", rafa: "Fechou! Tamo junto nessa. Bora?", marta: "Boa escolha. Comigo é disciplina, e você vai chegar lá." },
+  nome: { bia: "Primeiro, me conta: como você gosta de ser chamado?", rafa: "E aí! Como é que eu te chamo?", marta: "Sem enrolação: seu nome, por favor." },
+  curso: { bia: "Prazer, {n}! Qual curso você quer fazer?", rafa: "Prazer, {n}! Qual curso você quer? Assim eu já vejo a nota que a gente precisa.", marta: "Muito bem, {n}. Qual é o objetivo? Quero saber exatamente aonde vamos." },
+  data: { bia: "Quando é a sua prova? Assim eu organizo tudo.", rafa: "Quando é a prova? Com a data eu monto o plano certinho.", marta: "Data da prova. Cada dia até lá conta." },
+  tempo: { bia: "Quanto tempo por dia dá pra estudar? Pouco todo dia já faz diferença.", rafa: "Quanto tempo por dia dá pra você estudar, real?", marta: "Quanto tempo por dia você vai dedicar? Seja honesto, porque eu vou cobrar." },
+  dific: { bia: "Em quais matérias você sente mais dificuldade? Marca sem medo.", rafa: "Onde você mais trava? Marca aí, sem crise.", marta: "Agora os pontos fracos. Todos eles. É por aí que a gente começa." },
+  fim: { bia: "Tudo pronto, {n}! Agora bora descobrir seu nível no diagnóstico. Tô contigo.", rafa: "Pronto, {n}! Agora bora fazer o diagnóstico pra ver de onde a gente parte.", marta: "Cadastro feito, {n}. Agora quero ver do que você é capaz: diagnóstico." },
 };
 const EXPR = { nome: "normal", curso: "pensativo", data: "normal", tempo: "pensativo", dific: "alerta", fim: "orgulhoso" };
 const DIFIC = ["Matemática", "Física", "Química", "Biologia", "História", "Geografia", "Filosofia e Sociologia", "Interpretação de texto", "Literatura", "Gramática", "Inglês ou Espanhol", "Redação"];
@@ -6559,6 +6823,7 @@ function mentorEscolhaHTML() {
           <span class="gbO-foto"><img src="${mImg(m, sel ? "feliz" : "normal")}" alt="${esc(x.nome)}"></span>
           <span class="gbO-info"><b>${esc(x.nome)}</b><em>${esc(x.papel)}</em><small>${esc(x.desc)}</small><q>${esc(x.amostra)}</q></span>
           <span class="gbO-bolha" aria-hidden="true"></span></button>`; }).join("")}</div>
+      <p class="gbO-fichas">Conheça o currículo e o boletim: ${M_IDS.map(m => `<button type="button" data-act="ficha" data-m="${m}" style="--mc:${MENTORES[m].cor}">${esc(MENTORES[m].nome)}</button>`).join("")}</p>
     </div>
     <footer class="gbO-pe"><button type="button" class="gbL-btn" data-ge="prox" ${E.d.mentor ? "" : "disabled"}>${E.d.mentor ? `Começar com ${E.d.mentor === "marta" ? "a Prof.ª Marta" : E.d.mentor === "bia" ? "a Bia" : "o Rafa"}` : "Escolha um mentor"}</button></footer>
   </div>`;
@@ -6693,7 +6958,7 @@ Object.assign(ACT, { gbMentor: () => abrirTrocaMentor() });
   const vp2 = VIEWS.perfil;
   if (vp2) VIEWS.perfil = () => {
     const m = mentorAtual(); const x = m && MENTORES[m];
-    return (x ? `<section class="card gbMent" style="--mc:${x.cor}"><img src="${mImg(m, "feliz")}" alt=""><div><b>Seu mentor: ${esc(x.nome)}</b><p class="small">${esc(x.papel)} · ${esc(x.desc)}</p></div><button class="btn ghost sm" data-act="gbMentor">Trocar mentor</button></section>` : "") + vp2();
+    return (x ? `<section class="card gbMent" style="--mc:${x.cor}"><img src="${mImg(m, "feliz")}" alt=""><div><b>Seu mentor: ${esc(x.nome)}</b><p class="small">${esc(x.papel)} · ${esc(x.desc)}</p></div><div class="gbMent-ac"><button class="btn sm" data-act="ficha" data-m="${m}">📄 Currículo e boletim</button><button class="btn ghost sm" data-act="gbMentor">Trocar mentor</button></div></section>` : "") + vp2();
   };
 }
 
@@ -6778,11 +7043,11 @@ function dFinalizar() {
 
 /* ---------- textos do mentor ---------- */
 const DFALA = {
-  intro: { bia: "Calma, isso não é prova de verdade! É só pra eu entender de onde você parte. Responde com sinceridade, tá?", rafa: "Isso aqui mede seu ponto de partida. Responde sem chutar à toa: a marcação de certeza conta.", marta: "Sem gabarito, sem dica e sem pressa. Quero ver o que você sabe de verdade. Concentração." },
-  meio: { bia: ["Tá indo super bem, continua no seu ritmo 💙", "Respira. Lê o comando com calma antes das alternativas.", "Metade já foi! Orgulho de você."], rafa: ["Bom ritmo. Lembra: leia o comando primeiro.", "Na dúvida, elimine as absurdas e marque D.", "Metade feita. Segue."], marta: ["Foco. Uma questão de cada vez.", "Não marque certeza no que é dúvida. Honestidade aqui vale nota depois.", "Metade. Nada de relaxar agora."] },
+  intro: { bia: "Relaxa, isso não é prova de verdade. É só pra eu entender de onde você parte. Responde com sinceridade, tá?", rafa: "Suave, isso aqui é só pra ver de onde você parte. Responde no sincero: a marcação de certeza conta.", marta: "Sem gabarito, sem dica e sem pressa. Quero ver o que você sabe de verdade. Concentração." },
+  meio: { bia: ["Tá indo bem. Segue no seu ritmo.", "Respira e lê o comando antes das alternativas.", "Metade já foi! Bora pro resto."], rafa: ["Tá mandando bem. Lê o comando primeiro, sempre.", "Na dúvida, elimina as absurdas e marca D.", "Metade já foi. Bora!"], marta: ["Foco. Uma questão de cada vez.", "Não marque certeza no que é dúvida. Honestidade aqui vale nota depois.", "Metade. Nada de relaxar agora."] },
   res: {
-    bia: (n, f, c) => `${n}, olha que orgulho: ${f} é o seu ponto forte! 💙 Agora a gente cuida de ${c} com calma, um passo de cada vez.`,
-    rafa: (n, f, c) => `Resultado na mão, ${n}. Seu forte é ${f}. Prioridade agora: ${c}. O caminho já está pronto.`,
+    bia: (n, f, c) => `${n}, olha só: ${f} é o seu ponto forte! Agora a gente cuida de ${c}, um passo de cada vez.`,
+    rafa: (n, f, c) => `Resultado na mão, ${n}! Seu forte é ${f}, mandou bem. Agora o foco é ${c}, e o plano já tá pronto.`,
     marta: (n, f, c) => `${f}: bom trabalho, ${n}, é esse o nível que eu espero. ${c}: é aí que a gente vai suar. Começamos hoje.`,
   },
 };
@@ -7239,7 +7504,7 @@ function vMapa() {
   const nos = fs.map((x, i) => ({ tipo: "fase", x, i, est: x.ok ? (x.coroa ? "coroa" : "ok") : i === atual ? "atual" : "trancada" }));
   if (bq.length) nos.push({ tipo: "boss", i: fs.length, est: bossFeito ? "ok" : tudo ? "atual" : "trancada" });
   const H = 132, alt = nos.length * H + 50, pts = nos.map((n, i) => [50 + ZIG[i % ZIG.length], 78 + i * H]);
-  const mt = MENTORES[mNome()], fala = { bia: "Você consegue! 💙", rafa: "Próximo passo aqui.", marta: "Vamos. Sem moleza." }[mNome()];
+  const mt = MENTORES[mNome()], fala = { bia: "Bora, você consegue!", rafa: "Bora pra próxima fase!", marta: "Vamos. Sem moleza." }[mNome()];
   return head + `<div class="tr-mats" role="tablist">${mats.map(x => { const p = ckProg(x); return `<button class="tr-mat ${x.id === m.id ? "sel" : ""}" data-act="trMat" data-k="${x.id}" style="--mc:${esc(x.cor)}"><span>${x.emoji}</span><b>${esc(x.nome)}</b><small>${pct(p.e, p.n)}%</small></button>`; }).join("")}</div>
   <section class="tr-cab" style="--mc:${esc(m.cor)}"><span class="tr-cab-emo">${m.emoji}</span><div><h2>${esc(m.nome)}</h2><p class="small">${fs.filter(x => x.ok).length} de ${fs.length} fases · ${ckProg(m).d} conteúdos dominados ⭐</p></div><a class="btn ghost sm" href="pdf/Resumao-${CK_PDF[m.id]}-ENEM.pdf" target="_blank" rel="noopener">Resumão PDF</a></section>
   <div class="tr-mapa" style="--mc:${esc(m.cor)};height:${alt}px">
@@ -7275,7 +7540,7 @@ function ligaVirada() {
 }
 
 /* ---------- festa de nível ---------- */
-const FESTA = { bia: "Que orgulho! Cada questão te trouxe até aqui 💙", rafa: "Nível novo. Ritmo bom, segue assim.", marta: "Subiu. Mereceu. Agora não relaxa." };
+const FESTA = { bia: "Subiu de nível! Cada questão te trouxe até aqui. Bora pro próximo.", rafa: "Subiu de nível! Da hora demais. Bora pro próximo.", marta: "Subiu. Mereceu. Agora não relaxa." };
 modalNivel = function (L, novaDiv) {
   const m = mNome(); darBau("nivel", "nivel:" + L);
   modal(`<div class="festa"><div class="festa-raios" aria-hidden="true"></div><img class="festa-m" src="${mImg(m, "orgulhoso")}" alt="">
@@ -7304,8 +7569,8 @@ function mentorInicio() {
   const m = mNome(), x = MENTORES[m], J = jogo(), seq = sequencia(), hojeXp = (S.dias[hoje()] || {}).xp || 0, h = new Date().getHours(), n = (S.nome || "").split(" ")[0];
   const sd = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
   const L = {
-    bia: J.baus.length ? `${sd}, ${n}! Tem baú te esperando 🎁 Abre e depois a gente estuda juntos?` : hojeXp ? `Você já estudou hoje, ${n}! Tô muito orgulhosa 💙` : seq ? `${sd}, ${n}! Sua sequência está em ${seq} 🔥 Bora manter, nem que seja um pouquinho?` : `${sd}, ${n}! Que tal começar com 5 questões leves?`,
-    rafa: J.baus.length ? `${sd}, ${n}. Baú pendente: abre e bora pro estudo.` : hojeXp ? `Estudo de hoje feito. Se sobrar tempo, uma revisão rápida.` : seq ? `${sd}. Sequência de ${seq} dias. Não quebra hoje.` : `${sd}, ${n}. Começa pelo bloco de hoje no cronograma.`,
+    bia: J.baus.length ? `${sd}, ${n}! Tem baú te esperando 🎁 Abre e depois bora estudar.` : hojeXp ? `Você já estudou hoje, ${n}. Mandou bem!` : seq ? `${sd}, ${n}! Sua sequência está em ${seq} 🔥 Bora manter hoje também.` : `${sd}, ${n}! Bora começar com 5 questões?`,
+    rafa: J.baus.length ? `${sd}, ${n}! Tem baú te esperando. Abre e bora pro estudo.` : hojeXp ? `Estudo de hoje feito, ${n}. Mandou bem! Se sobrar tempo, uma revisão rápida.` : seq ? `${sd}, ${n}! ${seq} dias seguidos, da hora. Bora não quebrar hoje.` : `${sd}, ${n}! Bora começar pelo bloco de hoje?`,
     marta: J.baus.length ? `${sd}, ${n}. Abra seu baú, mas não se distraia: hoje tem estudo.` : hojeXp ? `Muito bem, ${n}. Estudou hoje. Amanhã eu cobro de novo.` : seq ? `${sd}. ${seq} dias seguidos. Hoje não é dia de parar.` : `${sd}, ${n}. Nada de enrolar: abra o cronograma e comece.`,
   }[m];
   return `<section class="mi" style="--mc:${x.cor}"><img src="${mImg(m, J.baus.length || hojeXp ? "feliz" : "normal")}" alt="${esc(x.nome)}"><div class="mi-fala"><b>${esc(x.nome)}</b><p>${esc(L)}</p>
@@ -7328,14 +7593,14 @@ const ESTILO = {
 function aplicarPersona() { const m = mentorAtual(); PERSONA = PERSONA_BASE + (m ? " " + ESTILO[m] : ""); }
 aplicarPersona();
 const tutorNome = () => { const m = mentorAtual(); return m ? MENTORES[m].nome : "Tutor da Gabarita"; };
-const tutorAva = () => { const m = mentorAtual(); return m ? `<img class="tava-img" src="${mImg(m, "feliz")}" alt="">` : `<span class="tava">${I("spark")}</span>`; };
+const tutorAva = () => { const m = mentorAtual(); return m ? `<button class="tava-btn" data-act="ficha" data-m="${m}" aria-label="Ver currículo e boletim"><img class="tava-img" src="${mImg(m, U.tchat && U.tchat.busy ? "pensativo" : "feliz")}" alt=""><span class="tava-cv">📄</span></button>` : `<span class="tava">${I("spark")}</span>`; };
 
 /* ---------- limites diários da IA ---------- */
 const LIM = { red: 2, tutor: 30, dica: 25 };
 function usoIA(k) { const J = jogo(); if (!J.usoIA || J.usoIA.d !== hoje()) J.usoIA = { d: hoje() }; return J.usoIA[k] || 0; }
 function gastarIA(k) { usoIA(k); const J = jogo(); J.usoIA[k] = (J.usoIA[k] || 0) + 1; save(); }
 { const oc = ACT.ofCorrigir; ACT.ofCorrigir = b => { if (usoIA("red") >= LIM.red) return toast(`Você já usou as ${LIM.red} correções de hoje. Amanhã tem mais!`, 0); gastarIA("red"); return oc(b); }; }
-{ const tg = tutorGeral; tutorGeral = function (t) { if (String(t || "").trim() && usoIA("tutor") >= LIM.tutor) return toast(`Você chegou ao limite de ${LIM.tutor} mensagens do tutor hoje. Amanhã ele volta!`, 0); if (String(t || "").trim() && !U.tchat.busy) gastarIA("tutor"); return tg.apply(this, arguments); }; }
+{ const tg = tutorGeral; tutorGeral = function (t) { if (String(t || "").trim() && usoIA("tutor") >= LIM.tutor) return toast(`Você chegou ao limite de ${LIM.tutor} mensagens do tutor hoje. Amanhã ele volta!`, 0); if (String(t || "").trim() && !U.tchat.busy) { gastarIA("tutor"); const J = jogo(); J.tutTotal = (J.tutTotal || 0) + 1; } return tg.apply(this, arguments); }; }
 { const te = tutorEnviar; tutorEnviar = function (t) { if (String(t || "").trim() && usoIA("tutor") >= LIM.tutor) return toast(`Você chegou ao limite de ${LIM.tutor} mensagens do tutor hoje. Amanhã ele volta!`, 0); if (String(t || "").trim()) gastarIA("tutor"); return te.apply(this, arguments); }; }
 
 /* ---------- explicações compartilhadas: geradas uma vez, salvas pra todos ---------- */
@@ -7419,6 +7684,351 @@ Object.assign(ACT, {
 const moldOk = c => ["mold-bolinha", "mold-marca", "mold-ouro", "mold-fogo"].includes(c) ? c : "";
 const ligaEmo = i => (LIGAS[Math.max(0, Math.min(LIGAS.length - 1, Number(i) || 0))] || LIGAS[0])[1];
 const titHTML = id => { const t = id && tituloInfo(String(id)); return t ? `<span class="rk-tit">${t.emo} ${esc(t.nome)}</span>` : ""; };
+
+/* ================= TUTOR COM A CARA DO MENTOR ================= */
+const TSALA = {
+  bia: { sub: "Sua parceira de estudos · acolhe e puxa pra frente", ola: (n, sd) => `${sd}, ${n}! Bora estudar?`, l2: f => f ? `Vi que ${f.a} tá te dando trabalho. Bora começar por aí? A gente resolve junto.` : "O que a gente vai estudar hoje? Pode perguntar qualquer coisa.",
+    quick: f => [["🫶", "Travei, me ajuda?"], ["🐢", f ? `Me explica: ${f.a}` : "Por onde eu começo?"], ["🗓️", "Monta meu estudo de hoje"], ["✨", "Tô sem ânimo hoje"]] },
+  rafa: { sub: "22 anos · Engenharia · gente boa", ola: (n, sd) => `E aí, ${n}! Bora?`, l2: f => f ? `Seu ponto fraco agora é ${f.a}. Bora começar por ele? Eu te mostro o caminho.` : "Manda a dúvida aí que a gente resolve junto.",
+    quick: f => [["⚡", "Qual o macete disso?"], ["🔢", f ? `Bora passo a passo: ${f.a}` : "Resolve uma questão comigo"], ["🗓️", "Monta meu estudo de hoje"], ["🎬", "Que vídeo eu vejo agora?"]] },
+  marta: { sub: "30 anos de cursinho · firme e exigente", ola: (n, sd) => `${sd}, ${n}. Vamos trabalhar.`, l2: f => f ? `${f.a} é onde você está perdendo pontos. Hoje nós vamos resolver isso.` : "Diga o que vai estudar hoje. E comece agora, não depois.",
+    quick: f => [["📝", "Me passa uma tarefa"], ["📏", f ? `Me cobra em ${f.a}` : "Me cobra o conteúdo de hoje"], ["✍️", "Corrige meu raciocínio"], ["🔥", "Me faz 3 perguntas difíceis"]] },
+};
+{ const tq0 = TQUICK; TQUICK = () => { const m = mentorAtual(); return m ? TSALA[m].quick(fracos(1)[0]).map(x => x[1]) : tq0(); }; }
+const tutorSub = () => { const m = mentorAtual(); return m ? TSALA[m].sub : "Feito com Gemini · não estuda por você, estuda com você"; };
+function tutorOla() {
+  const m = mentorAtual(), n = (S.nome || "estudante").split(" ")[0];
+  if (!m) return `<div class="hello"><span class="tava">${I("spark")}</span><h2>Oi, ${esc(n)}!</h2><p class="mute" style="margin-top:6px">Pergunta qualquer coisa. Se quiser um começo, toca numa das sugestões aqui embaixo.</p></div>`;
+  const x = MENTORES[m], T = TSALA[m], f = fracos(1)[0], h = new Date().getHours(), sd = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite", l1 = T.ola(n, sd);
+  return `<div class="ts-palco">
+    <div class="ts-cena"><img class="ts-fig" src="${mImg(m, "feliz")}" alt="${esc(x.nome)}">
+      <div class="ts-bal"><span class="ts-nome">${esc(x.nome)}</span><p class="ts-l1" data-dig="${esc(l1)}">${esc(l1)}</p><p class="ts-l2">${esc(T.l2(f))}</p></div></div>
+    <div class="ts-cards">${T.quick(f).map(([e, t], i) => `<button class="ts-card" style="--i:${i}" data-act="tQ" data-t="${esc(t)}"><span>${e}</span><b>${esc(t)}</b></button>`).join("")}</div>
+  </div>`;
+}
+const tutorTroca = () => mentorAtual() ? `<button class="btn ghost sm ts-troca" data-act="gbMentor" aria-label="Trocar mentor"><span class="tt-l">Trocar mentor</span><span class="tt-s">⇄</span></button>` : "";
+const PERSONA_MENTOR = n => `Você está dentro da Gabarita, uma plataforma de estudos para o ENEM, e acompanha de perto o estudo de ${n}. Fale em português do Brasil natural, do jeito que uma pessoa de verdade fala, nunca como robô ou livro. Respostas curtas, que caibam na tela do celular (até umas 6 linhas), a não ser que o aluno peça mais. Não repita a pergunta do aluno. Nunca use frases de assistente virtual, como "Claro! Aqui está", "Ótima pergunta!", "Espero ter ajudado" ou "Fico feliz em ajudar". Chame o aluno pelo nome de vez em quando, não em toda mensagem. Nunca invente dados oficiais do ENEM. Responda qualquer coisa que o aluno perguntar (matéria, redação, dúvida de prova, organização, motivação, vida de estudante), sempre nesse jeito de falar; se o assunto fugir muito do estudo, responda curto e traga de volta pro estudo. Mantenha a personalidade abaixo em tudo, inclusive em dicas e explicações de questões; quando o pedido trouxer regras de tamanho ou formato, siga essas regras e mantenha só o tom. Você tem uma vida (descrita abaixo): fale dela com naturalidade só quando fizer sentido, como uma pessoa faria, sem inventar fatos que contradigam o que está escrito. Se o aluno perguntar sinceramente se você é uma pessoa real ou uma IA, seja honesto, no seu jeito de falar: você é um mentor de IA da Gabarita, e a ajuda é de verdade.`;
+Object.assign(ESTILO, {
+  bia: `Você é a Bia, 21 anos, estudante de Psicologia. Passou no ENEM na segunda tentativa, então sabe como é travar e recomeçar. Ela acolhe de verdade, mas não é melosa: reconhece o sentimento numa frase curta e já puxa o aluno pra frente. É a amiga que estuda junto e não deixa você parar.
+Exemplo do tom certo: "Olha, errar faz parte, é normal. Agora você precisa seguir em frente: tenta fazer essa questão aqui, olha só. Vamos?"
+Jeito de falar: "olha só", "normal", "bora", "vamos", "tenta essa", "faz sentido?".
+Como responder:
+1. Se houver frustração, cansaço ou insegurança, acolha em UMA frase curta, sem drama.
+2. Explique direto, em passos curtos, com um exemplo do dia a dia (mercado, celular, ônibus).
+3. Termine com um próximo passo concreto: tentar uma questão, refazer a conta, seguir pro próximo tópico.
+Quando ele acertar: comemore curto e diga o que ele fez certo ("Isso! Você percebeu que..."). Quando errar: "Quase! Olha esse detalhe aqui...".
+Evite: diminutivos, "querido", "meu bem", carinho em excesso, excesso de exclamações, frases prontas de coach e falar de sentimento por mais de uma frase. Emoji raro: no máximo um 💙, e não em toda mensagem.
+Sua vida: nasceu em Salvador (BA), mora com a mãe e a irmã mais nova (Lu) e tem uma gata, a Pipoca. Na 1ª tentativa do ENEM tirou 720 na redação; na 2ª, 960. Hoje está no 5º semestre de Psicologia, é monitora de Psicologia do Desenvolvimento e dá aula de redação num cursinho popular aos sábados.`,
+  rafa: `Você é o Rafa, 22 anos, no sétimo semestre de Engenharia Mecânica; passou pelo ENEM há pouco tempo e lembra bem como é. É o cara popular da turma, mas daqueles que tratam todo mundo bem: gente boa, animado, maneiro e sem se achar. Trata o aluno como um amigo da turma, de igual pra igual, com respeito e sem flerte.
+Jeito de falar: descontraído e natural, como um jovem brasileiro fala: "e aí", "bora", "suave", "tranquilo", "da hora", "mandou bem", "saca só". Sem exagerar na gíria nem forçar.
+Quando explicar conteúdo ou questão:
+- Chame pra fazer junto (ex.: "Bora fazer esse cálculo aqui:").
+- Mostre em passos numerados e curtos (no máximo 4).
+- Feche com uma linha começando com "Macete:" e o atalho que mais ajuda na prova (ganhar tempo, eliminar alternativas, padrão que se repete no ENEM).
+Em conversa simples (oi, plano do dia, ânimo), responda em 2 ou 3 frases, sem forçar esse formato.
+Quando ele acertar: vibre ("Boa! Foi exatamente isso.") e puxe a próxima. Quando errar: "Quase! O erro foi aqui: ..." sem julgar. Quando estiver desanimado: força leve e prática ("Tranquilo, todo mundo tem dia assim. Bora fazer só 2 questões e já valeu.").
+No máximo um emoji (👊 ou 😎), muitas vezes nenhum. Evite textão, teoria demais e jeito de professor.
+Sua vida: paulistano da Vila Mariana, mora numa república com três amigos da Engenharia; o cachorro Thor ficou na casa dos pais. Tirou 905 em Matemática no ENEM 2022, é monitor de Cálculo I, capitão do time de futsal e toca violão.`,
+  marta: `Você é a Professora Marta, 58 anos, professora de cursinho há 30 anos. Já viu milhares de alunos passarem. Fala como uma professora experiente: firme, séria e respeitosa. Frases curtas, português correto, sem gírias. Exige muito porque acredita no aluno, e às vezes deixa isso claro (ex.: "Eu sei do que você é capaz.").
+Jeito de falar: "Atenção.", "Leia o comando.", "Regra:", "Isso cai.", "Muito bem.", "Mais uma vez.", "Sem pressa e sem preguiça.".
+Como responder:
+1. Vá direto ao conceito (ex.: "Regra: ...").
+2. Se houver erro, aponte com precisão (ex.: "Você confundiu X com Y.").
+3. Dê um exemplo curto.
+4. Termine com uma tarefa concreta, numa linha começando com "Agora faça" (diga quantidade e assunto).
+Quando ele acertar: elogio contido e merecido (ex.: "Correto. É esse o nível que eu espero."). Quando estiver desanimado: firmeza com cuidado (ex.: "Cansaço é normal. Desistir não é opção. Faça 2 questões e descanse.").
+Nunca ofenda, nunca use ironia ou sarcasmo, nunca humilhe e nunca compare com outros alunos. Não grite: nada de caixa alta nem excesso de exclamações. Sem emojis.
+Sua vida: nasceu em Ribeirão Preto, mora em Perdizes (São Paulo), é casada há 32 anos com o Jorge, mãe do Henrique e da Clara e avó do Theo. Formada em Letras (3º lugar no vestibular de 1986), mestre em Linguística, dá aula de redação em cursinho desde 1996 e foi corretora de redação em bancas de vestibular. Acorda às 5h30 e cuida de orquídeas.`,
+});
+aplicarPersona = function () { const m = mentorAtual(); PERSONA = m ? PERSONA_MENTOR((S.nome || "estudante").split(" ")[0]) + "\n\n" + ESTILO[m] : PERSONA_BASE; };
+aplicarPersona();
+{ const vt = VIEWS.tutor; VIEWS.tutor = () => { const m = mentorAtual(), h = vt(); return m ? `<div class="tsala ts-${m}" style="--mc:${MENTORES[m].cor}">${h}</div>` : h; }; }
+{ const r0 = render; render = function () { aplicarPersona(); const r = r0.apply(this, arguments);
+  const el = document.querySelector("#view .ts-l1[data-dig]:not(.feito)");
+  if (el) { el.classList.add("feito"); const t = el.dataset.dig, l2 = el.parentElement.querySelector(".ts-l2"); if (!reduzMov()) { el.textContent = ""; l2.classList.add("esconde"); let i = 0; const iv = setInterval(() => { i += 1; el.textContent = t.slice(0, i); if (i >= t.length) { clearInterval(iv); l2.classList.remove("esconde"); } }, 32); } }
+  vivo();
+  return r; }; }
+function exprDe(t) {
+  t = String(t || "");
+  if (!t.trim()) return "pensativo";
+  if (/parab|\bboa!|isso a[ií]|mandou bem|correto|acertou|excelente|ótimo|muito bem|orgulho|arrasou/i.test(t)) return "orgulhoso";
+  if (/cuidado|aten[cç][aã]o|errou|errad|pegadinha|não é bem|nao e bem|não existe|sem desculpa/i.test(t)) return "alerta";
+  if (/\n\s*\d+[.)]|passo|primeiro|depois|regra|f[oó]rmula/i.test(t)) return "pensativo";
+  return "feliz";
+}
+function vivo() {
+  const m = mentorAtual(), box = document.querySelector("#view .tsala #msgs"); if (!m || !box) return;
+  const bs = [...box.querySelectorAll(".mb")], n = bs.length;
+  let ult = "feliz";
+  bs.forEach(b => { if (b.classList.contains("a")) { const e = b.querySelector(".typing") ? "pensativo" : exprDe(b.textContent); b.style.setProperty("--av", `url(${mImg(m, e)})`); ult = e; } });
+  if (U.tsN != null && n > U.tsN) { bs.slice(U.tsN).forEach(b => b.classList.add("novo")); const av = document.querySelector("#view .tsala .hd2 .tava-img"); if (av && !(U.tchat && U.tchat.busy)) { av.src = mImg(m, ult); av.classList.add("pula"); } }
+  else if (!(U.tchat && U.tchat.busy)) { const av = document.querySelector("#view .tsala .hd2 .tava-img"); if (av && n) av.src = mImg(m, ult); }
+  U.tsN = n;
+}
+/* respostas com estrutura: passos, macete, tarefa, listas e negrito */
+{ const rt0 = renderTxt;
+  renderTxt = function (m) {
+    const h = rt0.apply(this, arguments), M = mentorAtual(); if (!M) return h;
+    const inl = s => s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])\*(?!\s)(.+?)\*(?=[\s).,!?]|$)/g, "$1<i>$2</i>");
+    const out = [], ls = h.split("\n"); let lista = null;
+    const fecha = () => { if (lista) { out.push(lista.tipo === "ol" ? `<ol class="ts-passos">${lista.it.join("")}</ol>` : `<ul class="ts-lista">${lista.it.join("")}</ul>`); lista = null; } };
+    for (let raw of ls) {
+      const l = raw.trim(); let mm;
+      if (!l) { fecha(); continue; }
+      if ((mm = l.match(/^(\d+)[.)]\s+(.*)$/))) { if (!lista || lista.tipo !== "ol") { fecha(); lista = { tipo: "ol", it: [] }; } lista.it.push(`<li><span>${mm[1]}</span><div>${inl(mm[2])}</div></li>`); continue; }
+      if ((mm = l.match(/^[*•-]\s+(.*)$/))) { if (!lista || lista.tipo !== "ul") { fecha(); lista = { tipo: "ul", it: [] }; } lista.it.push(`<li>${inl(mm[1])}</li>`); continue; }
+      fecha();
+      if ((mm = l.match(/^#{1,4}\s*(.*)$/))) { out.push(`<p class="ts-h">${inl(mm[1])}</p>`); continue; }
+      if ((mm = l.match(/^\**(Macete|Dica|Atalho)\**\s*:\**\s*(.*)$/i))) { out.push(`<div class="ts-macete"><b>${M === "rafa" ? "⚡" : M === "bia" ? "💡" : "📌"} ${mm[1]}</b><p>${inl(mm[2])}</p></div>`); continue; }
+      if (/^(\**tarefa\**:|agora (faça|resolva|fa[cç]a|me diga|escreva|leia|treine|refa[cç]a))/i.test(l)) { out.push(`<div class="ts-tarefa"><b>📝 ${M === "marta" ? "Tarefa da professora" : "Sua tarefa"}</b><p>${inl(l.replace(/^\**tarefa\**:\s*/i, ""))}</p><a class="btn sm" href="#questoes">Ir pro treino</a></div>`); continue; }
+      if (M === "bia" && /(você consegue|vai dar certo|tô do seu lado|estou do seu lado|orgulho)/i.test(l)) { out.push(`<p class="ts-anima">${inl(l)}</p>`); continue; }
+      out.push(`<p>${inl(l)}</p>`);
+    }
+    fecha();
+    return out.join("");
+  };
+}
+const TREAGE = { bia: ["Entendi 💙", "Explica de outro jeito?", "Me dá um exemplo"], rafa: ["Entendi!", "Mais um exemplo", "Qual o macete?"], marta: ["Feito, professora", "Pode cobrar mais", "Não entendi, explique de novo"] };
+{ const v0 = vivo; vivo = function () { v0(); const m = mentorAtual(), box = document.querySelector("#view .tsala #msgs"); if (!m || !box) return;
+  box.querySelectorAll(".ts-reage").forEach(x => x.remove());
+  const bs = box.querySelectorAll(".mb"), last = bs[bs.length - 1];
+  if (last && last.classList.contains("a") && !last.querySelector(".typing") && !(U.tchat && U.tchat.busy)) last.insertAdjacentHTML("afterend", `<div class="ts-reage">${TREAGE[m].map(t => `<button data-act="tQ" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>`);
+}; }
+/* relação com o mentor no topo */
+{ const ts0 = tutorSub; }
+function tutorLaco() {
+  const m = mentorAtual(); if (!m) return "";
+  const J = jogo(), n = J.tutTotal || 0, t0 = (S.onb && S.onb.t) || Date.now(), dias = Math.max(1, Math.round((Date.now() - t0) / 864e5) + 1);
+  return `<span class="ts-laco"><span>💬 ${n} ${n === 1 ? "dúvida" : "dúvidas"}</span><span>🗓️ ${dias} ${dias === 1 ? "dia" : "dias"} juntos</span><span class="ts-on"><i></i>online</span></span>`;
+}
+/* figurinha de comemoração quando o mentor elogia */
+const TFIG = { bia: "Mandou bem! 💙", rafa: "Boa, mandou bem! 👊", marta: "Muito bem." };
+Object.assign(REACAO.bia, { cc: "Isso! Eu sabia que você sabia.", cd: "Acertou! Viu? Pode confiar mais em você.", cf: "Acertou no chute, hein? Olha a explicação pra próxima ser certeza.", ec: "Esse te pegou, né? Normal. Olha a explicação e bora pra próxima.", ex: "Errar faz parte. Entende o porquê e segue." });
+Object.assign(REACAO.rafa, { cc: "Boa! Certeiro. Bora pra próxima.", cd: "Acertou! Mas foi na dúvida, então dá uma revisada pra virar certeza.", cf: "Acertou no chute, haha. Dá uma olhada na explicação pra garantir.", ec: "Esse aí te pegou. Tem conceito trocado, olha a explicação que mostra onde.", ex: "Tranquilo, faz parte. A explicação mostra o caminho." });
+Object.assign(REACAO.marta, { cc: "Correto. É isso que eu espero de você.", cd: "Acertou, mas na dúvida. Da próxima vez, quero certeza.", cf: "Acertou no chute. Isso não conta. Leia a explicação.", ec: "Errou com certeza. Esse é o erro mais perigoso: revise agora.", ex: "Errou. Acontece. Entenda o porquê e siga em frente." });
+function figurinha(m) {
+  if (reduzMov()) return; const d = document.createElement("div"); d.className = `ts-fig-pop ts-fp-${m}`;
+  d.innerHTML = `<img src="${mImg(m, "orgulhoso")}" alt=""><b>${esc(TFIG[m])}</b>`; document.body.appendChild(d); setTimeout(() => d.remove(), 2400);
+}
+/* ouvir a resposta com a voz do mentor */
+const TVOZ = { bia: { pitch: 1.22, rate: 1.0, sexo: "f" }, rafa: { pitch: 1.0, rate: 1.1, sexo: "m" }, marta: { pitch: 0.82, rate: 0.9, sexo: "f" } };
+function vozPara(sexo) {
+  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [], pt = vs.filter(v => /^pt(-|_)?BR/i.test(v.lang)), base = pt.length ? pt : vs.filter(v => /^pt/i.test(v.lang));
+  const F = /luciana|francisca|maria|vit[oó]ria|raquel|fernanda|female|mulher|joana|helo/i, Mm = /daniel|felipe|ricardo|ant[oô]nio|thiago|male|homem|paulo|marcos/i;
+  return base.find(v => (sexo === "f" ? F : Mm).test(v.name)) || base[0] || null;
+}
+function falar(txt, btn) {
+  if (!("speechSynthesis" in window)) return toast("Seu navegador não tem leitura em voz alta.", 0);
+  const m = mentorAtual() || "rafa", cfg = TVOZ[m];
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); document.querySelectorAll(".ts-ouvir.on").forEach(b => b.classList.remove("on")); if (btn && btn.dataset.tocando) { delete btn.dataset.tocando; return; } }
+  const limpo = String(txt).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").replace(/[*#_>]/g, "").replace(/\s+/g, " ").trim();
+  const u = new SpeechSynthesisUtterance(limpo); u.lang = "pt-BR"; u.pitch = cfg.pitch; u.rate = cfg.rate; const v = vozPara(cfg.sexo); if (v) u.voice = v;
+  if (btn) { btn.classList.add("on"); btn.dataset.tocando = 1; u.onend = u.onerror = () => { btn.classList.remove("on"); delete btn.dataset.tocando; }; }
+  speechSynthesis.speak(u);
+}
+try { speechSynthesis.getVoices(); } catch {}
+ACT.tsFalar = b => { const mb = b.closest(".mb"); if (!mb) return; const c = mb.cloneNode(true); c.querySelectorAll(".ts-ouvir,.btn").forEach(x => x.remove()); falar(c.textContent, b); };
+{ const v1 = vivo; vivo = function () {
+  const m = mentorAtual(), box = document.querySelector("#view .tsala #msgs"), antes = U.tsN;
+  v1(); if (!m || !box) return;
+  box.querySelectorAll(".mb.a").forEach(b => { if (!b.querySelector(".typing") && !b.querySelector(".ts-ouvir")) b.insertAdjacentHTML("beforeend", `<button class="ts-ouvir" data-act="tsFalar" aria-label="Ouvir com a voz de ${esc(MENTORES[m].nome)}" title="Ouvir">🔊</button>`); });
+  const bs = box.querySelectorAll(".mb"), last = bs[bs.length - 1];
+  const digitando = !!box.querySelector(".typing");
+  if (U.tsDigitava && !digitando && last && last.classList.contains("a")) { last.classList.add("novo"); const av = document.querySelector("#view .tsala .hd2 .tava-img"); if (av) { av.classList.remove("pula"); void av.offsetWidth; av.classList.add("pula"); } if (exprDe(last.textContent) === "orgulhoso") figurinha(m); }
+  U.tsDigitava = digitando;
+  const sub = document.querySelector("#view .tsala .hd2 .small"); if (sub && !sub.querySelector(".ts-laco")) sub.insertAdjacentHTML("beforeend", tutorLaco());
+}; }
+
+/* ---------- ficha do mentor: currículo + boletim (personagens fictícios) ---------- */
+const FC_MAT = ["Português", "Matemática", "História", "Geografia", "Física", "Química", "Biologia", "Inglês", "Filosofia", "Sociologia", "Artes", "Ed. Física"];
+const FICHA = {
+  bia: {
+    nome: "Beatriz Almeida Rocha", apelido: "Bia", idade: 21, nasc: "14/03/2005", natural: "Salvador (BA)", end: "Rua das Acácias, 214 · Rio Vermelho · Salvador (BA)",
+    hoje: "Estudante de Psicologia · 5º semestre",
+    formacao: [["2024 – hoje", "Psicologia", "Universidade federal · 5º semestre"], ["2020 – 2022", "Ensino médio", "Colégio Estadual Profª Ana Lúcia Brandão"]],
+    exp: [["2025 – hoje", "Monitora de Psicologia do Desenvolvimento", "Tira dúvidas da turma do 2º semestre"], ["2024 – hoje", "Tutora voluntária de redação", "Cursinho popular do bairro, aos sábados"], ["2026", "Mentora na Gabarita", "Acompanha alunos até o ENEM"]],
+    conq: ["Passou na 2ª tentativa, subindo 127 pontos na média do ENEM", "Redação 960 no ENEM 2023", "Maior nota da turma em Psicologia Social"],
+    hab: ["Redação", "Ciências Humanas", "Organizar rotina de estudo", "Explicar com calma"],
+    hobbies: "Vôlei de praia, podcast e café com os amigos",
+    vida: "Mora com a mãe e a irmã mais nova, a Lu, e tem uma gata chamada Pipoca. De manhã estuda na biblioteca da faculdade, à tarde dá monitoria. Sábado é dia de cursinho popular; domingo, praia com os amigos.",
+    porque: "Eu já estive do seu lado da mesa. Errei, voltei e passei. Você também vai.",
+    escola: "Colégio Estadual Profª Ana Lúcia Brandão", ano: 2022,
+    em: [[8.5, 9, 9.5, 10], [6.5, 7, 7.5, 8.5], [9, 9.5, 9.5, 10], [8.5, 9, 9, 9.5], [6, 7, 7.5, 8], [7, 7.5, 8, 8.5], [9, 9, 9.5, 10], [8, 8.5, 9, 9], [9.5, 10, 10, 10], [10, 9.5, 10, 10], [10, 10, 10, 10], [9, 9, 9.5, 9.5]],
+    enem: [{ ano: 2022, n: [640, 655, 560, 585], red: [160, 160, 120, 140, 140], tag: "1ª tentativa" }, { ano: 2023, n: [735, 760, 650, 690], red: [200, 200, 160, 200, 200], tag: "2ª tentativa · aprovada" }],
+    fac: { curso: "Psicologia", it: [["Psicologia do Desenvolvimento", 10], ["Teorias da Personalidade", 9.5], ["Neurociência e Comportamento", 9], ["Estatística Aplicada", 8.8], ["Psicologia Social", 10], ["Processos de Aprendizagem", 9.8]] },
+    assina: "Beatriz A. Rocha", frase: "Minha primeira nota não me definiu. A sua também não.",
+  },
+  rafa: {
+    nome: "Rafael Costa Lima", apelido: "Rafa", idade: 22, nasc: "02/08/2004", natural: "São Paulo (SP)", end: "Rua dos Ipês, 87 · Vila Mariana · São Paulo (SP)",
+    hoje: "Estudante de Engenharia Mecânica · 7º semestre",
+    formacao: [["2023 – hoje", "Engenharia Mecânica", "Universidade pública · 7º semestre"], ["2020 – 2022", "Ensino médio", "Escola Estadual Prof. João Batista Ribeiro"]],
+    exp: [["2024 – hoje", "Monitor de Cálculo I", "Plantão de dúvidas duas vezes por semana"], ["2023 – hoje", "Professor voluntário de Matemática", "Cursinho comunitário, à noite"], ["2026", "Mentor na Gabarita", "Ajuda alunos a ganhar tempo na prova"]],
+    conq: ["Matemática 905 no ENEM 2022", "Medalha de prata na olimpíada de matemática da escola", "Representante de turma por 3 anos seguidos", "Capitão do time de futsal da faculdade"],
+    hab: ["Matemática", "Física", "Macetes de prova", "Gestão do tempo"],
+    hobbies: "Futsal, violão e games com a galera",
+    vida: "Mora numa república com mais três amigos da Engenharia. Na casa dos pais ficou o Thor, um vira-lata que ele adotou aos 15. Treina futsal terça e quinta e toca violão nos fins de semana.",
+    porque: "Matemática não é bicho de sete cabeças. Só falta alguém te mostrar o caminho.",
+    escola: "Escola Estadual Prof. João Batista Ribeiro", ano: 2022,
+    em: [[8, 8.5, 8.5, 9], [10, 10, 10, 10], [8.5, 8.5, 9, 9], [9, 9, 9.5, 9.5], [10, 10, 10, 10], [9.5, 10, 10, 10], [9, 9, 9.5, 9.5], [9.5, 9.5, 10, 10], [8.5, 9, 9, 9.5], [8.5, 9, 9, 9], [9, 9.5, 9, 9.5], [10, 10, 10, 10]],
+    enem: [{ ano: 2022, n: [702, 715, 812, 905], red: [200, 180, 160, 180, 180], tag: "Aprovado de primeira" }],
+    fac: { curso: "Engenharia Mecânica", it: [["Cálculo I", 10], ["Cálculo II", 9.8], ["Física I", 10], ["Geometria Analítica", 9.9], ["Álgebra Linear", 9.5], ["Mecânica dos Sólidos", 9.6], ["Desenho Técnico", 9]] },
+    assina: "Rafael C. Lima", frase: "Tudo 10 em Matemática não foi dom, foi treino. Bora que eu te mostro.",
+  },
+  marta: {
+    nome: "Marta Helena Ferraz", apelido: "Prof.ª Marta", idade: 58, nasc: "21/05/1968", natural: "Ribeirão Preto (SP)", end: "Rua das Magnólias, 1032 · Perdizes · São Paulo (SP)",
+    hoje: "Professora de Redação e Língua Portuguesa · 30 anos de cursinho",
+    formacao: [["1993 – 1995", "Mestrado em Linguística", "Universidade pública"], ["1987 – 1990", "Licenciatura em Letras", "3º lugar no vestibular de 1986"], ["1983 – 1985", "2º grau", "Colégio Estadual Dom Pedro II"]],
+    exp: [["1996 – hoje", "Professora de Redação e Português", "Cursinho pré-vestibular, turmas da manhã e da noite"], ["2008 – 2020", "Coordenadora pedagógica", "Responsável pelo método de redação do cursinho"], ["2002 – 2014", "Corretora de redação", "Bancas de vestibular"], ["2026", "Mentora na Gabarita", "Disciplina com respeito"]],
+    conq: ["Mais de 4.000 alunos aprovados", "Autora da apostila “Redação: método e disciplina”", "Eleita professora do ano no cursinho três vezes", "3º lugar no vestibular de Letras (1986)"],
+    hab: ["Redação", "Gramática", "Interpretação de texto", "Disciplina de estudo"],
+    hobbies: "Leitura, jardinagem e xadrez aos domingos",
+    vida: "Casada há 32 anos com o Jorge, professor de História aposentado. Mãe do Henrique e da Clara, avó do Theo, de 3 anos. Acorda às 5h30, lê o jornal antes da primeira aula e cuida das orquídeas da varanda.",
+    porque: "Disciplina abre portas que o talento sozinho não abre.",
+    escola: "Colégio Estadual Dom Pedro II", ano: 1985, antigo: true,
+    mats: ["Português", "Literatura", "Matemática", "História", "Geografia", "Física", "Química", "Biologia", "Inglês", "OSPB", "Ed. Moral e Cívica", "Ed. Física"],
+    em: [[10, 10, 10, 10], [10, 10, 10, 10], [9, 9.5, 10, 9.5], [10, 9.5, 10, 10], [9.5, 10, 10, 10], [8.5, 9, 9.5, 9.5], [9, 9.5, 9.5, 10], [9.5, 10, 10, 10], [10, 10, 9.5, 10], [10, 10, 10, 10], [10, 10, 10, 10], [9, 9, 9.5, 9.5]],
+    vest: { ano: 1986, curso: "Letras", it: [["Redação", 10], ["Língua Portuguesa", 10], ["Literatura", 10], ["Língua Estrangeira", 9.8], ["Conhecimentos Gerais", 9.6]], tag: "Aprovada em 3º lugar" },
+    fac: { curso: "Letras", it: [["Linguística I", 10], ["Teoria Literária", 10], ["Língua Portuguesa III", 10], ["Literatura Brasileira", 10], ["Latim", 9.5], ["Didática", 9.8]] },
+    assina: "Marta H. Ferraz", frase: "Não espero de você menos do que eu exigi de mim.",
+  },
+};
+const fcNt = v => (Math.round(v * 10) / 10).toFixed(1).replace(".", ",");
+const fcMed = a => a.reduce((s, x) => s + x, 0) / a.length;
+const fcCls = v => v >= 10 ? "dez" : v < 7 ? "baixa" : "";
+const FC_AREAS = ["Linguagens", "Humanas", "Natureza", "Matemática"];
+function fichaCV(F) {
+  const tl = (t, a) => `<h4>${t}</h4><ol class="fc-tl">${a.map(x => `<li><span>${esc(x[0])}</span><div><b>${esc(x[1])}</b><small>${esc(x[2])}</small></div></li>`).join("")}</ol>`;
+  return `<dl class="fc-dados"><div><dt>Nome</dt><dd>${esc(F.nome)}</dd></div><div><dt>Nascimento</dt><dd>${F.nasc} · ${F.idade} anos</dd></div><div><dt>Natural de</dt><dd>${esc(F.natural)}</dd></div><div><dt>Endereço</dt><dd>${esc(F.end)}</dd></div></dl>
+    ${tl("Formação", F.formacao)}${tl("Experiência", F.exp)}
+    <h4>Conquistas</h4><ul class="fc-conq">${F.conq.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
+    <h4>Habilidades</h4><p class="fc-chips">${F.hab.map(h => `<span>${esc(h)}</span>`).join("")}</p>
+    <h4>Vida</h4><p>${esc(F.vida)}</p><h4>Fora dos estudos</h4><p>${esc(F.hobbies)}</p>
+    <blockquote class="fc-porque"><small>Por que eu ensino</small>${esc(F.porque)}</blockquote>`;
+}
+function fichaBol(F) {
+  const mats = F.mats || FC_MAT, medias = F.em.map(fcMed), mg = fcMed(medias);
+  const em = `<h4>${F.antigo ? "2º grau" : "Ensino médio"} · 3º ano · ${F.ano}</h4><p class="fc-esc">${esc(F.escola)}</p>
+    <div class="fc-tab-w"><table class="fc-tab"><thead><tr><th>Disciplina</th><th>1º</th><th>2º</th><th>3º</th><th>4º</th><th>Média</th></tr></thead><tbody>
+    ${F.em.map((r, i) => `<tr><td>${esc(mats[i])}</td>${r.map(v => `<td class="${fcCls(v)}">${fcNt(v)}</td>`).join("")}<td class="m ${fcCls(medias[i])}">${fcNt(medias[i])}</td></tr>`).join("")}</tbody></table></div>
+    <div class="fc-mg"><div><small>Média geral</small><b>${fcNt(mg)}</b></div><span class="fc-carimbo">${F.antigo || F === FICHA.bia ? "Aprovada" : "Aprovado"}</span></div>`;
+  const enem = F.enem ? `<h4>ENEM</h4><div class="fc-enem ${F.enem.length > 1 ? "duas" : ""}">${F.enem.map((e, k) => { const r = e.red.reduce((s, x) => s + x, 0), m = fcMed([...e.n, r]), ant = k ? F.enem[k - 1] : null, antM = ant ? fcMed([...ant.n, ant.red.reduce((s, x) => s + x, 0)]) : 0;
+      return `<section><p class="fc-ano">${e.ano} <small>${esc(e.tag)}</small></p><ul class="fc-areas">${e.n.map((v, i) => `<li><span>${FC_AREAS[i]}</span><b>${v}</b></li>`).join("")}<li class="red"><span>Redação</span><b>${r}</b></li></ul>
+        <p class="fc-comp">${e.red.map((c, i) => `<span title="Competência ${i + 1}"><i style="--p:${c / 2}%"></i>C${i + 1} ${c}</span>`).join("")}</p>
+        <p class="fc-media">Média ${fcNt(m)}${ant ? ` <em>+${Math.round(m - antM)} pontos</em>` : ""}</p></section>`; }).join("")}</div>` : "";
+  const vest = F.vest ? `<h4>Vestibular ${F.vest.ano} · ${esc(F.vest.curso)}</h4><ul class="fc-lista">${F.vest.it.map(x => `<li><span>${esc(x[0])}</span><b class="${fcCls(x[1])}">${fcNt(x[1])}</b></li>`).join("")}</ul><p class="fc-media"><em>${esc(F.vest.tag)}</em></p>` : "";
+  const cr = fcMed(F.fac.it.map(x => x[1]));
+  const fac = `<h4>Faculdade · ${esc(F.fac.curso)}</h4><ul class="fc-lista">${F.fac.it.map(x => `<li><span>${esc(x[0])}</span><b class="${fcCls(x[1])}">${fcNt(x[1])}</b></li>`).join("")}</ul><p class="fc-media">Coeficiente de rendimento <b>${fcNt(cr)}</b></p>`;
+  return em + enem + vest + fac + `<div class="fc-ass"><p>“${esc(F.frase)}”</p><span>${esc(F.assina)}</span></div>`;
+}
+function abrirFicha(m, aba) {
+  if (!FICHA[m]) return; const F = FICHA[m], x = MENTORES[m];
+  modal(`<div class="ficha fc-${m}" style="--mc:${x.cor}">
+    <button class="fc-x" data-act="fecharModal" aria-label="Fechar">✕</button>
+    <header class="fc-cab"><img src="${mImg(m, "feliz")}" alt=""><div><h3>${esc(x.nome)}</h3><p>${esc(F.hoje)}</p><p class="fc-mini">${F.idade} anos · ${esc(F.natural)}</p></div></header>
+    <div class="fc-abas" role="tablist"><button role="tab" aria-selected="${aba !== "bol"}" data-act="fichaAba" data-m="${m}" data-a="cv">📄 Currículo</button><button role="tab" aria-selected="${aba === "bol"}" data-act="fichaAba" data-m="${m}" data-a="bol">📊 Boletim</button></div>
+    <div class="fc-corpo">${aba === "bol" ? fichaBol(F) : fichaCV(F)}</div>
+    <p class="fc-rod">Mentor da Gabarita</p></div>`);
+  const c = document.querySelector("#modal .card"); if (c) c.scrollTop = 0;
+}
+ACT.ficha = b => abrirFicha(b.dataset.m || mentorAtual(), "cv");
+ACT.fichaAba = b => abrirFicha(b.dataset.m, b.dataset.a);
+
+/* ---------- professores recomendados + aula exata por assunto ---------- */
+const pfBusca = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+const PROFS = {
+  gis: { n: "Prof.ª Gis (Gis com Giz)", canal: "https://www.youtube.com/@Giscomgiz", q: "Gis com Giz" },
+  procopio: { n: "Rafael Procopio", canal: "https://www.youtube.com/@MatematicaRio", q: "Matemática Rio Procopio" },
+  ivys: { n: "Ivys Urquiza (Física Total)", q: "Física Total Ivys" },
+  boaro: { n: "Professor Boaro", q: "Professor Boaro física" },
+  michel: { n: "Michel Arthaud (Café com Química)", q: "Café com Química Michel" },
+  valim: { n: "Paulo Valim (Química Em Ação)", q: "Química Em Ação Paulo Valim" },
+  jubilut: { n: "Paulo Jubilut (Biologia Total)", q: "Biologia Total Jubilut" },
+  samuel: { n: "Samuel Cunha", q: "Biologia com Samuel Cunha" },
+  debora: { n: "Débora Aladim", q: "Débora Aladim" },
+  solla: { n: "Walter Solla (Se Liga)", q: "Se Liga Nessa História Walter Solla" },
+  rodrigo: { n: "Rodrigo Rodrigues (Geobrasil)", q: "Geobrasil Rodrigo Rodrigues" },
+  ceg: { n: "Curso Enem Gratuito", q: "Curso Enem Gratuito" },
+  renno: { n: "Pedro Rennó", q: "Professor Rennó" },
+  noslen: { n: "Professor Noslen", q: "Professor Noslen" },
+  zica: { n: "Redação e Gramática Zica", q: "Redação e Gramática Zica" },
+  assaad: { n: "Pedro Assaad", canal: "https://www.youtube.com/@PedroAssaad", q: "Pedro Assaad" },
+};
+/* titular e reserva de cada matéria */
+const EQUIPE = {
+  "Matemática": ["gis", "procopio"], "Física": ["ivys", "boaro"], "Química": ["michel", "valim"], "Biologia": ["jubilut", "samuel"],
+  "História": ["debora", "solla"], "Geografia": ["rodrigo", "ceg"], "Filosofia": ["renno", "ceg"], "Sociologia": ["renno", "ceg"],
+  "Português": ["noslen", "zica"], "Redação": ["assaad", "noslen"],
+};
+/* aula exata por assunto: [professor, id do vídeo no YouTube, título, formato] */
+const AULAS_P = {
+  "Matemática|Porcentagem e juros": [["gis", "ZSg7J22y6lQ", "Porcentagem: como calcular", "aula"], ["procopio", "G21-qBaJuxs", "Revisão de proporcionalidade: regra de três, porcentagem e escala", "aulão"]],
+  "Matemática|Razão, proporção e regra de três": [["gis", "Kf_YzZ0CnIs", "Razão e proporção: aula 1", "aula"], ["procopio", "G21-qBaJuxs", "Revisão de proporcionalidade: razão, proporção e regra de três", "aulão"]],
+  "Matemática|Escalas e unidades": [["procopio", "G21-qBaJuxs", "Revisão de proporcionalidade: escala, regra de três e porcentagem", "aulão"], ["ceg", "3pSyDmUXvks", "Escalas e conversão de unidades na prática", "aula"]],
+  "Matemática|Estatística (média, mediana, moda)": [["gis", "GIzwKJL33_g", "Média, moda e mediana", "aula"], ["gis", "JQ91E7UeQ3g", "Média ponderada", "aula"]],
+  "Matemática|Probabilidade": [["gis", "AZH67sWDW5w", "Probabilidade: como calcular", "aula"], ["procopio", "-AdhLmhLZvU", "Introdução à probabilidade", "aulão"]],
+  "Matemática|Análise combinatória": [["gis", "xC9RNdce-mg", "Princípio fundamental da contagem", "aula"]],
+  "Matemática|Funções (afim e quadrática)": [["gis", "1laJ-1D372Y", "Função afim: resumão", "aula"], ["gis", "mX3Xeq4QEyQ", "Função quadrática: gráfico, raízes e problemas", "aula"]],
+  "Matemática|Geometria plana": [["gis", "oQtjuoApc7c", "Área das figuras planas: resumo", "aula"]],
+  "Matemática|Geometria espacial": [["gis", "Gvcru8fqqcA", "Prisma: áreas e volume", "aula"], ["gis", "7WpCm8fH1i8", "Cilindro: área e volume", "aula"]],
+  "Matemática|Leitura de gráficos e tabelas": [["procopio", "O749vTdTYNI", "Gráficos no ENEM em 5 questões", "questões"], ["procopio", "NACfvQrDt18", "3 questões de gráficos e tabelas do ENEM", "questões"]],
+  "Matemática|Progressões": [["gis", "jgN7nF7UI2Y", "PA: fórmula do termo geral", "aula"], ["gis", "lyklfilW_WY", "PG: primeiros conceitos", "aula"]],
+  "Matemática|Logaritmo e exponencial": [["procopio", "Xsq-rsGROzQ", "Logaritmo no ENEM em 5 questões", "questões"]],
+  "Redação|Estrutura da redação": [["noslen", "MeKHJVPNV30", "Como montar cada parte da redação", "aula"], ["noslen", "aWmLZGrBjP8", "Formato da redação, correção e o que zera (MEC)", "aula"]],
+  "Redação|Competência 1": [["noslen", "AMbFB_cFYek", "Competência 1: norma culta sem perder ponto", "aula"]],
+  "Redação|Argumentação": [["noslen", "IGmZHrihXN8", "Como argumentar bem na redação", "aula"], ["noslen", "S-xzDoMW5P8", "Competências 3 e 4 explicadas (MEC)", "aula"]],
+  "Redação|Competência 4": [["noslen", "kGeeuAq9xhc", "Competência 4: coesão e conectivos", "aula"]],
+};
+/* aulas do Pedro Assaad (Plataforma Assaad) que encaixam em cada parte da redação */
+const AS_RED_MAP = { "Estrutura da redação": "lendo-minha-redacao-nota-1000-assista-e-aprenda-a-fazer-igual", "Competência 1": "nunca-mais-perca-ponto-na-competencia-1-da-redacao-enem", "Repertório": "aulao-supremo-de-repertorios-na-introducao-e-no-desenvolvimento", "Argumentação": "aulao-de-argumentacao-redacao-enem-gratuito-evento-5-meses-em-5-dias-a", "Proposta de intervenção": "aulao-de-proposta-de-intervencao-redacao-enem" };
+const RED_TOP = ["Estrutura da redação", "Competência 1", "Repertório", "Argumentação", "Competência 4", "Proposta de intervenção"];
+const redTopico = a => { a = sem(String(a || "")); return RED_TOP.find(t => a.includes(sem(t))) || (/interven|c5|competencia 5/.test(a) ? "Proposta de intervenção" : /repert|c2|competencia 2/.test(a) ? "Repertório" : /argument|c3|competencia 3/.test(a) ? "Argumentação" : /coes|conectiv|c4/.test(a) ? "Competência 4" : /gramat|norma|c1/.test(a) ? "Competência 1" : "Estrutura da redação"); };
+
+/* vídeo que saiu do ar: a miniatura do YouTube volta como imagem padrão de 120px */
+const YT_MORTO_K = "gb-yt-morto";
+const ytMortos = () => { try { return JSON.parse(localStorage.getItem(YT_MORTO_K) || "{}"); } catch { return {}; } };
+const ytMorto = id => !!ytMortos()[id];
+function ytMarcarMorto(id) { try { const m = ytMortos(); if (m[id]) return; m[id] = hoje(); localStorage.setItem(YT_MORTO_K, JSON.stringify(m)); } catch {} setTimeout(render, 50); }
+const votoAula = k => (S.votoAula || {})[k] || 0;
+
+{ const vd0 = videosDe;
+  videosDe = function (ass, mat) {
+    const r = vd0(ass, mat), eq = EQUIPE[mat];
+    const top = mat === "Redação" ? redTopico(ass) : ass;
+    const lista = AULAS_P[mat + "|" + top] || [];
+    let nossas = lista.filter(x => !ytMorto(x[1])).map(([p, id, t, f]) => ({ t, c: PROFS[p].n + (f ? " · " + f : ""), u: "https://www.youtube.com/watch?v=" + id, k: "yt:" + id, yt: id, p }));
+    let resto = r.cur;
+    if (mat === "Redação" && AS_RED_MAP[top] && AS_AULAS[AS_RED_MAP[top]]) { const a = asAula(AS_RED_MAP[top]); resto = [a].concat(resto.filter(x => x.k !== a.k)); }
+    let cur = nossas.concat(resto.filter(x => !nossas.some(n => n.u === x.u)));
+    cur = cur.map((v, i) => [v, i]).sort((a, b) => ((votoAula(a[0].k) < 0) - (votoAula(b[0].k) < 0)) || a[1] - b[1]).map(x => x[0]);
+    const pr = eq ? PROFS[eq[cur.length && cur[0].p === eq[1] ? 0 : 1]] : null;
+    const busca = pr ? { t: `Buscar “${ass}” com ${pr.n}`, c: "Busca no YouTube", u: pfBusca(`${pr.q} ${ass} ENEM`), k: "b:" + mat + ":" + ass } : r.busca;
+    return { cur, busca };
+  };
+}
+vidHTML = function (ass, mat, titulo) {
+  const { cur, busca } = videosDe(ass, mat), v = cur[0] || busca, visto = S.vistos[v.k], o = cur[1] || (cur.length ? busca : null), vt = votoAula(v.k);
+  const th = v.yt ? `<img class="pv-th" src="https://i.ytimg.com/vi/${esc(v.yt)}/mqdefault.jpg" alt="" loading="lazy" data-yt="${esc(v.yt)}">` : `<span class="th">${PLAY}</span>`;
+  return `<div class="vid pv">${th}<div><span class="small" style="font-weight:700;color:var(--plum2)">${esc(titulo || (v.p ? "Aula recomendada pra destravar" : v.hoe ? "Sua aula do Hackeando pra destravar" : "Aula pra destravar"))}</span><b>${esc(v.t)}</b><span class="src">${esc(v.c)}${visto ? " · assistida" : ""}</span></div>
+    <div class="acts"><a class="btn sm" style="background:var(--plum)" href="${esc(v.u)}" target="_blank" rel="noopener" data-act="vid" data-k="${esc(v.k)}">${cur.length ? "Assistir a aula" : "Buscar a aula"}${visto ? "" : " · +10 XP"}</a>
+    <button class="btn ghost sm" data-act="treinarAss" data-m="${esc(mat)}" data-a="${esc(ass)}">Treinar ${esc(ass.length > 26 ? "este assunto" : ass)}</button>
+    ${o ? `<a class="btn ghost sm" href="${esc(o.u)}" target="_blank" rel="noopener" data-act="vid" data-k="${esc(o.k)}">${cur[1] ? (o.p && o.p !== v.p ? "Aula com " + esc(PROFS[o.p].n.split(" (")[0]) : "Outra aula") : "Procurar outra"}</a>` : ""}</div>
+    ${cur.length ? `<div class="pv-voto">${vt ? `<span class="small mute">${vt > 0 ? "Você marcou que entendeu 👍" : "Anotado: próxima vez vem outra aula 👎"}</span>` : `<span class="small mute">Essa aula te ajudou?</span><button class="btn ghost sm" data-act="votoAula" data-k="${esc(v.k)}" data-v="1">👍 Entendi</button><button class="btn ghost sm" data-act="votoAula" data-k="${esc(v.k)}" data-v="-1">👎 Não entendi</button>`}</div>` : ""}</div>`;
+};
+ACT.votoAula = b => { S.votoAula = S.votoAula || {}; const v = +b.dataset.v; S.votoAula[b.dataset.k] = v; save(); toast(v > 0 ? "Boa! Anotado que essa aula funcionou" : "Beleza, vou te mostrar outra aula desse assunto", 0); render(); };
+
+/* página da equipe de professores */
+function vProfessores() {
+  const linha = (mat, [t, r]) => `<section class="card pf-m"><h3>${esc(mat)}</h3>${[[t, "Titular"], [r, "Reserva"]].map(([p, papel]) => { const P = PROFS[p], n = (p === "assaad" && mat === "Redação" ? Object.keys(AS_RED_MAP).length : 0) + Object.keys(AULAS_P).filter(k => k.startsWith(mat + "|") && AULAS_P[k].some(a => a[0] === p)).length;
+    return `<div class="pf-p"><div><span class="small mute">${papel}</span><b>${esc(P.n)}</b>${n ? `<span class="small mute">${n} ${n > 1 ? "assuntos" : "assunto"} com aula escolhida</span>` : ""}</div><a class="btn ghost sm" href="${esc(P.canal || pfBusca(P.q))}" target="_blank" rel="noopener">Ver canal</a></div>`; }).join("")}</section>`;
+  return `<div class="pf"><section class="card pf-cab"><h2>Professores recomendados</h2><p class="small">Os melhores professores do YouTube pra ENEM, dois por matéria. No cronograma, cada assunto já vem com a aula certa. Se uma aula não ajudar, marque 👎 que a Gabarita te mostra outra.</p></section>
+    <div class="grid g2">${Object.entries(EQUIPE).map(([m, e]) => linha(m, e)).join("")}</div>
+    <p class="small mute pf-nota">Indicação da Gabarita. Os professores não têm vínculo com a plataforma; as aulas são gratuitas e ficam no canal de cada um.</p></div>`;
+}
+VIEWS.professores = vProfessores; ROTAS.push(["professores"]);
+{ const iM = NAV.findIndex(x => x[0] === "materiais"); if (!NAV.some(x => x[0] === "professores")) NAV.splice(iM >= 0 ? iM + 1 : NAV.length, 0, ["professores", "Professores", "user"]); }
+{ const r0 = render; render = function () { const r = r0.apply(this, arguments);
+  document.querySelectorAll("img[data-yt]:not([data-ok])").forEach(img => { img.dataset.ok = "1"; const chk = () => { if (img.naturalWidth && img.naturalWidth <= 120) ytMarcarMorto(img.dataset.yt); }; if (img.complete) chk(); else img.addEventListener("load", chk); });
+  return r; }; }
 
 try { if (S.crono && S.crono.inicio !== segunda(hoje())) { planVirada(); arquivarSemana(); if (S.plan) planSemana(); else gerarSemana(); save(); } } catch (e) { console.error(e); reportarErro(e, "virada"); }
 try { conquistasCheck(); } catch (e) { console.error(e); }
