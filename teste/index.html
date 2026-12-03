@@ -2995,9 +2995,10 @@ let IA = null, IAimg = false;
 let PERSONA = "Você é o tutor da Gabarita, uma plataforma gamificada de estudos para o ENEM. Fale em português do Brasil, como um parceiro de estudo animado e direto: frases curtas, linguagem simples, sem gíria forçada e sem exagerar em emojis. Nunca invente dados oficiais do ENEM.";
 function iaErro(e) {
   const c = e && e.code;
-  if (c === "rate_limited") return "A IA está com muitos pedidos agora. Espera um minutinho e tenta de novo.";
+  if (c === "rate_limited") return "A IA está com muitos pedidos agora. Espera um minutinho e tenta de novo." + (window.__gbIAerr ? " (detalhe: " + window.__gbIAerr + ")" : "") + "";
   if (c === "not_granted") return "Entre com sua conta Google para usar a IA.";
-  return "Não deu certo agora. Tenta de novo em instantes.";
+  if (c === "timeout") return "A IA demorou demais pra responder. Tenta de novo.";
+  return "Não deu certo agora. Tenta de novo em instantes." + (window.__gbIAerr ? " (detalhe: " + window.__gbIAerr + ")" : "");
 }
 const carregando = t => `<div class="loading"><span class="spin"></span>${esc(t)}</div>`;
 
@@ -6926,7 +6927,7 @@ function dLinhaHTML(i, k) {
   </div>`;
 }
 function vDiag2() {
-  if (!ENEM.length) return `<div class="top"><div><h1>Diagnóstico</h1></div></div>${carregando("Carregando as provas do ENEM...")}`;
+  if (!ENEM.length) return `<div class="top"><div><h1>Diagnóstico</h1></div></div>${ENEM_OK ? `<section class="card"><p>Não consegui carregar as questões do ENEM. Confere sua internet e tenta de novo.</p><button class="btn" style="margin-top:10px" onclick="location.reload()">Tentar de novo</button></section>` : carregando("Carregando as provas do ENEM...")}`;
   if (S.dgRun && S.dgRun.itens.length) return dQuestaoHTML();
   if (S.dgRes && !DG.novo) return dResultadoHTML();
   return dInicioHTML();
