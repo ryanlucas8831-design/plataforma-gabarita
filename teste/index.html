@@ -1036,6 +1036,154 @@ html:not(.tema) .cont .btn,html:not(.tema) .cont a.btn{color:var(--tinta)}
 .dg-prox{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1.5px solid var(--tinta);box-shadow:5px 5px 0 var(--azul)}
 .dg-prox>div{flex:1 1 280px}
 @media (prefers-reduced-motion:reduce){.dg-carta{transition:none}}
+/* ================= JOGO (Fase 3) ================= */
+.pill.coin{background:var(--amareloS);color:var(--tinta);border:1.5px solid #E8C93A;position:relative;text-decoration:none}
+.pill.coin b{font-weight:800}
+.pill.coin.pulso{animation:coinPulso .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes coinPulso{40%{transform:scale(1.18)}}
+.coin-voa{position:absolute;right:4px;top:-4px;font:800 13px var(--disp);color:#9A6700;pointer-events:none;animation:coinVoa .9s ease-out forwards}
+@keyframes coinVoa{to{transform:translateY(-22px);opacity:0}}
+
+/* molduras */
+.ava.mold-bolinha{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--tinta);outline:2px dotted var(--tinta);outline-offset:4px}
+.ava.mold-marca{box-shadow:0 0 0 3px #fff,0 0 0 7px var(--amarelo)}
+.ava.mold-ouro{box-shadow:0 0 0 2px #fff,0 0 0 5px #D4A017,0 0 12px 3px rgba(212,160,23,.55)}
+.ava.mold-fogo{box-shadow:0 0 0 2px #fff,0 0 0 4px #F05A28,0 0 14px 4px rgba(240,90,40,.6);animation:fogo 1.4s ease-in-out infinite}
+@keyframes fogo{50%{box-shadow:0 0 0 2px #fff,0 0 0 4px #FFB020,0 0 20px 6px rgba(255,140,30,.7)}}
+@media (prefers-reduced-motion:reduce){.ava.mold-fogo{animation:none}}
+.rk-tit{display:block;font:700 12.5px var(--mao);color:var(--azul)}
+.rkr.sobe{background:linear-gradient(90deg,rgba(21,137,90,.09),transparent 70%)}
+.rkr.desce{background:linear-gradient(90deg,rgba(217,58,69,.08),transparent 70%)}
+
+/* baú */
+.bau-m{text-align:center;padding:4px 0}.bau-t{position:relative;z-index:2}
+.bau-t{font:800 20px var(--disp);margin-bottom:6px}
+.bau{border:0;background:none;padding:0;width:min(250px,70vw);display:block;margin:0 auto;cursor:pointer}
+.bau-svg{width:100%;overflow:visible}
+.bau-raios path{fill:#FFDD3C;opacity:0;transform-origin:100px 96px}
+.bau-tampa{transform-box:fill-box;transform-origin:0% 100%;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.bau:not(.aberto):not(.abrindo) .bau-svg{animation:bauRespira 2.2s ease-in-out infinite}
+@keyframes bauRespira{50%{transform:translateY(-4px)}}
+.bau.abrindo .bau-svg{animation:bauTreme .7s ease-in-out}
+@keyframes bauTreme{0%,100%{transform:none}15%{transform:rotate(-6deg)}30%{transform:rotate(6deg)}45%{transform:rotate(-5deg)}60%{transform:rotate(5deg)}75%{transform:rotate(-3deg) scale(1.04)}}
+.bau.aberto .bau-tampa{transform:translate(-2px,-12px) rotate(-14deg)}
+.bau.aberto .bau-raios path{animation:raio 2.4s linear infinite,raioIn .4s ease-out forwards}
+.bau.aberto .bau-raios{animation:gira 8s linear infinite;transform-origin:100px 96px}
+@keyframes raioIn{to{opacity:.55}}
+@keyframes gira{to{transform:rotate(360deg)}}
+.bau-dica{font:700 15px var(--mao);color:var(--mute);margin-top:6px}
+.bau-premios{display:grid;gap:8px;margin-top:6px}
+.premio{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--tinta);border-radius:14px;padding:10px 14px;box-shadow:3px 3px 0 var(--amarelo);animation:premioIn .45s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*.18s);text-align:left}
+.premio span{font-size:26px}.premio b{font-size:15.5px}
+@keyframes premioIn{from{opacity:0;transform:translateY(14px) scale(.9)}}
+@media (prefers-reduced-motion:reduce){.bau-svg,.bau-raios,.bau-raios path,.premio{animation:none!important}.bau.aberto .bau-raios path{opacity:.55}}
+
+/* festa e evolução */
+.festa,.evo{text-align:center;position:relative;overflow:hidden;padding:6px 0}
+.festa-raios{position:absolute;left:50%;top:90px;width:560px;height:560px;margin:-280px 0 0 -280px;background:repeating-conic-gradient(from 0deg,rgba(255,221,60,.35) 0 10deg,transparent 10deg 30deg);border-radius:50%;animation:gira 14s linear infinite;pointer-events:none}
+.festa-m{position:relative;width:150px;height:150px;object-fit:cover;object-position:50% 8%;border-radius:50%;border:3px solid var(--tinta);background:#fff;animation:gbPula .6s cubic-bezier(.3,1.6,.5,1)}
+.festa-l{position:relative;font:800 26px var(--disp);margin-top:8px}
+.festa-n{position:relative;display:flex;justify-content:center;align-items:center;gap:14px;margin:6px 0}
+.festa-n span{font:800 36px var(--disp);color:var(--mute);text-decoration:line-through;text-decoration-thickness:3px}
+.festa-n b{font:800 72px/1 var(--disp);background:linear-gradient(transparent 58%,var(--amarelo) 58%);padding:0 10px;animation:gbPula .6s cubic-bezier(.3,1.6,.5,1) .2s both}
+.festa-div,.festa-f{position:relative}
+.festa-f{font-size:15.5px;margin-top:6px}
+.evo-anim{position:relative;height:120px;display:grid;place-items:center}
+.evo-anim span{position:absolute;font-size:88px;line-height:1}
+.evo-de{animation:evoSai 1.2s ease-in forwards}
+.evo-para{opacity:0;animation:evoEntra .8s cubic-bezier(.3,1.6,.5,1) 1s forwards;filter:drop-shadow(0 0 18px rgba(255,221,60,.9))}
+@keyframes evoSai{0%{transform:none}50%{transform:scale(1.15) rotate(-8deg);filter:brightness(1.6)}100%{transform:scale(0) rotate(180deg);opacity:0}}
+@keyframes evoEntra{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+.evo-t{font-size:18px;margin-top:6px}
+
+/* loja */
+.lj-saldo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border:1.5px solid var(--tinta);box-shadow:5px 5px 0 #E8C93A;margin-bottom:8px}
+.lj-saldo>div:first-child{display:flex;align-items:center;gap:8px}
+.lj-coin{font-size:34px}.lj-saldo .num{font-size:34px;font-family:var(--disp)}
+.lj-inv{display:flex;gap:12px;font-weight:700;flex:1}
+.lj-sec{margin-top:22px}.lj-sec h2{margin-bottom:8px}
+.lj-sub{margin:-4px 0 10px}
+.lj-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.lj-item{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line2);border-radius:16px;padding:12px 14px}
+.lj-item.uso{border-color:var(--tinta);box-shadow:3px 3px 0 var(--azul)}
+.lj-item.trancado{opacity:.7}
+.lj-emo{font-size:30px;width:44px;text-align:center;flex:none}
+.lj-sw{width:44px;height:44px;border-radius:12px;border:1.5px solid;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px;flex:none}
+.lj-sw i{border-radius:50%}.lj-sw i:first-child{grid-column:1/-1;border-radius:6px}
+.lj-ava{width:40px!important;height:40px!important;font-size:15px;flex:none;margin:0 2px}
+.lj-txt{flex:1;display:grid;gap:2px;min-width:0}
+.lj-txt b{font-size:15px}.lj-txt small{color:var(--mute);font-size:13px;line-height:1.35}
+.lj-acao{display:grid;justify-items:end;gap:4px}
+
+/* efeitos */
+.fx-estrelas{position:fixed;left:50%;bottom:30%;width:0;height:0;z-index:9500;pointer-events:none}
+.fx-estrelas i{position:absolute;font-style:normal;font-size:calc(22px*var(--s));animation:estrela 1.3s cubic-bezier(.2,.8,.2,1) var(--d) forwards;opacity:0}
+@keyframes estrela{0%{opacity:0;transform:translate(0,0) scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),-260px) scale(1) rotate(160deg)}}
+.fx-carimbo{position:fixed;inset:0;display:grid;place-items:center;z-index:9500;pointer-events:none}
+.fx-carimbo span{font:900 clamp(34px,9vw,64px) var(--disp);letter-spacing:.04em;color:#C2223B;border:6px solid #C2223B;border-radius:14px;padding:6px 18px;transform:rotate(-12deg);background:rgba(255,255,255,.75);animation:carimbo 1.2s cubic-bezier(.3,1.4,.5,1) forwards;mix-blend-mode:multiply}
+@keyframes carimbo{0%{opacity:0;transform:rotate(-12deg) scale(2.4)}18%{opacity:1;transform:rotate(-12deg) scale(1)}75%{opacity:1}100%{opacity:0}}
+
+/* dicas, segunda chance, reação do mentor */
+.dica-bar{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.dica-box{margin-top:12px;background:#FFF8D6;border:1.5px solid #F0D873;border-radius:14px;padding:11px 13px}
+.dica-box b{font-size:14.5px}.dica-box p{margin-top:4px;font-size:15px;line-height:1.5}
+.chance-box{margin-top:14px;background:#FFF2F2;border:1.5px solid #F2B3B6;border-radius:14px;padding:12px 14px}
+.chance-box p{font-size:14.5px;margin-top:2px}
+.chance-box~.cdfq{display:none}
+.alt.riscada{opacity:.45;text-decoration:line-through}
+.reacao{display:flex;align-items:center;gap:10px;margin-bottom:12px;background:#fff;border:1.5px solid var(--line2);border-left:5px solid var(--mc);border-radius:14px;padding:8px 12px 8px 8px;animation:gbSobe .35s ease both}
+.reacao img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 6%;background:color-mix(in srgb,var(--mc) 14%,#fff);flex:none}
+.reacao p{font-size:15px}.reacao b{font:700 14px var(--mao);color:var(--mc);margin-right:4px}
+.tava-img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 6%;background:var(--soft2);flex:none}
+
+/* mentor no início */
+.mi{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:end;gap:6px;margin-top:16px;border-bottom:1.5px solid var(--tinta)}
+.mi img{width:110px;height:110px;object-fit:cover;object-position:50% 6%}
+.mi-fala{background:#fff;border:1.5px solid var(--tinta);border-radius:16px;padding:10px 13px 12px;margin-bottom:12px;box-shadow:4px 4px 0 var(--mc)}
+.mi-fala b{display:block;font:700 13.5px var(--mao);color:var(--mc)}
+.mi-fala p{font-weight:600;font-size:15.5px;line-height:1.4}
+.mi-acoes{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.atalhos{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:520px){.atalhos{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* trilha */
+.tr-mats{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.tr-mat{flex:none;display:grid;justify-items:center;gap:1px;min-width:92px;padding:8px 10px;border-radius:14px;border:1.5px solid var(--line2);background:#fff}
+.tr-mat span{font-size:22px}.tr-mat b{font-size:12.5px;white-space:nowrap}.tr-mat small{font-size:11.5px;color:var(--mute)}
+.tr-mat.sel{border-color:var(--tinta);box-shadow:3px 3px 0 var(--mc)}
+.tr-cab{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--tinta);border-radius:18px;padding:12px 16px;margin:6px 0 10px;box-shadow:4px 4px 0 var(--mc)}
+.tr-cab-emo{font-size:34px}.tr-cab>div{flex:1}
+.tr-mapa{position:relative;max-width:520px;margin:0 auto 30px}
+.tr-linha{position:absolute;inset:0;width:100%;height:100%}
+.tr-linha polyline{fill:none;stroke:#9AA3B5;stroke-width:4;stroke-dasharray:2 10;stroke-linecap:round}
+.tr-no{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;width:200px}
+.tr-no>button{width:74px;height:74px;border-radius:50%;border:3px solid var(--tinta);background:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 6px 0 var(--tinta);transition:transform .12s,box-shadow .12s;position:relative;z-index:1}
+.tr-no>button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--tinta)}
+.tr-no.ok>button{background:var(--mc);color:#fff;font-weight:800}
+.tr-no.coroa>button{background:var(--amarelo)}
+.tr-no.atual>button{background:#fff;box-shadow:0 6px 0 var(--tinta),0 0 0 8px color-mix(in srgb,var(--mc) 25%,transparent);animation:noPulsa 1.8s ease-in-out infinite}
+@keyframes noPulsa{50%{box-shadow:0 6px 0 var(--tinta),0 0 0 14px color-mix(in srgb,var(--mc) 12%,transparent)}}
+.tr-no.trancada>button{background:#E9ECF1;border-color:#A9B0BE;box-shadow:0 6px 0 #A9B0BE;font-size:24px}
+.tr-no.boss>button{width:88px;height:88px;font-size:36px}
+.tr-no.nega>button{animation:nega .4s}
+@keyframes nega{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tr-lbl{margin-top:10px;text-align:center;display:grid;background:rgba(255,255,255,.92);border-radius:10px;padding:3px 8px}
+.tr-lbl b{font-size:13px;line-height:1.25}.tr-lbl small{font-size:11.5px;color:var(--mute)}
+.tr-no.trancada .tr-lbl{opacity:.6}
+.tr-voce{position:absolute;left:calc(50% + 46px);top:-12px;display:flex;align-items:center;gap:4px;z-index:2;pointer-events:none}
+.tr-voce img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 6%;border:2px solid var(--tinta);background:#fff}
+.tr-voce em{font:700 13px var(--mao);font-style:normal;background:#fff;border:1.5px solid var(--tinta);border-radius:10px;padding:2px 8px;white-space:nowrap}
+@media (max-width:420px){.tr-voce em{display:none}}
+@media (prefers-reduced-motion:reduce){.tr-no.atual>button{animation:none}}
+
+/* liga */
+.liga-card{margin-bottom:16px;display:grid;gap:10px;border:1.5px solid var(--tinta);box-shadow:4px 4px 0 var(--azul)}
+.liga-eu{display:flex;align-items:center;gap:12px}
+.liga-emo{font-size:40px}.liga-eu b{display:block;font:800 22px var(--disp)}
+.liga-escada{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.liga-escada li{flex:1;text-align:center;font-size:20px;padding:6px 0;border-radius:10px;background:var(--soft2);opacity:.5}
+.liga-escada li.ja{opacity:.85}
+.liga-escada li.eu{opacity:1;background:var(--amareloS);outline:2px solid var(--tinta)}
 
 .loginc{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .loginc>div{flex:1 1 260px}.loginc p{margin-top:4px;color:var(--ink2)}
@@ -2844,7 +2992,7 @@ let IA = null, IAimg = false;
     render();
   } catch {}
 })();
-const PERSONA = "Você é o tutor da Gabarita, uma plataforma gamificada de estudos para o ENEM. Fale em português do Brasil, como um parceiro de estudo animado e direto: frases curtas, linguagem simples, sem gíria forçada e sem exagerar em emojis. Nunca invente dados oficiais do ENEM.";
+let PERSONA = "Você é o tutor da Gabarita, uma plataforma gamificada de estudos para o ENEM. Fale em português do Brasil, como um parceiro de estudo animado e direto: frases curtas, linguagem simples, sem gíria forçada e sem exagerar em emojis. Nunca invente dados oficiais do ENEM.";
 function iaErro(e) {
   const c = e && e.code;
   if (c === "rate_limited") return "A IA está com muitos pedidos agora. Espera um minutinho e tenta de novo.";
@@ -2863,8 +3011,8 @@ const divisao = xp => { let d = DIVISOES[0]; for (const x of DIVISOES) if (xp >=
 const proxDiv = xp => DIVISOES.find(x => x.min > xp);
 function sequencia() {
   let k = hoje(), n = 0;
-  if (!(S.dias[k] && S.dias[k].xp > 0)) k = addD(k, -1);
-  while (S.dias[k] && S.dias[k].xp > 0) { n++; k = addD(k, -1); }
+  if (!(S.dias[k] && (S.dias[k].xp > 0 || S.dias[k].prot))) k = addD(k, -1);
+  while (S.dias[k] && (S.dias[k].xp > 0 || S.dias[k].prot)) { n++; k = addD(k, -1); }
   return n;
 }
 function maiorSeq() {
@@ -3992,7 +4140,7 @@ async function ligaIniciar() {
 function ligaPublicar() {
   if (!S.liga || !LIGA_DB || !LIGA_UID) return;
   const sem = semKey(), ant = addD(sem, -7);
-  const corpo = { nome: String(S.nome || "Estudante").slice(0, 30), xp: xpSemana(sem), sem, nivel: nivel(S.xp).L, div: divisao(S.xp).nome, seq: sequencia(), ant: { sem: ant, xp: xpSemana(ant) } };
+  const corpo = { nome: String(S.nome || "Estudante").slice(0, 30), ld: jogo().ligaDiv, tit: jogo().titulo || "", mold: jogo().moldura || "", xp: xpSemana(sem), sem, nivel: nivel(S.xp).L, div: divisao(S.xp).nome, seq: sequencia(), ant: { sem: ant, xp: xpSemana(ant) } };
   const sig = JSON.stringify(corpo); if (sig === ligaUlt) return;
   clearTimeout(ligaT);
   ligaT = setTimeout(async () => { try { await LIGA_DB.doc("liga/" + LIGA_UID).set({ ...corpo, upd: Date.now() }); ligaUlt = sig; } catch (e) { if (e && e.code === "invalid_argument") LIGA_ERR = "semPermissao"; } }, 1500);
@@ -4016,7 +4164,7 @@ function vRanking() {
   <section class="podio">${ordem.map(i => { const x = pod[i]; return `<div class="pd p${i + 1}"><span class="ava" style="width:${i ? 54 : 66}px;height:${i ? 54 : 66}px;font-size:${i ? 20 : 26}px">${esc(x.nome.charAt(0).toUpperCase())}</span><b>${esc(x.nome)}${x.id === LIGA_UID ? " (você)" : ""}</b><span class="small">${fmt(x.xp || 0)} XP</span><div class="base"><span class="emo">${["🥇", "🥈", "🥉"][i]}</span>${i + 1}º</div></div>`; }).join("") || `<p class="mute" style="padding:30px;text-align:center">Ninguém pontuou esta semana ainda. Ganhe XP e assuma o 1º lugar.</p>`}</section>
   <div class="grid" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);margin-top:16px;align-items:start" id="rkGrid">
   <section class="card"><div class="sec-h"><h2>Classificação</h2><span class="chip">${atual.length} ${atual.length === 1 ? "pessoa" : "pessoas"}</span></div>
-    ${atual.length ? atual.map((x, i) => `<div class="rkr ${x.id === LIGA_UID ? "eu" : ""}"><span class="pos">${i + 1}º</span><span class="ava" style="width:36px;height:36px;font-size:14px">${esc(x.nome.charAt(0).toUpperCase())}</span><span style="flex:1"><b>${esc(x.nome)}${x.id === LIGA_UID ? " (você)" : ""}</b><span class="small mute" style="display:block">Nível ${Number(x.nivel) || 1} · ${esc(String(x.div || ""))}${x.seq ? ` · 🔥 ${Number(x.seq)}` : ""}</span></span><b class="num">${fmt(x.xp || 0)} XP</b></div>`).join("") : `<div class="empty">Carregando a liga...</div>`}</section>
+    ${atual.length ? atual.map((x, i) => `<div class="rkr ${x.id === LIGA_UID ? "eu" : ""}"><span class="pos">${i + 1}º</span><span class="ava ${moldOk(x.mold)}" style="width:36px;height:36px;font-size:14px">${esc(x.nome.charAt(0).toUpperCase())}</span><span style="flex:1"><b>${ligaEmo(x.ld)} ${esc(x.nome)}${x.id === LIGA_UID ? " (você)" : ""}</b>${titHTML(x.tit)}<span class="small mute" style="display:block">Nível ${Number(x.nivel) || 1} · ${esc(String(x.div || ""))}${x.seq ? ` · 🔥 ${Number(x.seq)}` : ""}</span></span><b class="num">${fmt(x.xp || 0)} XP</b></div>`).join("") : `<div class="empty">Carregando a liga...</div>`}</section>
   <div class="stack">
     <section class="card"><h3 style="margin-bottom:6px">Você nesta semana</h3><span class="num" style="font-size:34px;color:var(--green)">${fmt(meuXp)} XP</span><p class="small mute">${eu >= 0 ? `${eu + 1}º lugar${eu > 0 ? ` · faltam ${fmt((atual[eu - 1].xp || 0) - (atual[eu].xp || 0) + 1)} XP pra passar ${esc(atual[eu - 1].nome)}` : " · você lidera!"}` : "Seu XP aparece aqui em instantes."}</p>
       <p class="small" style="margin-top:10px">Formas rápidas de pontuar: missões do dia, dia gabaritado (+100), redação corrigida (+150), trilha concluída (+100) e revisões (+20).</p></section>
@@ -4409,10 +4557,10 @@ function qBloco(q, why, topo) {
     ${topo || `<div class="row between" style="margin-bottom:10px">${why ? `<span class="why">${I("target")}${esc(why)}</span>` : `<span class="small mute">${pool().length} questões neste filtro</span>`}<span class="xp">+5 XP, +10 se acertar</span></div>`}
     ${!done ? `<div class="row" style="justify-content:flex-end;margin:-4px 0 6px"><span class="small mute num" id="qtimer">⏱ 0:00</span></div>` : tr ? `<p class="small" style="margin:-4px 0 8px;text-align:right;color:${tr > META_S ? "var(--red)" : "var(--green)"}">⏱ ${fmtS(tr)}${tr > META_S ? " · passou de 3 min" : " · dentro do ritmo"}</p>` : ""}
     ${qHTML(q, { sel, done, act: "alt" })}
-    ${!done ? `<div class="cdfq"><p>Como você está nessa?</p><div class="cdf">${["c", "d", "f"].map(x => `<button class="${x}" data-act="cdfSel" data-k="${x}" aria-pressed="${k === x}" ${x !== "f" && sel == null ? "disabled" : ""}><b><i>${x.toUpperCase()}</i>${CDFT[x][0]}</b><span>${x === "f" && sel == null ? "Não sei fazer" : CDFT[x][1]}</span></button>`).join("")}</div>
+    ${!done ? `${jogoQ(q)}<div class="cdfq"><p>Como você está nessa?</p><div class="cdf">${["c", "d", "f"].map(x => `<button class="${x}" data-act="cdfSel" data-k="${x}" aria-pressed="${k === x}" ${x !== "f" && sel == null ? "disabled" : ""}><b><i>${x.toUpperCase()}</i>${CDFT[x][0]}</b><span>${x === "f" && sel == null ? "Não sei fazer" : CDFT[x][1]}</span></button>`).join("")}</div>
       <div class="row" style="margin-top:14px"><button class="btn" data-act="qconf" ${podeConf ? "" : "disabled"}>${I("check")} Confirmar resposta</button><button class="btn ghost" data-act="qpular">Pular</button>${q.fonte === "IA" ? `<button class="btn ghost sm" data-act="qiaDel" data-id="${q.id}">Apagar esta questão</button>` : ""}</div>
       <p class="note" style="margin-top:8px">${sel == null ? "Marque uma alternativa e depois diga se é certeza, dúvida ou falha." : !k ? "Agora marque C, D ou F." : "Tudo certo. Confirme pra ver o gabarito."}</p></div>`
-    : `${insightHTML(q, sel, k || "f")}
+    : `${reacaoMentor(q, sel, k || "f")}${insightHTML(q, sel, k || "f")}
       ${expHTML(q, sel)}
       ${q.fonte === "ENEM" ? `<a class="btn ghost sm" style="margin-top:12px" href="${esc(resolucaoUrl(q))}" target="_blank" rel="noopener">${I("play")} Procurar a resolução em vídeo do Pedro Assaad</a>` : ""}
       ${!ok || k === "f" ? vidHTML(q.assunto, q.mat) : ""}
@@ -4636,7 +4784,7 @@ function vTutor() {
   const c = U.tchat, msgs = S.tutor, fr = fracos(4), vm = vmapDe(fr).slice(0, 4);
   return `<div class="top"><div><h1>Tutor IA</h1><p>Tira dúvida de qualquer matéria, monta o estudo do dia e indica o vídeo certo. Ele sabe o seu nível em cada assunto.</p></div>${msgs.length ? `<button class="btn ghost sm" data-act="tLimpar">${I("x")} Nova conversa</button>` : ""}</div>
   <div class="chat"><section class="card chatbox">
-    <div class="hd2"><span class="tava">${I("spark")}</span><div><b>Tutor da Gabarita</b><span class="small mute" style="display:block">Feito com Gemini · não estuda por você, estuda com você</span></div></div>
+    <div class="hd2">${tutorAva()}<div><b>${esc(tutorNome())}</b><span class="small mute" style="display:block">Feito com Gemini · não estuda por você, estuda com você</span></div></div>
     <div class="msgs" id="msgs">${msgs.length ? msgs.map((m, i) => `<div class="mb ${m.role === "user" ? "u" : "a"}" ${i === msgs.length - 1 && m.role === "assistant" ? 'id="mbLast"' : ""}>${m.role === "user" ? esc(m.content) : m.content ? renderTxt(m) : '<span class="typing"><i></i><i></i><i></i></span>'}</div>`).join("")
       : `<div class="hello"><span class="tava">${I("spark")}</span><h2>Oi, ${esc(S.nome || "estudante")}!</h2><p class="mute" style="margin-top:6px">Pergunta qualquer coisa. Se quiser um começo, toca numa das sugestões aqui embaixo.</p></div>`}</div>
     ${c.err ? `<p class="err" style="padding:0 18px 8px">${esc(c.err)}</p>` : ""}
@@ -6083,7 +6231,7 @@ const TEMAS = [
   { id: "neon", nome: "Neon", pri: "#22D3EE", bg: "#0A0E13", card: "#121922", ink: "#E6F1FF", fonte: "arred", cantos: "medio", acento: "#A3E635" },
   { id: "pastel", nome: "Pastel", pri: "#E879A6", bg: "#FFF6FA", card: "#FFFFFF", ink: "#3B2A36", fonte: "arred", cantos: "redondo", acento: "#7DD3C0" },
 ];
-const FONTES = { padrao: ["Padrão", '"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif'], classica: ["Clássica", 'Georgia,"Times New Roman",serif'], retro: ["Retrô", '"Courier New",ui-monospace,monospace'], arred: ["Arredondada", 'ui-rounded,"SF Pro Rounded","Nunito","Varela Round",system-ui,sans-serif'] };
+const FONTES = { padrao: ["Padrão", '"Atkinson Next",system-ui,-apple-system,"Segoe UI",sans-serif'], classica: ["Clássica", 'Georgia,"Times New Roman",serif'], retro: ["Retrô", '"Courier New",ui-monospace,monospace'], arred: ["Arredondada", 'ui-rounded,"SF Pro Rounded","Nunito","Varela Round",system-ui,sans-serif'] };
 const CANTOS = { redondo: ["Arredondado", "16px"], medio: ["Médio", "10px"], reto: ["Reto", "3px"] };
 const IMG_KEY = { banner: "gabarita-img-banner", fundo: "gabarita-img-fundo" };
 const hexOk = v => /^#[0-9a-fA-F]{6}$/.test(String(v || "").trim());
@@ -6845,6 +6993,431 @@ Object.assign(ACT, {
   dgShare: () => dCompartilhar(),
   dgVirar: () => { const box = document.querySelector(".dg-cartas"); if (box && !box.classList.contains("viradas")) { DG.virou = true; box.classList.add("viradas"); try { fx("bloco"); } catch {} } },
 });
+
+/* ================= FASE 3: O JOGO ================= */
+Object.assign(ICON, {
+  mapa: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  loja: '<path d="M4 9h16l-1 11H5z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/>',
+});
+function jogo() {
+  const J = S.jogo && typeof S.jogo === "object" ? S.jogo : (S.jogo = {});
+  const def = { moedas: 50, dicas: 3, chances: 1, protetor: 0, itens: [], efeito: "", moldura: "", titulo: "", titulos: [], baus: [{ id: "boas-vindas", tipo: "boas", t: Date.now() }], abertos: [], trilhaOk: {}, trilhaInit: false, ligaDiv: 0, ligaSem: "", usoIA: {}, protDia: "" };
+  for (const k in def) if (J[k] === undefined || (Array.isArray(def[k]) && !Array.isArray(J[k]))) J[k] = def[k];
+  return J;
+}
+jogo();
+
+/* ---------- moedas: 1 moeda a cada 10 XP (só vem estudando) ---------- */
+{ const g0 = ganhar; ganhar = function (xp) { const r = g0.apply(this, arguments); if (xp > 0) { const J = jogo(), m = Math.max(1, Math.round(xp / 10)); J.moedas += m; moedaPulso(m); } return r; }; }
+function moedaPulso(m) {
+  const el = document.querySelector("#tright .coin"); if (!el) return;
+  el.querySelector("b").textContent = fmt(jogo().moedas);
+  if (reduzMov()) return; el.classList.remove("pulso"); void el.offsetWidth; el.classList.add("pulso");
+  const f = document.createElement("span"); f.className = "coin-voa"; f.textContent = "+" + m; el.appendChild(f); setTimeout(() => f.remove(), 900);
+}
+
+/* ---------- catálogo ---------- */
+const LOJA = [
+  { id: "protetor", tipo: "util", nome: "Protetor de sequência", emo: "🛡️", preco: 120, desc: "Salva seu 🔥 se você ficar um dia sem estudar. Dá pra guardar até 2.", campo: "protetor", n: 1, max: 2 },
+  { id: "dicas3", tipo: "util", nome: "Pacote de 3 dicas", emo: "💡", preco: 50, desc: "Travou numa questão do treino? A dica mostra o caminho, nunca a resposta.", campo: "dicas", n: 3 },
+  { id: "chance3", tipo: "util", nome: "3 segundas chances", emo: "🔁", preco: 40, desc: "Errou no treino? Tente de novo antes de ver o gabarito.", campo: "chances", n: 3 },
+  { id: "t-amarelo", tipo: "tema", vis: 1, nome: "Caderno Amarelo", emo: "🟨", preco: 250, tema: { id: "loja-amarelo", nome: "Caderno Amarelo", pri: "#9A6700", bg: "#FFF6D2", card: "#FFFFFF", ink: "#1E1A10", fonte: "padrao", cantos: "redondo", acento: "#2148C0" } },
+  { id: "t-rosa", tipo: "tema", vis: 1, nome: "Caderno Rosa", emo: "🩷", preco: 250, tema: { id: "loja-rosa", nome: "Caderno Rosa", pri: "#B8195A", bg: "#FFF0F5", card: "#FFFFFF", ink: "#2A1420", fonte: "padrao", cantos: "redondo", acento: "#2148C0" } },
+  { id: "t-lousa", tipo: "tema", vis: 1, nome: "Lousa", emo: "🟩", preco: 350, tema: { id: "loja-lousa", nome: "Lousa", pri: "#3E9467", bg: "#18302A", card: "#22413A", ink: "#EEF4EC", fonte: "padrao", cantos: "medio", acento: "#FFDD3C" } },
+  { id: "t-noturna", tipo: "tema", vis: 1, nome: "Prova Noturna", emo: "🌙", preco: 350, tema: { id: "loja-noturna", nome: "Prova Noturna", pri: "#4D7CFF", bg: "#0D1733", card: "#16244C", ink: "#E9EEFF", fonte: "padrao", cantos: "redondo", acento: "#FFDD3C" } },
+  { id: "m-bolinha", tipo: "moldura", vis: 1, nome: "Moldura Bolinhas", emo: "⚪", preco: 150, cls: "mold-bolinha" },
+  { id: "m-marca", tipo: "moldura", vis: 1, nome: "Moldura Marca-texto", emo: "🖍️", preco: 150, cls: "mold-marca" },
+  { id: "m-ouro", tipo: "moldura", vis: 1, nome: "Moldura Ouro", emo: "🥇", preco: 300, cls: "mold-ouro" },
+  { id: "m-fogo", tipo: "moldura", vis: 1, nome: "Moldura Fogo", emo: "🔥", preco: 350, cls: "mold-fogo" },
+  { id: "e-estrelas", tipo: "efeito", vis: 1, nome: "Chuva de estrelas", emo: "⭐", preco: 180, desc: "Estrelas sobem quando você acerta." },
+  { id: "e-carimbo", tipo: "efeito", vis: 1, nome: "Carimbo GABARITOU!", emo: "🔖", preco: 220, desc: "Um carimbo de corretor aparece a cada acerto." },
+  { id: "ti-dedicado", tipo: "titulo", nome: "Estudante Dedicado", emo: "📚", preco: 200 },
+  { id: "ti-foco", tipo: "titulo", nome: "Foco Total", emo: "🎯", preco: 300 },
+  { id: "ti-federal", tipo: "titulo", nome: "Rumo à Federal", emo: "🏛️", preco: 400 },
+];
+const areaNota = a => (S.dgRes && S.dgRes.areas && S.dgRes.areas[a] ? S.dgRes.areas[a].nota : 0);
+const TITULOS_GANHOS = [
+  { id: "tg-mat", nome: "Fera da Matemática", emo: "🧮", como: "Chegar a 🔥 Destaque em Matemática no diagnóstico", ok: () => areaNota("MT") >= 700 },
+  { id: "tg-hum", nome: "Mestre das Humanas", emo: "📜", como: "Chegar a 🔥 Destaque em Humanas no diagnóstico", ok: () => areaNota("CH") >= 700 },
+  { id: "tg-lc", nome: "Leitor de Elite", emo: "📖", como: "Chegar a 🔥 Destaque em Linguagens no diagnóstico", ok: () => areaNota("LC") >= 700 },
+  { id: "tg-cn", nome: "Cientista", emo: "🔬", como: "Chegar a 🔥 Destaque em Natureza no diagnóstico", ok: () => areaNota("CN") >= 700 },
+  { id: "tg-gab", nome: "Gabaritador", emo: "👑", como: "Chegar a 👑 Gabaritador em qualquer área", ok: () => ["CH", "LC", "MT", "CN"].some(a => areaNota(a) >= 780) },
+  { id: "tg-imp", nome: "Imparável", emo: "🔥", como: "30 dias seguidos estudando", ok: () => sequencia() >= 30 },
+  { id: "tg-red", nome: "Redator de Elite", emo: "✍️", como: "Corrigir 5 redações", ok: () => { try { return Object.keys(REDS.data || {}).length >= 5; } catch { return false; } } },
+  { id: "tg-vet", nome: "Veterano", emo: "🎓", como: "Chegar à liga Veterano", ok: () => jogo().ligaDiv >= 6 },
+];
+const tituloInfo = id => LOJA.concat(TITULOS_GANHOS).find(x => x.id === id && (x.tipo === "titulo" || x.como));
+const itemInfo = id => LOJA.find(x => x.id === id);
+const molduraCls = () => { const J = jogo(); return J.moldura || ""; };
+
+/* ---------- baús ---------- */
+const BAU_NOME = { boas: "Baú de boas-vindas", nivel: "Baú de subida de nível", dia: "Baú do dia gabaritado", fase: "Baú de fase concluída", seq: "Baú de sequência", diag: "Baú do diagnóstico", liga: "Baú da liga" };
+function darBau(tipo, id) {
+  const J = jogo(); if (J.baus.some(b => b.id === id) || J.abertos.includes(id)) return;
+  J.baus.push({ id, tipo, t: Date.now() }); save();
+  setTimeout(() => toast(`🎁 Você ganhou: ${BAU_NOME[tipo] || "baú"}!`, 0), 400);
+}
+function sortear(tipo) {
+  const J = jogo(), base = { boas: 60, nivel: 50, dia: 30, fase: 40, seq: 70, diag: 50, liga: 90 }[tipo] || 30, out = [{ k: "moedas", n: base + Math.round(Math.random() * base) }];
+  const r = Math.random();
+  if (tipo === "boas") out.push({ k: "dicas", n: 2 });
+  else if (r < .35) out.push({ k: "dicas", n: 2 }); else if (r < .55) out.push({ k: "chances", n: 1 });
+  if (tipo !== "boas" && Math.random() < (tipo === "seq" || tipo === "liga" ? .5 : .12) && J.protetor < 2) out.push({ k: "protetor", n: 1 });
+  const falta = LOJA.filter(i => i.vis && !J.itens.includes(i.id));
+  if (falta.length && Math.random() < (tipo === "nivel" || tipo === "liga" || tipo === "seq" ? .3 : tipo === "boas" ? 0 : .12)) out.push({ k: "item", id: falta[Math.floor(Math.random() * falta.length)].id });
+  return out;
+}
+const PREMIO_TXT = p => p.k === "moedas" ? ["🪙", `+${p.n} moedas`] : p.k === "dicas" ? ["💡", `+${p.n} dicas`] : p.k === "chances" ? ["🔁", `+${p.n} segunda chance`] : p.k === "protetor" ? ["🛡️", "+1 protetor de sequência"] : (() => { const i = itemInfo(p.id); return [i.emo, `Novo: ${i.nome}`]; })();
+const BAU_SVG = `<svg viewBox="0 0 200 190" class="bau-svg" aria-hidden="true">
+  <g class="bau-raios">${Array.from({ length: 12 }, (_, i) => `<path d="M100 96 L${100 + 120 * Math.cos((i * 30 - 4) * Math.PI / 180)} ${96 + 120 * Math.sin((i * 30 - 4) * Math.PI / 180)} L${100 + 120 * Math.cos((i * 30 + 4) * Math.PI / 180)} ${96 + 120 * Math.sin((i * 30 + 4) * Math.PI / 180)}z"/>`).join("")}</g>
+  <ellipse cx="100" cy="176" rx="70" ry="8" fill="rgba(20,22,27,.15)"/>
+  <g class="bau-corpo"><rect x="30" y="86" width="140" height="82" rx="10" fill="#2148C0" stroke="#14161B" stroke-width="5"/>
+  <rect x="30" y="110" width="140" height="24" fill="#18379A" stroke="#14161B" stroke-width="4"/>
+  ${[54, 77, 100, 123, 146].map(x => `<circle cx="${x}" cy="122" r="7.5" fill="${x === 100 ? "#14161B" : "#fff"}" stroke="#14161B" stroke-width="3"/>`).join("")}</g>
+  <g class="bau-tampa"><path d="M30 88 V68 C30 40 170 40 170 68 V88 Z" fill="#FFDD3C" stroke="#14161B" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="87" y="74" width="26" height="24" rx="6" fill="#fff" stroke="#14161B" stroke-width="4"/><circle cx="100" cy="85" r="3.5" fill="#14161B"/></g>
+</svg>`;
+function abrirBauModal() {
+  const J = jogo(), b = J.baus[0]; if (!b) return toast("Nenhum baú pra abrir agora. Estude pra ganhar mais!", 0);
+  modal(`<div class="bau-m"><p class="bau-t">${esc(BAU_NOME[b.tipo] || "Baú")}</p>
+    <button class="bau" data-act="bauAbrir" aria-label="Abrir o baú">${BAU_SVG}</button>
+    <p class="bau-dica">Toque no baú pra abrir</p><div class="bau-premios" aria-live="polite"></div>
+    <div class="row bau-acoes" style="justify-content:center;margin-top:14px"></div></div>`);
+}
+async function bauAbrir(btn) {
+  const J = jogo(), b = J.baus[0]; if (!b || btn.classList.contains("aberto") || btn.classList.contains("abrindo")) return;
+  const ps = sortear(b.tipo);
+  J.baus.shift(); J.abertos = J.abertos.concat(b.id).slice(-300);
+  for (const p of ps) { if (p.k === "item") { if (!J.itens.includes(p.id)) J.itens.push(p.id); } else J[p.k] = (J[p.k] || 0) + p.n; }
+  save();
+  const m = btn.closest(".bau-m"); m.querySelector(".bau-dica").textContent = "";
+  btn.classList.add("abrindo"); try { fx("toque"); } catch {}
+  await tick(reduzMov() ? 0 : 700);
+  btn.classList.remove("abrindo"); btn.classList.add("aberto"); try { fx("bloco"); if (!reduzMov()) confete(); } catch {}
+  const box = m.querySelector(".bau-premios");
+  box.innerHTML = ps.map((p, i) => { const [e, t] = PREMIO_TXT(p); return `<div class="premio" style="--i:${i}"><span>${e}</span><b>${esc(t)}</b></div>`; }).join("");
+  m.querySelector(".bau-acoes").innerHTML = J.baus.length ? `<button class="btn" data-act="bauProx">Abrir o próximo (${J.baus.length})</button><button class="btn ghost" data-act="fecharModal">Depois</button>` : `<button class="btn" data-act="fecharModal">Pegar tudo</button>`;
+  const el = document.querySelector("#tright .coin b"); if (el) el.textContent = fmt(J.moedas);
+}
+
+/* ---------- loja ---------- */
+function temItem(i) { const J = jogo(); return i.tipo === "util" ? (J[i.campo] || 0) : J.itens.includes(i.id) ? 1 : 0; }
+function emUso(i) { const J = jogo(); if (i.tipo === "tema") return S.tema && S.tema.id === i.tema.id; if (i.tipo === "moldura") return J.moldura === i.cls; if (i.tipo === "efeito") return J.efeito === i.id; if (i.tipo === "titulo") return J.titulo === i.id; return false; }
+function lojaCard(i) {
+  const J = jogo(), tem = temItem(i), uso = emUso(i), pode = J.moedas >= i.preco;
+  const prev = i.tipo === "tema" ? `<span class="lj-sw" style="background:${i.tema.bg};border-color:${i.tema.ink}"><i style="background:${i.tema.pri}"></i><i style="background:${i.tema.acento}"></i><i style="background:${i.tema.card}"></i></span>`
+    : i.tipo === "moldura" ? `<span class="ava lj-ava ${i.cls}">${esc((S.nome || "E").charAt(0).toUpperCase())}</span>` : `<span class="lj-emo">${i.emo}</span>`;
+  let acao;
+  if (i.tipo === "util") acao = `${tem ? `<span class="small mute">Você tem ${tem}</span>` : ""}<button class="btn sm" data-act="lojaComprar" data-id="${i.id}" ${pode && !(i.max && tem >= i.max) ? "" : "disabled"}>${i.max && tem >= i.max ? "Máximo" : `🪙 ${i.preco}`}</button>`;
+  else if (!tem) acao = `<button class="btn sm" data-act="lojaComprar" data-id="${i.id}" ${pode ? "" : "disabled"}>🪙 ${i.preco}</button>`;
+  else acao = uso ? `<button class="btn ghost sm" data-act="lojaTirar" data-id="${i.id}">Em uso ✓</button>` : `<button class="btn ghost sm" data-act="lojaUsar" data-id="${i.id}">Usar</button>`;
+  return `<div class="lj-item ${uso ? "uso" : ""}">${prev}<div class="lj-txt"><b>${esc(i.nome)}</b>${i.desc ? `<small>${esc(i.desc)}</small>` : ""}</div><div class="lj-acao">${acao}</div></div>`;
+}
+function vLoja() {
+  const J = jogo(), sec = (t, tipo, extra) => `<section class="lj-sec"><h2>${t}</h2>${extra || ""}<div class="lj-grid">${LOJA.filter(i => i.tipo === tipo).map(lojaCard).join("")}</div></section>`;
+  const ganhos = TITULOS_GANHOS.map(t => { const tem = J.titulos.includes(t.id), uso = J.titulo === t.id; return `<div class="lj-item ${uso ? "uso" : ""} ${tem ? "" : "trancado"}"><span class="lj-emo">${tem ? t.emo : "🔒"}</span><div class="lj-txt"><b>${esc(t.nome)}</b><small>${esc(t.como)}</small></div><div class="lj-acao">${tem ? (uso ? `<button class="btn ghost sm" data-act="lojaTirar" data-id="${t.id}">Em uso ✓</button>` : `<button class="btn ghost sm" data-act="lojaUsar" data-id="${t.id}">Usar</button>`) : `<span class="small mute">Só conquistando</span>`}</div></div>`; }).join("");
+  return `<div class="top"><div><h1>Loja</h1><p>Moedas só vêm estudando: 1 moeda a cada 10 XP, mais o que sai dos baús.</p></div></div>
+  <section class="lj-saldo card"><div><span class="lj-coin">🪙</span><b class="num">${fmt(J.moedas)}</b><span class="small mute">moedas</span></div>
+    <div class="lj-inv"><span>💡 ${J.dicas}</span><span>🔁 ${J.chances}</span><span>🛡️ ${J.protetor}</span><span>🎁 ${J.baus.length}</span></div>
+    ${J.baus.length ? `<button class="btn" data-act="bauAbrirModal">🎁 Abrir baú (${J.baus.length})</button>` : ""}</section>
+  ${sec("Úteis", "util")}
+  ${sec("Temas", "tema", `<p class="small mute lj-sub">O tema muda as cores do site todo. Depois de comprar, ele também fica em Personalizar.</p>`)}
+  ${sec("Molduras do avatar", "moldura", `<p class="small mute lj-sub">Aparecem no topo e no ranking, pros seus amigos verem.</p>`)}
+  ${sec("Efeitos de acerto", "efeito")}
+  <section class="lj-sec"><h2>Títulos</h2><p class="small mute lj-sub">O título aparece embaixo do seu nome no ranking e no perfil.</p><div class="lj-grid">${LOJA.filter(i => i.tipo === "titulo").map(lojaCard).join("")}${ganhos}</div></section>`;
+}
+function lojaComprar(id) {
+  const J = jogo(), i = itemInfo(id); if (!i || J.moedas < i.preco) return;
+  if (i.tipo === "util") { if (i.max && (J[i.campo] || 0) >= i.max) return; J[i.campo] = (J[i.campo] || 0) + i.n; }
+  else { if (J.itens.includes(i.id)) return; J.itens.push(i.id); }
+  J.moedas -= i.preco; save();
+  try { fx("bloco"); } catch {}
+  toast(`${i.emo} ${i.nome} é seu!`, 0);
+  if (i.tipo !== "util") lojaUsar(id); else render();
+}
+function lojaUsar(id) {
+  const J = jogo(), i = itemInfo(id) || TITULOS_GANHOS.find(t => t.id === id); if (!i) return;
+  if (i.tipo === "tema") { const meus = Array.isArray(S.temasMeus) ? S.temasMeus : (S.temasMeus = []); if (!meus.some(t => t.id === i.tema.id)) meus.push({ ...i.tema }); S.tema = { ...i.tema }; try { aplicarTema(); } catch {} }
+  else if (i.tipo === "moldura") J.moldura = i.cls;
+  else if (i.tipo === "efeito") { J.efeito = i.id; efeitoAcerto(true); }
+  else J.titulo = i.id;
+  save(); try { ligaPublicar(); } catch {} render();
+}
+function lojaTirar(id) {
+  const J = jogo(), i = itemInfo(id) || TITULOS_GANHOS.find(t => t.id === id); if (!i) return;
+  if (i.tipo === "tema") { S.tema = { ...TEMAS[0] }; try { aplicarTema(); } catch {} } else if (i.tipo === "moldura") J.moldura = ""; else if (i.tipo === "efeito") J.efeito = ""; else J.titulo = "";
+  save(); try { ligaPublicar(); } catch {} render();
+}
+
+/* ---------- efeitos de acerto ---------- */
+function efeitoAcerto(teste) {
+  const J = jogo(); if (!J.efeito || reduzMov()) return;
+  if (J.efeito === "e-estrelas") {
+    const box = document.createElement("div"); box.className = "fx-estrelas";
+    box.innerHTML = Array.from({ length: 14 }, (_, i) => `<i style="--x:${Math.round((Math.random() - .5) * 320)}px;--d:${(Math.random() * .25).toFixed(2)}s;--s:${(.7 + Math.random() * .8).toFixed(2)}">⭐</i>`).join("");
+    document.body.appendChild(box); setTimeout(() => box.remove(), 1500);
+  } else if (J.efeito === "e-carimbo") {
+    const c = document.createElement("div"); c.className = "fx-carimbo"; c.innerHTML = "<span>GABARITOU!</span>";
+    document.body.appendChild(c); setTimeout(() => c.remove(), 1300);
+  }
+}
+{ const f0 = fx; fx = function (t) { const r = f0.apply(this, arguments); if (t === "acerto") efeitoAcerto(); return r; }; }
+
+/* ---------- dicas, segunda chance e reação do mentor nas questões ---------- */
+const DICA = {};
+try { Object.assign(DICA, JSON.parse(localStorage.getItem("gabarita-dicas") || "{}")); } catch {}
+const salvarDicas = () => { try { const ks = Object.keys(DICA).filter(k => DICA[k] && DICA[k].txt).slice(-150); localStorage.setItem("gabarita-dicas", JSON.stringify(Object.fromEntries(ks.map(k => [k, { txt: DICA[k].txt }])))); } catch {} };
+const DICA_GERAL = { MT: "Antes de calcular, anote o que o enunciado dá e o que ele pede. Depois procure a relação entre os dois.", CN: "Identifique o fenômeno ou conceito por trás da situação. O comando costuma dizer qual é.", CH: "Releia o comando: ele diz o que procurar no texto. A resposta quase sempre está ligada a uma ideia central do trecho.", LC: "Leia o comando primeiro e depois volte ao texto procurando só aquilo. Desconfie de alternativas que extrapolam o texto." };
+async function cacheGet(id) { try { const c = await dbUse(); if (!c) return null; const s = await c.db.doc("cache/" + id).get(); return s.exists ? s.data() : null; } catch { return null; } }
+async function cacheSet(id, d) { try { const c = await dbUse(); if (!c) return; await c.db.doc("cache/" + id).set({ ...d, t: Date.now() }, { merge: true }); } catch {} }
+async function dicaUsar(id) {
+  const J = jogo(), q = qById(id); if (!q || J.dicas <= 0 || DICA[id]) return;
+  J.dicas--; save(); DICA[id] = { busy: true }; render();
+  let txt = DPOOL[id] && DPOOL[id].dica;
+  if (!txt) { const c = await cacheGet(id); if (c && c.dica) txt = c.dica; }
+  if (!txt && IA && usoIA("dica") < LIM.dica) {
+    gastarIA("dica");
+    try {
+      const r = await IA(`${PERSONA}\nDê UMA dica para o aluno resolver a questão abaixo. Regras: não revele a resposta, não diga qual alternativa está certa ou errada, não cite letras de alternativas. Aponte o caminho: o que observar no texto, que conceito usar ou como começar a conta. No máximo 2 frases curtas.\n\nTexto: ${q.txt}\nComando: ${q.cmd}\nAlternativas:\n${q.alts.map((a, i) => LETRAS[i] + ") " + a).join("\n")}`, { cache: false });
+      txt = String(r && r.text || "").trim().replace(/\b(alternativa|letra)\s+[A-E]\b/gi, "uma alternativa").slice(0, 400);
+      if (txt) cacheSet(id, { dica: txt });
+    } catch {}
+  }
+  if (!txt) { txt = DICA_GERAL[q.area] || DICA_GERAL.LC; J.dicas++; save(); toast("Dica geral (essa não gastou sua dica).", 0); }
+  DICA[id] = { txt }; salvarDicas(); render();
+}
+function jogoQ(q) {
+  if (rota() !== "questoes" || !q) return "";
+  const J = jogo();
+  if (U.chancePend === q.id) return `<div class="chance-box"><b>Hmm, essa não é a certa.</b><p>Quer usar uma segunda chance? Você tenta de novo sem ver o gabarito.</p><div class="row" style="margin-top:10px"><button class="btn sm" data-act="chanceUsar">🔁 Tentar de novo (${J.chances})</button><button class="btn ghost sm" data-act="chanceNao">Ver o gabarito</button></div></div>`;
+  const d = DICA[q.id];
+  if (d && d.txt) return `<div class="dica-box"><b>💡 Dica</b><p>${esc(d.txt)}</p></div>`;
+  if (d && d.busy) return `<div class="dica-box">${carregando("Pensando numa dica pra você...")}</div>`;
+  return `<div class="dica-bar"><button class="btn ghost sm" data-act="dicaUsar" data-id="${q.id}" ${J.dicas > 0 ? "" : "disabled"}>💡 Usar dica <span class="mute">(${J.dicas})</span></button>${J.dicas > 0 ? "" : `<a class="small" href="#loja">Comprar dicas na loja</a>`}</div>`;
+}
+const REACAO = {
+  bia: { cc: "Isso aí! Sabia que você sabia 💙", cd: "Acertou! Viu? Pode confiar mais em você.", cf: "Chute certeiro! Mas bora entender o porquê, tá?", ec: "Opa, esse confundiu, né? Olha a explicação com calma.", ex: "Tudo bem errar, é assim que se aprende 💙" },
+  rafa: { cc: "Certeiro. Próxima.", cd: "Acertou na dúvida. Revisa esse ponto pra virar certeza.", cf: "Sorte conta pouco. Lê a explicação.", ec: "Errou com certeza: tem conceito trocado aí. Vê a explicação.", ex: "Faz parte. A explicação mostra o caminho." },
+  marta: { cc: "Correto. É isso que eu espero.", cd: "Acertou, mas na dúvida. Da próxima, quero certeza.", cf: "Acertou no chute. Isso não conta. Leia a explicação.", ec: "Errou com certeza. É o erro mais perigoso: revise agora.", ex: "Errou. Acontece. Entenda o porquê e siga." },
+};
+function reacaoMentor(q, sel, k) {
+  if (rota() !== "questoes") return "";
+  const m = mNome(), x = MENTORES[m], ok = sel === q.c, c = ok ? (k === "c" ? "cc" : k === "d" ? "cd" : "cf") : (k === "c" ? "ec" : "ex");
+  const exp = ok ? (k === "c" ? "feliz" : "normal") : (k === "c" ? "alerta" : "pensativo");
+  return `<div class="reacao" style="--mc:${x.cor}"><img src="${mImg(m, exp)}" alt=""><p><b>${esc(x.nome)}</b> ${esc(REACAO[m][c])}</p></div>`;
+}
+{ const qc0 = ACT.qconf;
+  ACT.qconf = b => { const q = qById(U.qi), J = jogo();
+    if (q && rota() === "questoes" && !U.qdone && U.qsel != null && U.qsel !== q.c && J.chances > 0 && U.chanceUsada !== q.id && U.chancePend !== q.id) { U.chancePend = q.id; render(); return; }
+    U.chancePend = null; return qc0(b); };
+  ACT.chanceNao = b => { U.chancePend = null; return qc0(b); }; }
+
+/* ---------- trilha ---------- */
+function mapaFases(m) {
+  const st = ckSt(), q = ckQ();
+  return m.fases.map((f, fi) => {
+    const tot = f.topicos.length, est = f.topicos.filter(t => (st[ckKey(m, t)] || 0) >= 1).length, dom = f.topicos.filter(t => (st[ckKey(m, t)] || 0) >= 3).length;
+    const base = `${m.id}|f${fi}|`, qs = f.qs || [], resp = qs.filter((_, i) => q[base + i] != null).length, ac = qs.filter((x, i) => q[base + i] === x[2]).length;
+    return { f, fi, tot, est, dom, nq: qs.length, resp, ac, ok: est === tot && resp === qs.length, coroa: est === tot && dom === tot && resp === qs.length };
+  });
+}
+function mapaChecar() {
+  if (!CK) return; const J = jogo();
+  for (const m of ckMats()) mapaFases(m).forEach(x => { const k = m.id + x.fi; if (x.ok && !J.trilhaOk[k]) { J.trilhaOk[k] = 1; if (J.trilhaInit) darBau("fase", "fase:" + k); } });
+  if (!J.trilhaInit) { J.trilhaInit = true; save(); }
+}
+const ZIG = [0, 24, 34, 24, 0, -24, -34, -24];
+function vMapa() {
+  ckCarregar();
+  const head = `<div class="top"><div><h1>Trilha</h1><p>Cada bolinha é uma fase do resumão. Estude os conteúdos, vença o chefão e libere a próxima.</p></div></div>`;
+  if (!CK) return head + `<p class="small mute"><span class="spin"></span> Carregando a trilha...</p>`;
+  const mats = ckMats(), m = mats.find(x => x.id === U.trM) || mats.find(x => { const p = ckProg(x); return p.e < p.n; }) || mats[0];
+  U.trM = m.id;
+  const fs = mapaFases(m), atual = fs.findIndex(x => !x.ok), tudo = atual === -1;
+  const bq = m.boss || [], bq0 = ckQ(), bossFeito = bq.length && bq.every((_, i) => bq0[`${m.id}|boss|${i}`] != null);
+  const nos = fs.map((x, i) => ({ tipo: "fase", x, i, est: x.ok ? (x.coroa ? "coroa" : "ok") : i === atual ? "atual" : "trancada" }));
+  if (bq.length) nos.push({ tipo: "boss", i: fs.length, est: bossFeito ? "ok" : tudo ? "atual" : "trancada" });
+  const H = 132, alt = nos.length * H + 50, pts = nos.map((n, i) => [50 + ZIG[i % ZIG.length], 78 + i * H]);
+  const mt = MENTORES[mNome()], fala = { bia: "Você consegue! 💙", rafa: "Próximo passo aqui.", marta: "Vamos. Sem moleza." }[mNome()];
+  return head + `<div class="tr-mats" role="tablist">${mats.map(x => { const p = ckProg(x); return `<button class="tr-mat ${x.id === m.id ? "sel" : ""}" data-act="trMat" data-k="${x.id}" style="--mc:${esc(x.cor)}"><span>${x.emoji}</span><b>${esc(x.nome)}</b><small>${pct(p.e, p.n)}%</small></button>`; }).join("")}</div>
+  <section class="tr-cab" style="--mc:${esc(m.cor)}"><span class="tr-cab-emo">${m.emoji}</span><div><h2>${esc(m.nome)}</h2><p class="small">${fs.filter(x => x.ok).length} de ${fs.length} fases · ${ckProg(m).d} conteúdos dominados ⭐</p></div><a class="btn ghost sm" href="pdf/Resumao-${CK_PDF[m.id]}-ENEM.pdf" target="_blank" rel="noopener">Resumão PDF</a></section>
+  <div class="tr-mapa" style="--mc:${esc(m.cor)};height:${alt}px">
+    <svg class="tr-linha" viewBox="0 0 100 ${alt}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map(p => p[0] + "," + p[1]).join(" ")}" vector-effect="non-scaling-stroke"/></svg>
+    ${nos.map((n, i) => { const [x, y] = pts[i];
+      const rot = n.tipo === "boss" ? "👑 Último Boss" : `${esc(n.x.f.n)} · ${esc(n.x.f.nome)}`, sub = n.tipo === "boss" ? `${bq.length} questões misturadas` : `${n.x.est}/${n.x.tot} conteúdos${n.x.nq ? ` · chefão ${n.x.resp ? `${n.x.ac}/${n.x.nq}` : "pendente"}` : ""}`;
+      const ic = n.est === "trancada" ? "🔒" : n.est === "coroa" ? "⭐" : n.est === "ok" ? "✓" : n.tipo === "boss" ? "👑" : n.x.f.emoji;
+      return `<div class="tr-no ${n.est} ${n.tipo}" style="left:${x}%;top:${y}px">
+        <button data-act="trNo" data-k="${m.id}" data-i="${n.tipo === "boss" ? "boss" : n.i}" aria-label="${rot}${n.est === "trancada" ? " (trancada)" : ""}"><span>${ic}</span></button>
+        ${n.est === "atual" ? `<span class="tr-voce" style="--mm:${mt.cor}"><img src="${mImg(mNome(), "feliz")}" alt=""><em>${esc(fala)}</em></span>` : ""}
+        <span class="tr-lbl"><b>${rot}</b><small>${sub}</small></span></div>`; }).join("")}
+  </div>`;
+}
+
+/* ---------- ligas ---------- */
+const LIGAS = [["Inscrito", "📝"], ["Candidato", "🎫"], ["Concorrente", "⚔️"], ["Classificado", "📋"], ["Aprovado", "✅"], ["Calouro", "🎓"], ["Veterano", "👑"]];
+function ligaVirada() {
+  const J = jogo(), sem = semKey(); if (!S.liga || !LIGA.length || !LIGA_UID || J.ligaSem === sem) return;
+  if (!J.ligaSem) { J.ligaSem = sem; save(); return; }
+  const ant = addD(sem, -7), lista = LIGA.filter(x => x.ant && x.ant.sem === ant && (x.ant.xp || 0) > 0).sort((a, b) => b.ant.xp - a.ant.xp);
+  J.ligaSem = sem; const pos = lista.findIndex(x => x.id === LIGA_UID), n = lista.length; let msg = "";
+  if (pos >= 0 && pos < 3 && n >= 2 && J.ligaDiv < LIGAS.length - 1) { J.ligaDiv++; darBau("liga", "liga:" + sem); msg = `${LIGAS[J.ligaDiv][1]} Você subiu para a liga ${LIGAS[J.ligaDiv][0]}!`; }
+  else if (pos >= 0 && n >= 7 && pos >= n - 3 && J.ligaDiv > 0) { J.ligaDiv--; msg = `Você desceu para a liga ${LIGAS[J.ligaDiv][0]}. Bora recuperar essa semana!`; }
+  save(); if (msg) setTimeout(() => toast(msg, 0), 900); try { ligaPublicar(); } catch {}
+}
+{
+  const vr = VIEWS.ranking;
+  VIEWS.ranking = () => { const h = vr(); if (!S.liga) return h; const J = jogo(), L = LIGAS[J.ligaDiv] || LIGAS[0];
+    const card = `<section class="card liga-card"><div class="liga-eu"><span class="liga-emo">${L[1]}</span><div><span class="small mute">Sua liga</span><b>${L[0]}</b></div></div>
+      <ol class="liga-escada">${LIGAS.map((x, i) => `<li class="${i === J.ligaDiv ? "eu" : i < J.ligaDiv ? "ja" : ""}" title="${x[0]}">${x[1]}</li>`).join("")}</ol>
+      <p class="small mute">Toda segunda: o top 3 da semana sobe de liga. Com 7 ou mais pessoas, os 3 últimos descem.</p></section>`;
+    const i = h.indexOf('<section class="podio">'); return i >= 0 ? h.slice(0, i) + card + h.slice(i) : card + h; };
+}
+
+/* ---------- festa de nível ---------- */
+const FESTA = { bia: "Que orgulho! Cada questão te trouxe até aqui 💙", rafa: "Nível novo. Ritmo bom, segue assim.", marta: "Subiu. Mereceu. Agora não relaxa." };
+modalNivel = function (L, novaDiv) {
+  const m = mNome(); darBau("nivel", "nivel:" + L);
+  modal(`<div class="festa"><div class="festa-raios" aria-hidden="true"></div><img class="festa-m" src="${mImg(m, "orgulhoso")}" alt="">
+    <p class="festa-l">Subiu de nível!</p><div class="festa-n"><span>${L - 1}</span><b>${L}</b></div>
+    ${novaDiv ? `<div class="festa-div"><div style="width:96px;margin:0 auto">${emblema(DIVISOES.indexOf(novaDiv))}</div><p>Nova divisão: <b>${esc(novaDiv.nome)}</b></p></div>` : ""}
+    <p class="festa-f"><b>${esc(MENTORES[m].nome)}:</b> ${esc(FESTA[m])}</p>
+    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-act="bauProx">🎁 Abrir baú</button><button class="btn ghost" data-act="fecharModal">Depois</button></div></div>`);
+  try { fx("bloco"); if (!reduzMov()) confete(); } catch {}
+};
+{ const df = dFinalizar;
+  dFinalizar = function () { const ant = S.dgRes ? Object.fromEntries(Object.entries(S.dgRes.areas).map(([a, v]) => [a, v.nota])) : null; const r = df.apply(this, arguments);
+    darBau("diag", "diag:" + hoje() + (S.dgRes ? S.dgRes.modo : ""));
+    if (ant && S.dgRes) { const ups = Object.entries(S.dgRes.areas).filter(([a, v]) => ant[a] && DNIVEIS.indexOf(nivelDe(v.nota)) > DNIVEIS.indexOf(nivelDe(ant[a]))).map(([a, v]) => ({ a, de: nivelDe(ant[a]), para: nivelDe(v.nota) }));
+      if (ups.length) setTimeout(() => evolucao(ups), 1400); }
+    return r; }; }
+function evolucao(ups) {
+  const u = ups[0];
+  modal(`<div class="evo"><p class="festa-l">Evolução!</p><div class="evo-anim"><span class="evo-de">${u.de.emo}</span><span class="evo-para">${u.para.emo}</span></div>
+    <p class="evo-t"><b>${esc(AREAS[u.a].curta)}</b>: ${u.de.nome} → <b style="color:${u.para.cor}">${u.para.nome}</b></p>${ups.length > 1 ? `<p class="small mute">E mais: ${ups.slice(1).map(x => `${AREAS[x.a].curta} ${x.para.emo}`).join(", ")}</p>` : ""}
+    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-act="fecharModal">Que demais!</button></div></div>`);
+  try { fx("bloco"); if (!reduzMov()) confete(); } catch {}
+}
+
+/* ---------- mentor no início ---------- */
+function mentorInicio() {
+  const m = mNome(), x = MENTORES[m], J = jogo(), seq = sequencia(), hojeXp = (S.dias[hoje()] || {}).xp || 0, h = new Date().getHours(), n = (S.nome || "").split(" ")[0];
+  const sd = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
+  const L = {
+    bia: J.baus.length ? `${sd}, ${n}! Tem baú te esperando 🎁 Abre e depois a gente estuda juntos?` : hojeXp ? `Você já estudou hoje, ${n}! Tô muito orgulhosa 💙` : seq ? `${sd}, ${n}! Sua sequência está em ${seq} 🔥 Bora manter, nem que seja um pouquinho?` : `${sd}, ${n}! Que tal começar com 5 questões leves?`,
+    rafa: J.baus.length ? `${sd}, ${n}. Baú pendente: abre e bora pro estudo.` : hojeXp ? `Estudo de hoje feito. Se sobrar tempo, uma revisão rápida.` : seq ? `${sd}. Sequência de ${seq} dias. Não quebra hoje.` : `${sd}, ${n}. Começa pelo bloco de hoje no cronograma.`,
+    marta: J.baus.length ? `${sd}, ${n}. Abra seu baú, mas não se distraia: hoje tem estudo.` : hojeXp ? `Muito bem, ${n}. Estudou hoje. Amanhã eu cobro de novo.` : seq ? `${sd}. ${seq} dias seguidos. Hoje não é dia de parar.` : `${sd}, ${n}. Nada de enrolar: abra o cronograma e comece.`,
+  }[m];
+  return `<section class="mi" style="--mc:${x.cor}"><img src="${mImg(m, J.baus.length || hojeXp ? "feliz" : "normal")}" alt="${esc(x.nome)}"><div class="mi-fala"><b>${esc(x.nome)}</b><p>${esc(L)}</p>
+    <div class="mi-acoes">${J.baus.length ? `<button class="btn sm" data-act="bauAbrirModal">🎁 Abrir baú (${J.baus.length})</button>` : ""}<a class="btn ghost sm" href="#trilha">🗺️ Trilha</a><a class="btn ghost sm" href="#loja">🪙 ${fmt(J.moedas)}</a></div></div></section>`;
+}
+{ const vi = VIEWS.inicio; VIEWS.inicio = () => { const h = vi(); if (!mentorAtual()) return h; const i = h.indexOf("</section>"); return i >= 0 ? h.slice(0, i + 10) + mentorInicio() + h.slice(i + 10) : mentorInicio() + h; }; }
+atalhosHTML = function () {
+  const revs = (S.plan && S.crono ? (blocosHoje() || []).filter(b => b.tipo === "rev" && !b.feito).length : 0) + revisoesNoDia(hoje()).length, J = jogo();
+  const it = [["questoes", "📝", "Questões", "treino inteligente"], ["trilha", "🗺️", "Trilha", "fases e chefões"], ["redacao", "✍️", "Redação", "Oficina"], ["plano", "🔁", "Revisões", revs ? `${revs} pra hoje` : "em dia"], ["loja", "🪙", "Loja", `${fmt(J.moedas)} moedas`], ["diagnostico", "🧭", "Diagnóstico", S.dgRes ? "ver resultado" : "descubra seu nível"]];
+  return `<div class="atalhos">${it.map(x => `<a href="#${x[0]}" class="atl"><span class="emo">${x[1]}</span><b>${x[2]}</b><span class="small mute">${x[3]}</span></a>`).join("")}</div>`;
+};
+
+/* ---------- tutor com a cara do mentor ---------- */
+const PERSONA_BASE = PERSONA;
+const ESTILO = {
+  bia: "Você é a Bia, mentora do aluno: veterana de Psicologia que passou no ENEM na segunda tentativa. Tom acolhedor, paciente e encorajador; comemora cada avanço; explica com calma e exemplos do dia a dia; no máximo um emoji por mensagem.",
+  rafa: "Você é o Rafa, mentor do aluno: estudante de Engenharia. Tom direto, claro e prático; frases curtas; mostra o caminho e o macete sem enrolação, sempre gentil.",
+  marta: "Você é a Professora Marta, mentora do aluno: professora de cursinho há 30 anos. Tom firme, exigente e objetivo, sem enrolação; cobra disciplina, mas sempre com respeito; nunca ofende, nunca ironiza nem humilha o aluno; deixa claro que acredita nele.",
+};
+function aplicarPersona() { const m = mentorAtual(); PERSONA = PERSONA_BASE + (m ? " " + ESTILO[m] : ""); }
+aplicarPersona();
+const tutorNome = () => { const m = mentorAtual(); return m ? MENTORES[m].nome : "Tutor da Gabarita"; };
+const tutorAva = () => { const m = mentorAtual(); return m ? `<img class="tava-img" src="${mImg(m, "feliz")}" alt="">` : `<span class="tava">${I("spark")}</span>`; };
+
+/* ---------- limites diários da IA ---------- */
+const LIM = { red: 2, tutor: 30, dica: 25 };
+function usoIA(k) { const J = jogo(); if (!J.usoIA || J.usoIA.d !== hoje()) J.usoIA = { d: hoje() }; return J.usoIA[k] || 0; }
+function gastarIA(k) { usoIA(k); const J = jogo(); J.usoIA[k] = (J.usoIA[k] || 0) + 1; save(); }
+{ const oc = ACT.ofCorrigir; ACT.ofCorrigir = b => { if (usoIA("red") >= LIM.red) return toast(`Você já usou as ${LIM.red} correções de hoje. Amanhã tem mais!`, 0); gastarIA("red"); return oc(b); }; }
+{ const tg = tutorGeral; tutorGeral = function (t) { if (String(t || "").trim() && usoIA("tutor") >= LIM.tutor) return toast(`Você chegou ao limite de ${LIM.tutor} mensagens do tutor hoje. Amanhã ele volta!`, 0); if (String(t || "").trim() && !U.tchat.busy) gastarIA("tutor"); return tg.apply(this, arguments); }; }
+{ const te = tutorEnviar; tutorEnviar = function (t) { if (String(t || "").trim() && usoIA("tutor") >= LIM.tutor) return toast(`Você chegou ao limite de ${LIM.tutor} mensagens do tutor hoje. Amanhã ele volta!`, 0); if (String(t || "").trim()) gastarIA("tutor"); return te.apply(this, arguments); }; }
+
+/* ---------- explicações compartilhadas: geradas uma vez, salvas pra todos ---------- */
+function expDoPool(id) { const x = DPOOL[id], q = qById(id); if (!x || !q) return null; const er = {}; x.x.forEach((t, i) => { if (t) er[LETRAS[i]] = t; }); return { certa: x.ok, erradas: er, dica: x.dica, img: false, t: Date.now() }; }
+const EXP_OLHOU = new Set();
+async function expCompartilhada(id) {
+  if (EXP[id] || EXP_OLHOU.has(id)) return; EXP_OLHOU.add(id);
+  const p = expDoPool(id); if (p) { EXP[id] = p; saveExp(); render(); return; }
+  const c = await cacheGet(id); if (c && c.exp) { try { EXP[id] = JSON.parse(c.exp); saveExp(); render(); } catch {} }
+}
+{ const g0 = gerarExp; gerarExp = async function (q) { if (q && !EXP[q.id]) { await expCompartilhada(q.id); if (EXP[q.id]) return; } await g0.apply(this, arguments); if (q && EXP[q.id] && !DPOOL[q.id]) cacheSet(q.id, { exp: JSON.stringify(EXP[q.id]).slice(0, 5800) }); }; }
+
+/* ---------- protetor de sequência ---------- */
+function protegerSequencia() {
+  const J = jogo(), h = hoje(); if (J.protDia === h) return; J.protDia = h;
+  const ativo = k => S.dias[k] && (S.dias[k].xp > 0 || S.dias[k].prot);
+  let k = addD(h, -1), gap = [];
+  while (!ativo(k) && gap.length < 3) { gap.push(k); k = addD(k, -1); }
+  if (gap.length && gap.length <= J.protetor && ativo(k)) { for (const g of gap) { dia(g).prot = true; } J.protetor -= gap.length; setTimeout(() => toast(`🛡️ Seu protetor salvou a sequência de ${sequencia()} dias!`, 0), 1200); }
+  save();
+}
+protegerSequencia();
+
+/* ---------- rotas e menu ---------- */
+ROTAS.push(["trilha"], ["loja"]);
+VIEWS.trilha = vMapa; VIEWS.loja = vLoja;
+NAV.splice(NAV.findIndex(n => n[0] === "checklist") + 1, 0, ["trilha", "Trilha", "mapa"]);
+NAV.push(["loja", "Loja", "loja"]);
+TOOLS.splice(0, 0, ["trilha", "Trilha", "🗺️", "#E7ECFA"], ["loja", "Loja", "🪙", "#FFF5BF"]);
+{
+  const vc = VIEWS.checklist;
+  VIEWS.checklist = () => (U.trVolta && U.ckM ? `<a class="btn ghost sm" href="#trilha" data-act="trVoltar" style="margin-bottom:10px">‹ Voltar pra trilha</a>` : "") + vc();
+}
+
+Object.assign(ACT, {
+  bauAbrirModal: () => abrirBauModal(),
+  bauProx: () => abrirBauModal(),
+  bauAbrir: b => bauAbrir(b),
+  lojaComprar: b => lojaComprar(b.dataset.id),
+  lojaUsar: b => lojaUsar(b.dataset.id),
+  lojaTirar: b => lojaTirar(b.dataset.id),
+  dicaUsar: b => dicaUsar(b.dataset.id),
+  chanceUsar: () => { const J = jogo(), q = qById(U.qi); if (!q || J.chances <= 0) return; J.chances--; U.chanceUsada = q.id; U.chanceRisc = U.qsel; U.chancePend = null; U.qsel = null; U.qcdf = null; save(); render(); toast("🔁 Segunda chance! Pense de novo.", 0); },
+  trMat: b => { U.trM = b.dataset.k; render(); },
+  trNo: b => {
+    const m = (CK || []).find(x => x.id === b.dataset.k); if (!m) return; const i = b.dataset.i, no = b.closest(".tr-no");
+    if (no.classList.contains("trancada")) { no.classList.remove("nega"); void no.offsetWidth; no.classList.add("nega"); return toast("Termine a fase anterior pra liberar esta.", 0); }
+    U.ckM = m.id; U.trVolta = true; U.ckT = "";
+    if (i === "boss") { U.ckF = ""; U.ckQz = `${m.id}|boss|`; } else { U.ckF = m.id + i; }
+    location.hash = "checklist"; window.scrollTo(0, 0);
+  },
+  trVoltar: () => { U.trVolta = false; },
+});
+
+/* ---------- a cada render: moedas no topo, moldura, baús, títulos, ligas, ajustes ---------- */
+{
+  const r0 = render;
+  render = function () {
+    r0.apply(this, arguments);
+    const J = jogo(), tr = document.getElementById("tright");
+    if (tr && !tr.querySelector(".coin")) { const a = document.createElement("a"); a.className = "pill coin"; a.href = "#loja"; a.title = "Moedas"; a.innerHTML = `🪙 <b>${fmt(J.moedas)}</b>`; const xp = tr.querySelector(".xp"); tr.insertBefore(a, xp || tr.firstChild); }
+    const av = tr && tr.querySelector(".ava"); if (av) { av.classList.remove("mold-bolinha", "mold-marca", "mold-ouro", "mold-fogo"); if (J.moldura) av.classList.add(J.moldura); }
+    const d = S.dias[hoje()]; if (d && d.ok && d.ok.all) darBau("dia", "dia:" + hoje());
+    const sq = sequencia(); if (sq > 0 && sq % 7 === 0 && (S.dias[hoje()] || {}).xp > 0) darBau("seq", "seq:" + hoje());
+    for (const t of TITULOS_GANHOS) if (!J.titulos.includes(t.id)) { let ok = false; try { ok = t.ok(); } catch {} if (ok) { J.titulos.push(t.id); save(); setTimeout(() => toast(`🏷️ Novo título conquistado: ${t.nome}`, 0), 600); } }
+    mapaChecar();
+    const ro = rota();
+    if (ro === "ranking") {
+      ligaVirada();
+      const rows = [...document.querySelectorAll("#view .rkr")], n = rows.length;
+      rows.forEach((r, i) => { r.classList.toggle("sobe", i < 3 && n >= 2); r.classList.toggle("desce", n >= 7 && i >= n - 3); });
+    }
+    if (ro === "questoes" && U.qi) {
+      if (U.qdone) expCompartilhada(U.qi);
+      if (U.chanceUsada === U.qi && !U.qdone && U.chanceRisc != null) { const a = document.querySelector(`#view .qcard .alt[data-i="${U.chanceRisc}"]`); if (a) { a.classList.add("riscada"); a.disabled = true; } }
+    }
+    if (ro === "tutor") { const inp = document.querySelector('#view form[data-form="tg"] input'); if (inp && !inp.disabled) inp.placeholder = `Escreva sua dúvida (${Math.max(0, LIM.tutor - usoIA("tutor"))} hoje)`; }
+    if (ro === "redacao") { const n0 = Math.max(0, LIM.red - usoIA("red")); document.querySelectorAll('#view [data-act="ofCorrigir"]').forEach(b => { if (!b.dataset.lim) { b.dataset.lim = 1; b.insertAdjacentHTML("afterend", `<span class="small mute" style="align-self:center">${n0} de ${LIM.red} correções hoje</span>`); } }); }
+  };
+}
+const moldOk = c => ["mold-bolinha", "mold-marca", "mold-ouro", "mold-fogo"].includes(c) ? c : "";
+const ligaEmo = i => (LIGAS[Math.max(0, Math.min(LIGAS.length - 1, Number(i) || 0))] || LIGAS[0])[1];
+const titHTML = id => { const t = id && tituloInfo(String(id)); return t ? `<span class="rk-tit">${t.emo} ${esc(t.nome)}</span>` : ""; };
 
 try { if (S.crono && S.crono.inicio !== segunda(hoje())) { planVirada(); arquivarSemana(); if (S.plan) planSemana(); else gerarSemana(); save(); } } catch (e) { console.error(e); reportarErro(e, "virada"); }
 try { conquistasCheck(); } catch (e) { console.error(e); }

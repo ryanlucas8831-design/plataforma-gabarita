@@ -26,6 +26,15 @@ service cloud.firestore {
       allow write: if logado() && id.matches('.*_' + request.auth.uid);
     }
 
+    // Dicas e explicações geradas pela IA: uma vez pra todo mundo
+    match /cache/{id} {
+      allow read: if logado();
+      allow create, update: if logado()
+        && request.resource.data.keys().hasOnly(['dica', 'exp', 't'])
+        && (!('dica' in request.resource.data) || (request.resource.data.dica is string && request.resource.data.dica.size() < 800))
+        && (!('exp' in request.resource.data) || (request.resource.data.exp is string && request.resource.data.exp.size() < 6000));
+    }
+
     // Relatórios de erro: cada um escreve o seu, ninguém lê pelo site
     match /erros/{uid} {
       allow write: if dono(uid);
