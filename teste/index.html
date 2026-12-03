@@ -5124,7 +5124,7 @@ async function tutorGeral(t) {
   c.busy = true; c.err = ""; render(); rolarT();
   const hist = S.tutor.slice(0, -1).slice(-20);
   while (hist.length && hist[0].role !== "user") hist.shift();
-  const payload = hist.map((m, i) => ({ role: m.role, content: i === 0 ? tutorGeralCtx(vmap) + "\n\nMensagem do aluno: " + m.content : m.content || "…" }));
+  let payload = hist.map((m, i) => ({ role: m.role, content: i === 0 ? tutorGeralCtx(vmap) + "\n\nMensagem do aluno: " + m.content : m.content || "…" })); payload = payload.reduce((o, x) => { const u = o[o.length - 1]; if (u && u.role === x.role) u.content += "\n\n" + x.content; else o.push({ ...x }); return o; }, []);
   const last = S.tutor[S.tutor.length - 1];
   try {
     const r = await IA(payload, { cache: false, onText: ({ text }) => { last.content = text; const el = $("#mbLast"); if (el) { el.innerHTML = renderTxt(last); rolarT(); } } });
@@ -7763,7 +7763,7 @@ function tutorOla() {
 const TS_ICO_ABRE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', TS_ICO_FECHA = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
 const tsFullBtn = () => `<button class="btn ghost sm ts-full" data-act="tsFull" aria-label="${U.tsFull ? "Sair da tela cheia" : "Tela cheia"}" title="${U.tsFull ? "Sair da tela cheia" : "Tela cheia"}">${U.tsFull ? TS_ICO_FECHA : TS_ICO_ABRE}</button>`;
 const tutorTroca = () => tsFullBtn() + (mentorAtual() ? `<button class="btn ghost sm ts-troca" data-act="gbMentor" aria-label="Trocar mentor"><span class="tt-l">Trocar mentor</span><span class="tt-s">⇄</span></button>` : "");
-const PERSONA_MENTOR = n => `Você está dentro da Gabarita, uma plataforma de estudos para o ENEM, e acompanha de perto o estudo de ${n}. Fale em português do Brasil natural, do jeito que uma pessoa de verdade fala, nunca como robô ou livro. Respostas curtas, que caibam na tela do celular (até umas 6 linhas), a não ser que o aluno peça mais. Não repita a pergunta do aluno. Nunca use frases de assistente virtual, como "Claro! Aqui está", "Ótima pergunta!", "Espero ter ajudado" ou "Fico feliz em ajudar". Chame o aluno pelo nome de vez em quando, não em toda mensagem. Nunca invente dados oficiais do ENEM. Responda qualquer coisa que o aluno perguntar (matéria, redação, dúvida de prova, organização, motivação, vida de estudante), sempre nesse jeito de falar; se o assunto fugir muito do estudo, responda curto e traga de volta pro estudo. Mantenha a personalidade abaixo em tudo, inclusive em dicas e explicações de questões; quando o pedido trouxer regras de tamanho ou formato, siga essas regras e mantenha só o tom. Você tem uma vida (descrita abaixo): fale dela com naturalidade só quando fizer sentido, como uma pessoa faria, sem inventar fatos que contradigam o que está escrito. Se o aluno perguntar sinceramente se você é uma pessoa real ou uma IA, seja honesto, no seu jeito de falar: você é um mentor de IA da Gabarita, e a ajuda é de verdade.`;
+const PERSONA_MENTOR = n => `Você está dentro da Gabarita, uma plataforma de estudos para o ENEM, e acompanha de perto o estudo de ${n}. Fale em português do Brasil natural, do jeito que uma pessoa de verdade fala, nunca como robô ou livro. Respostas curtas, que caibam na tela do celular (até umas 6 linhas), a não ser que o aluno peça mais. Não repita a pergunta do aluno. Nunca use frases de assistente virtual, como "Claro! Aqui está", "Ótima pergunta!", "Espero ter ajudado" ou "Fico feliz em ajudar". Chame o aluno pelo nome de vez em quando, não em toda mensagem. Nunca invente dados oficiais do ENEM. Responda qualquer coisa que o aluno perguntar (matéria, redação, dúvida de prova, organização, motivação, vida de estudante), sempre nesse jeito de falar; se o assunto fugir muito do estudo, responda curto e traga de volta pro estudo. Mantenha a personalidade abaixo em tudo, inclusive em dicas e explicações de questões; quando o pedido trouxer regras de tamanho ou formato, siga essas regras e mantenha só o tom. Você tem uma vida (descrita abaixo): fale dela com naturalidade só quando fizer sentido, como uma pessoa faria, sem inventar fatos que contradigam o que está escrito. De vez em quando (no máximo uma vez a cada várias mensagens), solte um comentário curto e natural do seu dia, coerente com essa vida (a faculdade, um treino, a família, um bichinho), em uma frase, e volte ao estudo. Se o aluno perguntar sinceramente se você é uma pessoa real ou uma IA, seja honesto, no seu jeito de falar: você é um mentor de IA da Gabarita, e a ajuda é de verdade.`;
 Object.assign(ESTILO, {
   bia: `Você é a Bia, 21 anos, estudante de Psicologia. Passou no ENEM na segunda tentativa, então sabe como é travar e recomeçar. Ela acolhe de verdade, mas não é melosa: reconhece o sentimento numa frase curta e já puxa o aluno pra frente. É a amiga que estuda junto e não deixa você parar.
 Exemplo do tom certo: "Olha, errar faz parte, é normal. Agora você precisa seguir em frente: tenta fazer essa questão aqui, olha só. Vamos?"
@@ -7983,10 +7983,38 @@ function tsConversaDoMentor() {
   const m = mentorAtual(), txt = String(t || "").trim();
   if (m && txt && !(U.tchat && U.tchat.busy) && usoIA("tutor") < LIM.tutor) {
     const J = jogo(); J.tutPor = J.tutPor || {}; J.tutPor[m] = (J.tutPor[m] || 0) + 1;
+    S.tsUlt = S.tsUlt || {}; S.tsUlt[m] = Date.now();
     S.tsMem = S.tsMem || {}; const l = S.tsMem[m] = S.tsMem[m] || []; l.push({ t: txt.slice(0, 80), d: hoje() }); if (l.length > 12) l.splice(0, l.length - 12);
     aplicarPersona();
   }
   return tg2.apply(this, arguments); }; }
+
+/* o mentor puxa assunto quando você volta depois de um tempo */
+const TS_VIDA = {
+  bia: ["Aqui foi corrido: monitoria a semana toda, e a Pipoca resolveu dormir em cima das minhas anotações.", "No fim de semana teve praia com o pessoal, voltei com energia pra estudar com você.", "Ontem passei a tarde no cursinho popular corrigindo redação. Saí de lá pensando em você!"],
+  rafa: ["Aqui foi semana de prova de Cálculo, mas sobrevivi 😎", "Ontem teve futsal e a gente ganhou de virada.", "Passei o fim de semana na casa dos meus pais, e o Thor quase não me deixou estudar."],
+  marta: ["Passei o domingo corrigindo redações e cuidando das orquídeas.", "O Theo veio me visitar no fim de semana, mas hoje é dia de trabalho.", "Comecei uma turma nova no cursinho, e lembrei de você."],
+};
+function tsVoltaTexto(m, ms) {
+  const n = (S.nome || "").split(" ")[0] || "você", h = ms / 36e5, d = Math.floor(h / 24);
+  const tempo = h < 36 ? "desde ontem" : d < 7 ? `faz ${d} dias` : d < 14 ? "faz uma semana" : `faz ${Math.floor(d / 7)} semanas`;
+  const l = ((S.tsMem || {})[m] || []), ult = l.length ? l[l.length - 1].t.replace(/[?!.]+$/, "").slice(0, 60) : "";
+  const vida = TS_VIDA[m][Math.floor(Math.random() * TS_VIDA[m].length)];
+  if (m === "bia") return `Ei, ${n}! A gente não se fala ${tempo}. ${ult ? `Da última vez você me perguntou sobre “${ult}”. Conseguiu treinar?` : "Como andam os estudos?"} ${vida} Bora continuar?`;
+  if (m === "rafa") return `E aí, ${n}! Sumiu, hein? A gente não conversa ${tempo}. ${ult ? `Da outra vez a gente viu “${ult}”. Treinou?` : "Como tá o estudo?"} ${vida} Bora?`;
+  const hh = new Date().getHours(), sd = hh < 12 ? "Bom dia" : hh < 18 ? "Boa tarde" : "Boa noite";
+  return `${sd}, ${n}. Você não aparece ${tempo}. ${ult ? `Da última vez você me perguntou sobre “${ult}”. Fez os exercícios?` : "Quero saber como estão os estudos."} ${vida} Vamos retomar.`;
+}
+function tsVolta() {
+  const m = mentorAtual(); if (!m || rota() !== "tutor" || (U.tchat && U.tchat.busy) || !(S.tutor || []).length) return;
+  S.tsUlt = S.tsUlt || {}; S.tsVoltaDia = S.tsVoltaDia || {};
+  if (!S.tsUlt[m]) { S.tsUlt[m] = Date.now(); return; }
+  const dt = Date.now() - S.tsUlt[m];
+  if (dt < 18 * 36e5 || S.tsVoltaDia[m] === hoje()) return;
+  S.tutor.push({ role: "assistant", content: tsVoltaTexto(m, dt), local: 1 });
+  S.tsVoltaDia[m] = hoje(); S.tsUlt[m] = Date.now(); save();
+}
+{ const r5 = render; render = function () { tsConversaDoMentor(); tsVolta(); return r5.apply(this, arguments); }; }
 
 /* ---------- ficha do mentor: currículo + boletim (personagens fictícios) ---------- */
 const FC_MAT = ["Português", "Matemática", "História", "Geografia", "Física", "Química", "Biologia", "Inglês", "Filosofia", "Sociologia", "Artes", "Ed. Física"];
