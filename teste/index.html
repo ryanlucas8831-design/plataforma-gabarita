@@ -5088,7 +5088,7 @@ Aluno: ${S.nome || "estudante"}, quer cursar ${S.curso}. Língua estrangeira: ${
 Domínio por matéria (técnica CDF pesa: certeza vale mais): ${doms}.
 Assuntos mais fracos: ${fr.map(x => `${x.m} / ${x.a} (${Math.round(x.v * 100)}%)`).join("; ") || "ainda sem dados"}.
 Plano de hoje: ${bh.map(b => `${b.mat}${b.assunto ? " / " + b.assunto : ""}${b.feito ? " (feito)" : ""}`).join("; ") || "sem cronograma hoje"}.
-Aulas do professor Pedro Assaad que você pode recomendar (use SOMENTE estes códigos entre colchetes, por exemplo [V1]; nunca escreva links nem invente aulas):
+Aulas dos professores escolhidos pela Gabarita (cada uma traz o nome do professor) que você pode recomendar (use SOMENTE estes códigos entre colchetes, por exemplo [V1]; nunca escreva links nem invente aulas):
 ${vmap.map((v, i) => `V${i + 1}: ${v.t} (${v.c}) sobre ${v.mat} / ${v.ass}`).join("\n") || "nenhum"}
 Regras: responda em até 170 palavras, texto simples com listas curtas de hífen quando ajudar, sem negrito nem títulos.`;
 }
@@ -8135,7 +8135,7 @@ const PROFS = {
 const EQUIPE = {
   "Matemática": ["gis", "procopio"], "Física": ["ivys", "boaro"], "Química": ["michel", "valim"], "Biologia": ["jubilut", "samuel"],
   "História": ["debora", "solla"], "Geografia": ["rodrigo", "ceg"], "Filosofia": ["renno", "ceg"], "Sociologia": ["renno", "ceg"],
-  "Português": ["noslen", "zica"], "Literatura": ["noslen", "brasilescola"], "Inglês": ["assaad", "ceg"], "Espanhol": ["ceg"], "Redação": ["assaad", "noslen"],
+  "Português": ["noslen", "zica"], "Literatura": ["noslen", "brasilescola"], "Inglês": ["assaad", "ceg"], "Espanhol": ["ceg"], "Artes": ["ceg"], "Educação Física": ["ceg"], "Redação": ["assaad", "noslen"],
 };
 /* aula exata por assunto: [professor, id do vídeo no YouTube, título, formato] */
 const AULAS_P = {
@@ -8202,6 +8202,22 @@ const AS_RED_MAP = { "Estrutura da redação": "lendo-minha-redacao-nota-1000-as
 const RED_TOP = ["Estrutura da redação", "Competência 1", "Repertório", "Argumentação", "Competência 4", "Proposta de intervenção"];
 const redTopico = a => { a = sem(String(a || "")); return RED_TOP.find(t => a.includes(sem(t))) || (/interven|c5|competencia 5/.test(a) ? "Proposta de intervenção" : /repert|c2|competencia 2/.test(a) ? "Repertório" : /argument|c3|competencia 3/.test(a) ? "Argumentação" : /coes|conectiv|c4/.test(a) ? "Competência 4" : /gramat|norma|c1/.test(a) ? "Competência 1" : "Estrutura da redação"); };
 
+/* assunto do cronograma com nome diferente: acha as aulas mais parecidas da mesma matéria */
+const PF_FRACAS = new Set(["sobre", "entre", "parte", "geral", "brasil", "brasileira", "brasileiro", "questoes", "questao", "enem", "aula", "resumo", "tudo", "como", "para", "primeira", "segunda", "terceira", "introducao", "conceitos", "nocoes", "calculo", "calcular", "exercicios", "aplicacoes", "pratica", "simples", "revisao", "completa", "quimica", "quimicos", "fisica", "biologia", "geografia", "historia", "minutos", "essencial"]);
+const pfPal = t => [...new Set(sem(t).split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !PF_FRACAS.has(w)).map(w => w.slice(0, 6)))];
+const PF_CACHE = new Map();
+function aulasParecidas(mat, ass) {
+  const ck = mat + "|" + ass; if (PF_CACHE.has(ck)) return PF_CACHE.get(ck);
+  const alvo = pfPal(ass); let best = null, bs = 0;
+  if (alvo.length && mat !== "Redação") for (const k of Object.keys(AULAS_P)) {
+    if (!k.startsWith(mat + "|")) continue;
+    const nome = new Set(pfPal(k.split("|")[1])), tit = new Set(pfPal(AULAS_P[k].map(x => x[2]).join(" ")));
+    let hits = 0, sc = 0; for (const w of alvo) { if (nome.has(w)) { hits++; sc += 3; } else if (tit.has(w)) { hits++; sc += 2; } }
+    if (hits >= 2 && sc > bs) { bs = sc; best = k; }
+  }
+  const r = best ? AULAS_P[best] : [];
+  PF_CACHE.set(ck, r); return r;
+}
 /* vídeo que saiu do ar: a miniatura do YouTube volta como imagem padrão de 120px */
 const YT_MORTO_K = "gb-yt-morto";
 const ytMortos = () => { try { return JSON.parse(localStorage.getItem(YT_MORTO_K) || "{}"); } catch { return {}; } };
@@ -8213,13 +8229,13 @@ const votoAula = k => (S.votoAula || {})[k] || 0;
   videosDe = function (ass, mat) {
     const r = vd0(ass, mat), eq = EQUIPE[mat];
     const top = mat === "Redação" ? redTopico(ass) : ass;
-    const lista = AULAS_P[mat + "|" + top] || [];
+    const lista = AULAS_P[mat + "|" + top] || aulasParecidas(mat, ass);
     let nossas = lista.filter(x => !ytMorto(x[1])).map(([p, id, t, f]) => ({ t, c: PROFS[p].n + (f ? " · " + f : ""), u: "https://www.youtube.com/watch?v=" + id, k: "yt:" + id, yt: id, p }));
-    let resto = r.cur;
+    let resto = (AS_MAP[ass] || []).length || mat === "Redação" ? r.cur : r.cur.filter(x => x.hoe);
     if (mat === "Redação" && AS_RED_MAP[top] && AS_AULAS[AS_RED_MAP[top]]) { const a = asAula(AS_RED_MAP[top]); resto = [a].concat(resto.filter(x => x.k !== a.k)); }
     let cur = nossas.concat(resto.filter(x => !nossas.some(n => n.u === x.u)));
     cur = cur.map((v, i) => [v, i]).sort((a, b) => ((votoAula(a[0].k) < 0) - (votoAula(b[0].k) < 0)) || a[1] - b[1]).map(x => x[0]);
-    const pr = eq ? PROFS[eq[cur.length && cur[0].p === eq[1] ? 0 : 1]] : null;
+    const pr = eq ? PROFS[eq[cur.length && cur[0].p === eq[0] ? 1 : 0] || eq[0]] : null;
     const busca = pr ? { t: `Buscar “${ass}” com ${pr.n}`, c: "Busca no YouTube", u: pfBusca(`${pr.q} ${ass} ENEM`), k: "b:" + mat + ":" + ass } : r.busca;
     return { cur, busca };
   };
