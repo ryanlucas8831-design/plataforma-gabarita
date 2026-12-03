@@ -1355,6 +1355,37 @@ html:not(.tema) .cont .btn,html:not(.tema) .cont a.btn{color:var(--tinta)}
   .tsala .hd2 .small{line-height:1.35}
   .tsala .tava-img{width:54px;height:54px}
 }
+/* tela cheia */
+.ts-full{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%;flex:none;margin-right:6px}
+body.ts-cheia{overflow:hidden}
+body.ts-cheia .fab{display:none}
+body.ts-cheia .tsala .chatbox{position:fixed;inset:0;z-index:80;margin:0;border-radius:0;display:flex;flex-direction:column;max-width:none;width:auto;height:100dvh;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom));animation:tsCheia .22s ease}
+body.ts-cheia .tsala .chatbox #msgs{flex:1 1 auto;height:auto!important;max-height:none!important;min-height:0}
+body.ts-cheia .tsala .chatbox .hd2,body.ts-cheia .tsala .chatbox .quick,body.ts-cheia .tsala .chatbox .chatf{flex:none}
+@media (min-width:900px){body.ts-cheia .tsala .chatbox{padding-left:calc(50vw - 430px);padding-right:calc(50vw - 430px)}}
+@keyframes tsCheia{from{opacity:.4;transform:scale(.985)}}
+@media (prefers-reduced-motion:reduce){body.ts-cheia .tsala .chatbox{animation:none}}
+body.ts-cheia .topbar,body.ts-cheia .tabbar,body.ts-cheia .fab{display:none!important}
+body.ts-cheia main,body.ts-cheia #view,body.ts-cheia .tsala,body.ts-cheia .tsala .chat{transform:none!important;filter:none!important;contain:none!important;animation:none!important;backdrop-filter:none!important}
+body.ts-cheia .tsala .chatbox{z-index:90}
+@media (min-width:900px){body.ts-cheia .tsala .chatbox{background:color-mix(in srgb,var(--mc) 9%,#fff)}}
+/* microfone e modo conversa */
+.tsala .chatf .ts-mic{width:46px;min-width:46px;padding:0;display:grid;place-items:center;border-radius:14px;color:var(--mc)}
+.tsala .chatf .ts-mic.ouvindo{background:var(--mc);color:#fff;border-color:var(--mc);animation:tsPulso 1.1s ease-in-out infinite}
+@keyframes tsPulso{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--mc) 45%,transparent)}50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--mc) 0%,transparent)}}
+.tsala .ts-voz{display:flex;align-items:center;gap:10px;padding:6px 2px 2px;flex-wrap:wrap}
+.tsala .ts-conv{display:inline-flex;align-items:center;gap:8px;border:1.5px solid color-mix(in srgb,var(--mc) 40%,#fff);background:#fff;border-radius:99px;padding:5px 12px 5px 6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:inherit}
+.tsala .ts-conv b{font-weight:800}
+.tsala .ts-sw{width:30px;height:18px;border-radius:99px;background:#cfd4dc;position:relative;transition:background .2s}
+.tsala .ts-sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s}
+.tsala .ts-conv.on{border-color:var(--mc)}
+.tsala .ts-conv.on .ts-sw{background:var(--mc)}
+.tsala .ts-conv.on .ts-sw::after{transform:translateX(12px)}
+body.ts-cheia .tsala .ts-voz{flex:none}
+@media (prefers-reduced-motion:reduce){.tsala .chatf .ts-mic.ouvindo{animation:none}}
+.tsala .chatf .ts-mic:not(.ouvindo){background:#fff!important;color:var(--mc)!important;border:1.5px solid color-mix(in srgb,var(--mc) 45%,#fff)!important;box-shadow:none!important}
+.tsala .chatf .ts-mic.ouvindo{color:#fff!important;background:var(--mc)!important}
+@media (max-width:520px){.tsala .ts-voz .small{display:none}}
 
 /* ---------- ficha do mentor ---------- */
 #modal:has(.ficha){z-index:9500;padding:12px}
@@ -7706,7 +7737,9 @@ function tutorOla() {
     <div class="ts-cards">${T.quick(f).map(([e, t], i) => `<button class="ts-card" style="--i:${i}" data-act="tQ" data-t="${esc(t)}"><span>${e}</span><b>${esc(t)}</b></button>`).join("")}</div>
   </div>`;
 }
-const tutorTroca = () => mentorAtual() ? `<button class="btn ghost sm ts-troca" data-act="gbMentor" aria-label="Trocar mentor"><span class="tt-l">Trocar mentor</span><span class="tt-s">⇄</span></button>` : "";
+const TS_ICO_ABRE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', TS_ICO_FECHA = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+const tsFullBtn = () => `<button class="btn ghost sm ts-full" data-act="tsFull" aria-label="${U.tsFull ? "Sair da tela cheia" : "Tela cheia"}" title="${U.tsFull ? "Sair da tela cheia" : "Tela cheia"}">${U.tsFull ? TS_ICO_FECHA : TS_ICO_ABRE}</button>`;
+const tutorTroca = () => tsFullBtn() + (mentorAtual() ? `<button class="btn ghost sm ts-troca" data-act="gbMentor" aria-label="Trocar mentor"><span class="tt-l">Trocar mentor</span><span class="tt-s">⇄</span></button>` : "");
 const PERSONA_MENTOR = n => `Você está dentro da Gabarita, uma plataforma de estudos para o ENEM, e acompanha de perto o estudo de ${n}. Fale em português do Brasil natural, do jeito que uma pessoa de verdade fala, nunca como robô ou livro. Respostas curtas, que caibam na tela do celular (até umas 6 linhas), a não ser que o aluno peça mais. Não repita a pergunta do aluno. Nunca use frases de assistente virtual, como "Claro! Aqui está", "Ótima pergunta!", "Espero ter ajudado" ou "Fico feliz em ajudar". Chame o aluno pelo nome de vez em quando, não em toda mensagem. Nunca invente dados oficiais do ENEM. Responda qualquer coisa que o aluno perguntar (matéria, redação, dúvida de prova, organização, motivação, vida de estudante), sempre nesse jeito de falar; se o assunto fugir muito do estudo, responda curto e traga de volta pro estudo. Mantenha a personalidade abaixo em tudo, inclusive em dicas e explicações de questões; quando o pedido trouxer regras de tamanho ou formato, siga essas regras e mantenha só o tom. Você tem uma vida (descrita abaixo): fale dela com naturalidade só quando fizer sentido, como uma pessoa faria, sem inventar fatos que contradigam o que está escrito. Se o aluno perguntar sinceramente se você é uma pessoa real ou uma IA, seja honesto, no seu jeito de falar: você é um mentor de IA da Gabarita, e a ajuda é de verdade.`;
 Object.assign(ESTILO, {
   bia: `Você é a Bia, 21 anos, estudante de Psicologia. Passou no ENEM na segunda tentativa, então sabe como é travar e recomeçar. Ela acolhe de verdade, mas não é melosa: reconhece o sentimento numa frase curta e já puxa o aluno pra frente. É a amiga que estuda junto e não deixa você parar.
@@ -7817,13 +7850,14 @@ function vozPara(sexo) {
   const F = /luciana|francisca|maria|vit[oó]ria|raquel|fernanda|female|mulher|joana|helo/i, Mm = /daniel|felipe|ricardo|ant[oô]nio|thiago|male|homem|paulo|marcos/i;
   return base.find(v => (sexo === "f" ? F : Mm).test(v.name)) || base[0] || null;
 }
-function falar(txt, btn) {
+function falar(txt, btn, fim) {
   if (!("speechSynthesis" in window)) return toast("Seu navegador não tem leitura em voz alta.", 0);
   const m = mentorAtual() || "rafa", cfg = TVOZ[m];
   if (speechSynthesis.speaking) { speechSynthesis.cancel(); document.querySelectorAll(".ts-ouvir.on").forEach(b => b.classList.remove("on")); if (btn && btn.dataset.tocando) { delete btn.dataset.tocando; return; } }
   const limpo = String(txt).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").replace(/[*#_>]/g, "").replace(/\s+/g, " ").trim();
   const u = new SpeechSynthesisUtterance(limpo); u.lang = "pt-BR"; u.pitch = cfg.pitch; u.rate = cfg.rate; const v = vozPara(cfg.sexo); if (v) u.voice = v;
   if (btn) { btn.classList.add("on"); btn.dataset.tocando = 1; u.onend = u.onerror = () => { btn.classList.remove("on"); delete btn.dataset.tocando; }; }
+  if (fim) { const f0 = u.onend; let ok = false; u.onend = u.onerror = () => { if (ok) return; ok = true; if (f0) f0(); fim(); }; }
   speechSynthesis.speak(u);
 }
 try { speechSynthesis.getVoices(); } catch {}
@@ -7838,6 +7872,72 @@ ACT.tsFalar = b => { const mb = b.closest(".mb"); if (!mb) return; const c = mb.
   U.tsDigitava = digitando;
   const sub = document.querySelector("#view .tsala .hd2 .small"); if (sub && !sub.querySelector(".ts-laco")) sub.insertAdjacentHTML("beforeend", tutorLaco());
 }; }
+
+/* tela cheia do tutor: conversa imersiva */
+function tsFullSet(on) {
+  U.tsFull = !!on;
+  try { if (on && document.documentElement.requestFullscreen && !document.fullscreenElement) { U.tsFullNat = true; document.documentElement.requestFullscreen().catch(() => { U.tsFullNat = false; }); }
+        else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch {}
+  if (!on) U.tsFullNat = false;
+  render(); setTimeout(() => { const m = document.querySelector("#view .tsala #msgs"); if (m) m.scrollTop = m.scrollHeight; const i = document.querySelector("#view .tsala .chatf input"); if (on && i && !matchMedia("(pointer:coarse)").matches) i.focus(); }, 60);
+}
+ACT.tsFull = () => tsFullSet(!U.tsFull);
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && U.tsFull && U.tsFullNat) tsFullSet(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && U.tsFull && !document.fullscreenElement) tsFullSet(false); });
+{ const r1 = render; render = function () { if (U.tsFull && rota() !== "tutor") { U.tsFull = false; U.tsFullNat = false; try { if (document.fullscreenElement) document.exitFullscreen(); } catch {} } const r = r1.apply(this, arguments); document.body.classList.toggle("ts-cheia", !!U.tsFull && rota() === "tutor" && !!document.querySelector("#view .tsala")); return r; }; }
+
+/* microfone e modo conversa: fala vira texto; no modo conversa o mentor responde em voz alta e volta a ouvir */
+const TS_SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const TS_MIC = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const tsInput = () => document.querySelector("#view .tsala .chatf input");
+function tsMicEstado() {
+  const b = document.querySelector("#view .tsala .ts-mic"), i = tsInput(), on = !!U.tsRec;
+  if (b) { b.classList.toggle("ouvindo", on); b.setAttribute("aria-label", on ? "Parar de ouvir" : "Falar"); }
+  if (i) i.placeholder = on ? "Ouvindo… pode falar" : U.tsConversa ? "Modo conversa: toque no microfone e fale" : "Escreva ou toque no microfone";
+  const c = document.querySelector("#view .tsala .ts-conv"); if (c) { c.classList.toggle("on", !!U.tsConversa); c.setAttribute("aria-pressed", !!U.tsConversa); c.querySelector("b").textContent = U.tsConversa ? "ligado" : "desligado"; }
+}
+function tsOuvir() {
+  if (!TS_SR) return toast("Seu navegador não reconhece voz. No celular, use o Chrome.", 0);
+  if (U.tsRec) { try { U.tsRec.stop(); } catch {} return; }
+  const i0 = tsInput(); if (!i0 || i0.disabled) return;
+  try { speechSynthesis.cancel(); } catch {}
+  const r = new TS_SR(); r.lang = "pt-BR"; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+  const base = i0.value.trim() ? i0.value.trim() + " " : ""; let dito = "";
+  r.onresult = e => { let t = ""; for (const x of e.results) t += x[0].transcript; dito = t; const i = tsInput(); if (i) i.value = base + t; };
+  r.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") { U.tsConversa = false; toast("Libere o microfone nas permissões do navegador pra falar com o mentor.", 0); } };
+  r.onend = () => {
+    U.tsRec = null; tsMicEstado();
+    if (!dito.trim()) { if (U.tsConversa) toast("Não ouvi nada. Toque no microfone pra falar de novo.", 0); return; }
+    if (U.tsConversa) { const i = tsInput(), f = i && i.closest("form"); if (f && !i.disabled) f.requestSubmit(); }
+    else { const i = tsInput(); if (i) i.focus(); }
+  };
+  U.tsRec = r; try { r.start(); } catch { U.tsRec = null; } tsMicEstado();
+}
+ACT.tsMic = () => tsOuvir();
+ACT.tsConversa = () => {
+  U.tsConversa = !U.tsConversa;
+  if (U.tsConversa) { toast(`Modo conversa ligado: você fala e ${tutorNome()} responde em voz alta`, 0); if (!U.tsRec) tsOuvir(); }
+  else { try { if (U.tsRec) U.tsRec.abort(); } catch {} U.tsRec = null; try { speechSynthesis.cancel(); } catch {} }
+  tsMicEstado();
+};
+{ const v2 = vivo; vivo = function () {
+  const antes = U.tsDigitava, r = v2.apply(this, arguments);
+  if (antes && !U.tsDigitava && U.tsConversa) {
+    const bs = document.querySelectorAll("#view .tsala #msgs .mb.a"), last = bs[bs.length - 1];
+    if (last) { const c = last.cloneNode(true); c.querySelectorAll(".ts-ouvir,.btn,.ts-tarefa a").forEach(x => x.remove()); const btn = last.querySelector(".ts-ouvir");
+      setTimeout(() => falar(c.textContent, btn, () => { if (U.tsConversa && rota() === "tutor") setTimeout(tsOuvir, 350); }), 250); }
+  }
+  return r; }; }
+{ const r2 = render; render = function () {
+  if (rota() !== "tutor" && (U.tsConversa || U.tsRec)) { U.tsConversa = false; try { if (U.tsRec) U.tsRec.abort(); } catch {} U.tsRec = null; try { speechSynthesis.cancel(); } catch {} }
+  const r = r2.apply(this, arguments);
+  const f = document.querySelector("#view .tsala .chatf");
+  if (f && TS_SR && !f.querySelector(".ts-mic")) {
+    f.insertAdjacentHTML("afterbegin", `<button type="button" class="btn ghost ts-mic" data-act="tsMic" aria-label="Falar">${TS_MIC}</button>`);
+    f.insertAdjacentHTML("beforebegin", `<div class="ts-voz"><button type="button" class="ts-conv" data-act="tsConversa" aria-pressed="false"><span class="ts-sw"></span>🗣️ Modo conversa <b>desligado</b></button><span class="small mute">fale e ouça a resposta</span></div>`);
+    tsMicEstado();
+  }
+  return r; }; }
 
 /* ---------- ficha do mentor: currículo + boletim (personagens fictícios) ---------- */
 const FC_MAT = ["Português", "Matemática", "História", "Geografia", "Física", "Química", "Biologia", "Inglês", "Filosofia", "Sociologia", "Artes", "Ed. Física"];
