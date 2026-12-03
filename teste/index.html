@@ -1479,6 +1479,29 @@ body.ts-cheia .tsala .ts-voz{flex:none}
 .pf-nota{margin:14px 4px}
 @media (max-width:520px){.pv-th{width:96px}}
 .vr-th{width:88px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none;background:#e3e6ec}
+/* ---------- padrões do ENEM ---------- */
+.pdx-cab h2{margin:0 0 6px}
+.pdx-f{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:4px;scrollbar-width:none}
+.pdx-f button{flex:none;border:1.5px solid var(--line,#dfe3ea);background:#fff;border-radius:99px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:inherit}
+.pdx-f button[aria-selected=true]{background:var(--tinta,#14161B);color:#fff;border-color:var(--tinta,#14161B)}
+.pdx-m{margin:22px 4px 10px}
+.pdx-c{display:flex;flex-direction:column;gap:8px}
+.pdx-c h3{margin:0;font-size:17px;line-height:1.3}
+.pdx-c > p{margin:0}
+.pdx-tag{margin:0;font-size:12.5px;color:#5b6170;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pdx-tag span{background:#14161B;color:#fff;border-radius:6px;padding:2px 7px;font-weight:700}
+.pdx-s,.pdx-x{border-radius:10px;padding:10px 12px}
+.pdx-s{background:#EAF1FF;border-left:4px solid #2148C0}
+.pdx-x{background:#FFF3E8;border-left:4px solid #C2561A}
+.pdx-s b,.pdx-x b{display:block;font-size:13px;margin-bottom:3px}
+.pdx-s p,.pdx-x p{margin:0;font-size:14px;line-height:1.45}
+.pdx-pe{margin-top:auto;display:grid;gap:8px;padding-top:4px}
+.pdx-pe .row{gap:8px;flex-wrap:wrap}
+.pdx{min-width:0;max-width:100%;display:block}
+.pdx-cab{min-width:0;overflow:hidden}
+.pdx-f{max-width:100%}
+.pdx .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.pdx-c{text-align:left;min-width:0}
 
 .loginc{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .loginc>div{flex:1 1 260px}.loginc p{margin-top:4px;color:var(--ink2)}
@@ -8171,6 +8194,111 @@ VIEWS.professores = vProfessores; ROTAS.push(["professores"]);
 { const r0 = render; render = function () { const r = r0.apply(this, arguments);
   document.querySelectorAll("img[data-yt]:not([data-ok])").forEach(img => { img.dataset.ok = "1"; const chk = () => { if (img.naturalWidth && img.naturalWidth <= 120) ytMarcarMorto(img.dataset.yt); }; if (img.complete) chk(); else img.addEventListener("load", chk); });
   return r; }; }
+
+/* ---------- padrões do ENEM: como cada assunto costuma cair ---------- */
+/* a: assunto · t: padrão · c: como cai · s: o sinal no enunciado e o que fazer · x: a armadilha */
+const PADROES = {
+  "Matemática": [
+    { a: "Porcentagem e juros", t: "Porcentagem disfarçada de compra, salário ou conta", c: "Quase nunca pede “calcule 20% de X” direto. Vem num anúncio, numa conta de luz, num reajuste de salário ou em descontos seguidos.", s: "Apareceu “aumento”, “desconto”, “reajuste” ou “juros”? Transforme cada porcentagem em fator (+10% vira 1,10; −20% vira 0,80) e multiplique na ordem.", x: "Somar porcentagens seguidas. Subir 20% e depois cair 20% não volta ao preço inicial: 1,2 × 0,8 = 0,96." },
+    { a: "Razão, proporção e regra de três", t: "Receita, consumo e mistura: tudo é proporção", c: "Rendimento de receita, consumo de combustível por km, mistura de tinta ou de remédio, velocidade média.", s: "Antes da conta, pergunte: se uma grandeza aumenta, a outra aumenta junto (direta) ou diminui (inversa)? Mais operários, menos dias: inversa.", x: "Montar a regra de três direta quando a relação é inversa." },
+    { a: "Escalas e unidades", t: "Planta, mapa e maquete", c: "Planta de casa, mapa de cidade ou maquete. Pede a distância real, a área real ou a escala usada.", s: "A escala 1 : n vale para comprimentos. Para área, use n²; para volume, n³. Deixe tudo na mesma unidade antes de calcular.", x: "Usar n em vez de n² ao calcular área, ou esquecer de converter cm em km." },
+    { a: "Estatística (média, mediana, moda)", t: "Tabela de dados reais pedindo média, mediana ou moda", c: "Notas de alunos, temperaturas, vendas ou gols num gráfico ou tabela. Às vezes pede qual medida representa melhor os dados.", s: "Mediana: ordene os valores antes de tudo. Tabela de frequência: cada valor conta tantas vezes quanto aparece. Valores muito fora da curva? A mediana representa melhor que a média.", x: "Achar a mediana sem ordenar os dados." },
+    { a: "Probabilidade", t: "Sorteio, exame médico e “pelo menos um”", c: "Sorteios, urnas, dados, testes de doença e escolha de pessoas num grupo.", s: "“Pelo menos um” é mais fácil pelo contrário: 1 − P(nenhum). Eventos independentes em sequência: multiplique as probabilidades.", x: "Somar probabilidades que deveriam ser multiplicadas." },
+    { a: "Análise combinatória", t: "Senhas, placas, filas e comissões", c: "Quantas senhas, placas ou filas dá pra formar, ou de quantos jeitos dá pra escolher um grupo.", s: "Pergunte: trocar a ordem muda o resultado? Muda (senha, fila, pódio): arranjo/permutação pelo princípio multiplicativo. Não muda (comissão, grupo): combinação.", x: "Usar arranjo para formar comissão, onde a ordem não importa." },
+    { a: "Leitura de gráficos e tabelas", t: "Gráfico que só pede leitura atenta", c: "Muitas questões não exigem fórmula: basta ler eixo, legenda e unidade e comparar.", s: "Leia título, eixos e unidade antes da pergunta. “Maior crescimento” é a maior inclinação, não o maior valor.", x: "Confundir o valor com a variação, ou não notar que o eixo não começa no zero." },
+    { a: "Geometria espacial", t: "Caixa d'água, embalagem e piscina", c: "Volume de reservatórios, embalagens e piscinas, ou a planificação de um sólido.", s: "Prisma e cilindro: volume = área da base × altura. Lembre que 1 m³ = 1.000 litros e 1 dm³ = 1 litro.", x: "Esquecer de converter m³ em litros." },
+    { a: "Funções (afim e quadrática)", t: "Taxa fixa + valor por unidade, ou ponto máximo", c: "Corrida de táxi, plano de celular e conta com taxa fixa (função afim). Lançamento de objeto, lucro máximo ou área máxima (quadrática).", s: "Valor fixo + valor por unidade: y = ax + b. Apareceu “máximo” ou “mínimo” com parábola: calcule o vértice.", x: "Trocar o coeficiente fixo (b) pela taxa por unidade (a)." },
+  ],
+  "Física": [
+    { a: "Eletricidade e consumo", t: "Conta de luz e chuveiro", c: "Consumo de aparelhos em kWh, potência do chuveiro, conta de energia e economia em casa.", s: "Energia = potência × tempo. Use potência em kW e tempo em horas para chegar em kWh. Chuveiro na posição “inverno” tem resistência menor e potência maior.", x: "Fazer a conta em watts e minutos sem converter." },
+    { a: "Energia e trabalho", t: "Transformações de energia em usinas e esportes", c: "Hidrelétrica, eólica, salto com vara, montanha-russa. Pede qual energia vira qual.", s: "Altura: energia potencial. Velocidade: energia cinética. Sem atrito, a energia mecânica se conserva; com atrito, parte vira calor.", x: "Dizer que a energia “some”: ela se transforma." },
+    { a: "Ondulatória", t: "Som, luz e ondas do dia a dia", c: "Micro-ondas, ultrassom, eco, rádio, cores e instrumentos musicais.", s: "v = λ × f. Ao trocar de meio, a frequência fica igual; mudam a velocidade e o comprimento de onda. Som agudo = frequência alta.", x: "Achar que a frequência muda quando a onda muda de meio." },
+    { a: "Óptica", t: "Lentes, espelhos e o olho humano", c: "Correção de miopia e hipermetropia, retrovisor, lupa, câmera.", s: "Miopia: lente divergente. Hipermetropia: lente convergente. Espelho convexo (retrovisor, saída de garagem) amplia o campo de visão.", x: "Trocar qual lente corrige cada problema." },
+    { a: "Leis de Newton", t: "Cinto de segurança, freio e foguete", c: "Inércia em acidentes, ação e reação ao andar ou num foguete, força e aceleração em veículos.", s: "Inércia: o corpo continua como está se nada agir sobre ele. Ação e reação têm mesma intensidade e agem em corpos diferentes.", x: "Achar que ação e reação se anulam." },
+  ],
+  "Química": [
+    { a: "Química ambiental", t: "Chuva ácida, efeito estufa e poluição da água", c: "Problemas ambientais com a química por trás: queima de combustíveis, lixo, esgoto em rios.", s: "Óxidos de enxofre e nitrogênio: chuva ácida. CO₂ e metano: efeito estufa. Esgoto e fertilizante na água: excesso de nutrientes, algas e falta de oxigênio (eutrofização).", x: "Confundir efeito estufa com o buraco na camada de ozônio." },
+    { a: "Estequiometria", t: "Quanto de produto sai de um reagente", c: "Processos industriais, combustão, produção de remédios ou alimentos.", s: "Balanceie a reação, escreva a proporção em mol e faça regra de três, convertendo para massa ou volume quando pedir.", x: "Fazer a regra de três antes de balancear a equação." },
+    { a: "Funções orgânicas", t: "Achar a função numa molécula do cotidiano", c: "Moléculas de remédios, perfumes, alimentos e combustíveis.", s: "Procure o grupo: –OH na cadeia (álcool), –OH no anel aromático (fenol), –COOH (ácido carboxílico), –COO– (éster), –NH₂ (amina).", x: "Chamar de álcool um –OH ligado ao anel aromático (é fenol)." },
+    { a: "Separação de misturas", t: "Tratamento de água e laboratório caseiro", c: "Estação de tratamento, petróleo, sal da água do mar, café.", s: "Sólido em líquido: decantação e filtração. Líquidos que se misturam: destilação (fracionada se os pontos de ebulição são próximos).", x: "Usar filtração para separar líquidos que se misturam." },
+    { a: "Eletroquímica", t: "Pilhas, baterias e ferrugem", c: "Pilhas e baterias, corrosão de metais, proteção com metal de sacrifício.", s: "Quem oxida perde elétrons (ânodo); quem reduz ganha (cátodo). O metal mais reativo se desgasta e protege o outro.", x: "Trocar ânodo e cátodo." },
+    { a: "Ácidos, bases e pH", t: "pH de alimentos, solo e corpo", c: "Acidez de alimentos, correção de solo com calcário, antiácidos, chuva.", s: "pH abaixo de 7: ácido; acima: básico. Cada unidade de pH é 10 vezes mais ou menos ácida. Ácido + base: neutralização.", x: "Achar que pH 4 é só “um pouco” mais ácido que pH 5. É 10 vezes." },
+  ],
+  "Biologia": [
+    { a: "Ecologia", t: "Cadeia alimentar em desequilíbrio", c: "Espécie invasora, extinção de predador, agrotóxico na cadeia, ciclos do carbono e do nitrogênio. É o assunto de Biologia que mais aparece.", s: "Tirou um predador: a presa aumenta e o alimento dela diminui. A energia diminui a cada nível; substâncias tóxicas se acumulam nos níveis mais altos.", x: "Achar que a energia é reciclada como a matéria." },
+    { a: "Doenças e saúde pública", t: "Agente, transmissão e prevenção", c: "Dengue, febre amarela, verminoses, vacinação e saneamento básico.", s: "Descubra o agente e como se transmite. Mosquito: combater o vetor. Água e esgoto: saneamento. Vírus: vacina.", x: "Indicar antibiótico para doença causada por vírus." },
+    { a: "Genética", t: "Heredograma e probabilidade de filhos", c: "Árvores de família, tipos sanguíneos, testes de paternidade e doenças hereditárias.", s: "Pais sem a doença com filho afetado: herança recessiva. Monte o quadro de cruzamento e calcule a fração.", x: "Esquecer que cada filho é um evento independente." },
+    { a: "Fisiologia humana", t: "Órgão, função e o que acontece se falhar", c: "Digestão, hormônios, sistema imune, efeito de remédios e drogas.", s: "Ligue órgão → função → consequência da falha. Ex.: pouca insulina → glicose alta no sangue.", x: "Confundir soro (anticorpos prontos, efeito imediato) com vacina (ensina o corpo a produzir)." },
+    { a: "Evolução", t: "Resistência de bactérias e insetos", c: "Bactérias resistentes, insetos resistentes a inseticida, adaptações de espécies.", s: "Darwin: a variação já existe e o ambiente seleciona os mais aptos. Lamarck (uso e desuso) costuma ser a alternativa errada.", x: "Dizer que o antibiótico “cria” a resistência." },
+  ],
+  "História": [
+    { a: "Brasil Colônia e escravidão", t: "Escravidão e resistência", c: "Economia do açúcar, trabalho escravizado, quilombos, relação com os povos indígenas.", s: "O ENEM valoriza o papel ativo de escravizados e indígenas: resistência, cultura, negociação. Desconfie de alternativas que os mostram passivos.", x: "Alternativa que naturaliza ou suaviza a escravidão." },
+    { a: "Era Vargas", t: "Direitos trabalhistas com controle do Estado", c: "CLT, Estado Novo, propaganda, sindicatos ligados ao governo.", s: "Vargas une as duas coisas: deu direitos trabalhistas e controlou (censura, repressão, sindicatos atrelados ao Estado).", x: "Escolher alternativa que mostra só um lado." },
+    { a: "Ditadura militar", t: "Censura, AI-5 e música de protesto", c: "Canções, charges e textos da época, repressão e abertura política.", s: "Letra de música com metáforas e duplo sentido costuma ser crítica disfarçada à censura.", x: "Achar que a abertura foi rápida: ela foi lenta e gradual." },
+    { a: "Revoluções Industrial e Francesa", t: "Direitos e o mundo do trabalho", c: "Iluminismo, Declaração dos Direitos, fábricas, jornada longa e movimento operário.", s: "Revolução Francesa: ideia de cidadão e direitos. Revolução Industrial: fábrica, trabalho infantil, luta operária por direitos.", x: "Atribuir à Revolução Industrial direitos que vieram depois, com a luta dos trabalhadores." },
+  ],
+  "Geografia": [
+    { a: "Urbanização brasileira", t: "Cidade que cresceu sem planejamento", c: "Favelização, mobilidade, segregação, êxodo rural, periferias.", s: "Crescimento rápido e desigual gera periferias, moradia precária e trânsito. Pense em causas estruturais.", x: "Alternativa que culpa os moradores pelos problemas da cidade." },
+    { a: "Climatologia", t: "Ilha de calor e inversão térmica", c: "Clima das cidades, poluição, fenômenos como El Niño.", s: "Muito asfalto e pouco verde: ilha de calor. Inverno com ar parado: inversão térmica, que prende a poluição perto do chão.", x: "Confundir inversão térmica com efeito estufa." },
+    { a: "Globalização e redes", t: "Integração desigual", c: "Multinacionais, internet, fluxos de mercadorias e pessoas.", s: "A globalização integra, mas de forma desigual. Pergunte quem ganha e quem fica de fora.", x: "Alternativa que diz que a globalização acabou com as desigualdades." },
+    { a: "Agropecuária e questão agrária", t: "Agronegócio, agricultura familiar e conflito por terra", c: "Concentração de terras, modernização do campo, exportação de commodities.", s: "Agronegócio: grandes áreas, mecanização, foco em exportação. Agricultura familiar: mão de obra da família, abastece o mercado interno.", x: "Achar que a modernização do campo acabou com os conflitos por terra." },
+    { a: "Cartografia e escalas", t: "Escala, projeção e fuso horário", c: "Leitura de mapas, escolha de escala, cálculo de fuso.", s: "Escala grande = mais detalhe e área pequena. Cada 15° de longitude = 1 hora; o leste está adiantado.", x: "Confundir escala grande com área grande." },
+  ],
+  "Filosofia": [
+    { a: "Contratualistas", t: "Hobbes, Locke ou Rousseau?", c: "Trecho de um dos três e pergunta qual é a ideia de Estado.", s: "Hobbes: Estado forte para evitar a guerra de todos contra todos. Locke: proteger vida, liberdade e propriedade, com direito de resistência. Rousseau: vontade geral e soberania do povo.", x: "Trocar Hobbes por Locke." },
+    { a: "Platão e Aristóteles", t: "Caverna e meio-termo", c: "Alegoria da caverna, ética e política gregas.", s: "Caverna: o conhecimento verdadeiro está além das aparências. Aristóteles: virtude é o meio-termo; o ser humano é um animal político.", x: "Atribuir a Aristóteles ideias de Platão." },
+    { a: "Iluminismo e Kant", t: "Sair da menoridade", c: "Esclarecimento, autonomia, ética do dever.", s: "Kant: “ouse saber”, pensar por conta própria. Na ética, agir como se sua ação pudesse virar regra para todos.", x: "Confundir autonomia com fazer o que quiser." },
+  ],
+  "Sociologia": [
+    { a: "Durkheim, Weber e Marx", t: "Fato social, ação social ou luta de classes?", c: "Trecho ou situação para identificar o pensador ou o conceito.", s: "Durkheim: fato social e coesão. Weber: ação social e o sentido que as pessoas dão a ela. Marx: classes, exploração, mais-valia e alienação.", x: "Misturar os conceitos dos três." },
+    { a: "Cultura e indústria cultural", t: "Cultura virando mercadoria", c: "Mídia, música e séries pensadas para vender.", s: "Adorno e Horkheimer: a indústria cultural padroniza o gosto e transforma cultura em produto.", x: "Achar que o conceito elogia a cultura de massa." },
+  ],
+  "Português": [
+    { a: "Variação linguística", t: "Não existe erro, existe adequação", c: "Falas regionais, gírias, linguagem da internet, preconceito linguístico. Cai em quase toda prova.", s: "O ENEM defende que a variedade popular não é “errada”: ela é adequada ou não ao contexto.", x: "Escolher a alternativa que chama a fala popular de errada." },
+    { a: "Gêneros textuais", t: "Para que esse texto existe?", c: "Anúncio, charge, receita, artigo de opinião, tirinha, post.", s: "Classifique pela finalidade: convencer, informar, instruir ou divertir.", x: "Classificar o gênero pelo assunto, e não pela função." },
+    { a: "Interpretação de texto", t: "A resposta está no texto", c: "Textos longos com pergunta sobre a ideia central ou o efeito de sentido.", s: "Leia o comando antes do texto. Volte ao trecho citado e confira cada alternativa.", x: "Escolher algo verdadeiro no mundo, mas que o texto não diz." },
+    { a: "Funções da linguagem", t: "Onde está o foco do texto?", c: "Propagandas, poemas, verbetes de dicionário, conversas.", s: "Foco em convencer o leitor: conativa (apelativa). No próprio código: metalinguística. No canal (“alô?”): fática. Na forma: poética.", x: "Chamar de metalinguística qualquer texto que fala de linguagem." },
+    { a: "Figuras de linguagem", t: "Ironia em charges e tirinhas", c: "Charges, tirinhas e poemas.", s: "Ironia (dizer o contrário do que se quer dizer) é a mais comum nas charges. Metáfora e metonímia aparecem nos poemas.", x: "Ler a charge ao pé da letra." },
+  ],
+  "Literatura": [
+    { a: "Modernismo (1ª fase)", t: "Fala do dia a dia e ruptura", c: "Poemas da Semana de 22 e do início do Modernismo.", s: "Linguagem coloquial, humor, verso livre e nacionalismo crítico indicam Modernismo.", x: "Confundir com o nacionalismo idealizado do Romantismo." },
+    { a: "Romantismo", t: "Índio herói e amor idealizado", c: "Trechos de Alencar, Gonçalves Dias e da poesia romântica.", s: "Índio idealizado, natureza exaltada e amor impossível: Romantismo. Retrato cru e crítico da sociedade: Realismo.", x: "Trocar Romantismo por Realismo." },
+    { a: "Literatura contemporânea", t: "Temas sociais de hoje", c: "Textos atuais sobre identidade, violência, minorias e cidade.", s: "Foque no tema e no efeito do texto; quase nunca pedem nome de autor.", x: "Perder tempo tentando identificar a escola literária." },
+  ],
+  "Inglês": [
+    { a: "Leitura e ideia central", t: "Texto curto, pergunta em português", c: "Tirinha, anúncio, letra de música ou trecho de notícia.", s: "Leia a pergunta em português primeiro e use as palavras parecidas com o português para entender o sentido geral.", x: "Falsos cognatos: “pretend” é fingir; “actually” é na verdade." },
+  ],
+  "Espanhol": [
+    { a: "Leitura e compreensão", t: "Parece português, mas cuidado", c: "Textos curtos, tirinhas e trechos de notícia.", s: "Leia a pergunta primeiro e foque na ideia geral do texto.", x: "Falsos amigos: “exquisito” é delicioso; “embarazada” é grávida; “polvo” é pó." },
+  ],
+  "Redação": [
+    { a: "Proposta de intervenção", t: "Proposta completa vale 200 pontos", c: "A competência 5 pede uma solução detalhada para o problema do tema.", s: "Responda: quem faz (agente)? O quê (ação)? Como (meio)? Para quê (finalidade)? E acrescente um detalhe.", x: "Proposta vaga, como “o governo deve fazer algo”." },
+    { a: "Estrutura da redação", t: "Recorte exato do tema", c: "Os temas são problemas sociais brasileiros, com um recorte específico.", s: "Use as palavras do tema na introdução e mantenha o recorte em todos os parágrafos.", x: "Tangenciar: falar do assunto geral e fugir do recorte pedido." },
+  ],
+};
+const PAD_GR = [["Todas", null], ["Matemática", ["Matemática"]], ["Natureza", ["Física", "Química", "Biologia"]], ["Humanas", ["História", "Geografia", "Filosofia", "Sociologia"]], ["Linguagens", ["Português", "Literatura", "Inglês", "Espanhol"]], ["Redação", ["Redação"]]];
+function padExemplo(mat, ass, p) {
+  const l = (ENEM || []).filter(q => q.mat === mat && q.assunto === ass);
+  const PARADAS = new Set(["quando", "aparecer", "sobre", "outra", "outro", "mesma", "tudo", "assim", "antes", "depois", "porque", "ainda", "entre", "cada", "valor", "texto", "questao"]);
+  const kw = [...new Set(sem([ass, p ? p.t : "", p ? p.c : ""].join(" ")).split(/[^a-z0-9]+/).filter(w => w.length >= 5 && !PARADAS.has(w)).map(w => w.slice(0, 6)))];
+  const nota = q => { const t = sem((q.txt || "") + " " + (q.cmd || "")); let h = 0; for (const w of kw) if (t.includes(w)) h++; const lixo = (t.match(/\b(\w)\s\1\b/g) || []).length; return h * 10 - lixo * 3 + (String(q.img) === "0" ? 6 : 0) + (q.cmd ? 2 : 0) + (+q.ano || 0) / 1000; };
+  const q = l.slice().sort((a, b) => nota(b) - nota(a))[0];
+  return { n: l.length, q };
+}
+function vPadroes() {
+  const g = PAD_GR.find(x => x[0] === (U.padG || "Todas")) || PAD_GR[0], mats = Object.keys(PADROES).filter(m => !g[1] || g[1].includes(m));
+  const card = (m, p) => { const { n, q } = padExemplo(m, p.a, p);
+    return `<article class="card pdx-c"><p class="pdx-tag"><span>${esc(m)}</span>${esc(p.a)}</p><h3>${esc(p.t)}</h3><p>${esc(p.c)}</p>
+      <div class="pdx-s"><b>🔎 Quando aparecer isso</b><p>${esc(p.s)}</p></div><div class="pdx-x"><b>⚠️ Armadilha</b><p>${esc(p.x)}</p></div>
+      <div class="pdx-pe">${n ? `<span class="small mute">${n} questões oficiais deste assunto no banco</span>` : ""}<div class="row">${q ? `<button class="btn sm" data-act="padQ" data-id="${esc(q.id)}" data-m="${esc(m)}" data-a="${esc(p.a)}">Ver questão real (ENEM ${esc(q.ano)})</button>` : ""}${m !== "Redação" ? `<button class="btn ghost sm" data-act="treinarAss" data-m="${esc(m)}" data-a="${esc(p.a)}">Treinar</button>` : `<a class="btn ghost sm" href="#redacao">Ir pra Redação</a>`}</div></div></article>`; };
+  return `<div class="pdx"><section class="card pdx-cab"><h2>Padrões do ENEM</h2><p class="small">O ENEM repete jeitos de cobrar cada assunto. Aqui está o que costuma aparecer, o sinal no enunciado que entrega o caminho e a pegadinha mais comum.</p>
+    <div class="pdx-f" role="tablist">${PAD_GR.map(([n]) => `<button role="tab" aria-selected="${n === g[0]}" data-act="padF" data-g="${esc(n)}">${esc(n)}</button>`).join("")}</div></section>
+    ${mats.map(m => `<h3 class="pdx-m">${esc(m)}</h3><div class="grid g2">${PADROES[m].map(p => card(m, p)).join("")}</div>`).join("")}</div>`;
+}
+VIEWS.padroes = vPadroes; ROTAS.push(["padroes"]);
+{ const iP = NAV.findIndex(x => x[0] === "professores"); if (!NAV.some(x => x[0] === "padroes")) NAV.splice(iP >= 0 ? iP + 1 : NAV.length, 0, ["padroes", "Padrões do ENEM", "target"]); }
+ACT.padF = b => { U.padG = b.dataset.g; render(); };
+ACT.padQ = b => { const m = b.dataset.m; U.qtab = "resolver"; U.qf = { area: areaDe(m), mat: m, ass: b.dataset.a, fonte: "", st: "todas" }; U.qi = b.dataset.id; U.qdone = false; U.qsel = null; U.qcdf = null; U.chat = null; if (location.hash !== "#questoes") location.hash = "questoes"; else render(); };
 
 try { if (S.crono && S.crono.inicio !== segunda(hoje())) { planVirada(); arquivarSemana(); if (S.plan) planSemana(); else gerarSemana(); save(); } } catch (e) { console.error(e); reportarErro(e, "virada"); }
 try { conquistasCheck(); } catch (e) { console.error(e); }
