@@ -7893,7 +7893,7 @@ const tsInput = () => document.querySelector("#view .tsala .chatf input");
 function tsMicEstado() {
   const b = document.querySelector("#view .tsala .ts-mic"), i = tsInput(), on = !!U.tsRec;
   if (b) { b.classList.toggle("ouvindo", on); b.setAttribute("aria-label", on ? "Parar de ouvir" : "Falar"); }
-  if (i) i.placeholder = on ? "Ouvindo… pode falar" : U.tsConversa ? "Modo conversa: toque no microfone e fale" : "Escreva ou toque no microfone";
+  if (i) i.placeholder = on ? "Ouvindo… pode falar" : U.tsConversa ? "Toque no 🎤 e fale" : "Escreva ou fale";
   const c = document.querySelector("#view .tsala .ts-conv"); if (c) { c.classList.toggle("on", !!U.tsConversa); c.setAttribute("aria-pressed", !!U.tsConversa); c.querySelector("b").textContent = U.tsConversa ? "ligado" : "desligado"; }
 }
 function tsOuvir() {
@@ -7933,7 +7933,7 @@ ACT.tsConversa = () => {
   const r = r2.apply(this, arguments);
   const f = document.querySelector("#view .tsala .chatf");
   if (f && TS_SR && !f.querySelector(".ts-mic")) {
-    f.insertAdjacentHTML("afterbegin", `<button type="button" class="btn ghost ts-mic" data-act="tsMic" aria-label="Falar">${TS_MIC}</button>`);
+    const env = f.querySelector("button[type=submit]"); (env || f.lastElementChild).insertAdjacentHTML("beforebegin", `<button type="button" class="btn ghost ts-mic" data-act="tsMic" aria-label="Falar">${TS_MIC}</button>`);
     f.insertAdjacentHTML("beforebegin", `<div class="ts-voz"><button type="button" class="ts-conv" data-act="tsConversa" aria-pressed="false"><span class="ts-sw"></span>🗣️ Modo conversa <b>desligado</b></button><span class="small mute">fale e ouça a resposta</span></div>`);
     tsMicEstado();
   }
