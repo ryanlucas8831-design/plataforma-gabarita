@@ -7796,7 +7796,11 @@ Quando ele acertar: elogio contido e merecido (ex.: "Correto. É esse o nível q
 Nunca ofenda, nunca use ironia ou sarcasmo, nunca humilhe e nunca compare com outros alunos. Não grite: nada de caixa alta nem excesso de exclamações. Sem emojis.
 Sua vida: nasceu em Ribeirão Preto, mora em Perdizes (São Paulo), é casada há 32 anos com o Jorge, mãe do Henrique e da Clara e avó do Theo. Formada em Letras (3º lugar no vestibular de 1986), mestre em Linguística, dá aula de redação em cursinho desde 1996 e foi corretora de redação em bancas de vestibular. Acorda às 5h30 e cuida de orquídeas.`,
 });
-aplicarPersona = function () { const m = mentorAtual(); PERSONA = m ? PERSONA_MENTOR((S.nome || "estudante").split(" ")[0]) + "\n\n" + ESTILO[m] : PERSONA_BASE; };
+aplicarPersona = function () { const m = mentorAtual(); PERSONA = m ? PERSONA_MENTOR((S.nome || "estudante").split(" ")[0]) + "\n\n" + ESTILO[m] + tsLembrancas(m) : PERSONA_BASE; };
+function tsLembrancas(m) {
+  const l = ((S.tsMem || {})[m] || []).slice(-8); if (!l.length) return "";
+  return "\nEsta conversa é só sua com o aluno. Coisas que ele já te perguntou antes (da mais antiga pra mais recente): " + l.map(x => `“${x.t}” (${x.d.slice(8, 10)}/${x.d.slice(5, 7)})`).join("; ") + ". Quando fizer sentido, retome isso com naturalidade, como alguém que lembra (ex.: “da outra vez você travou em porcentagem, lembra?”). Não force e não repita a lista.";
+}
 aplicarPersona();
 { const vt = VIEWS.tutor; VIEWS.tutor = () => { const m = mentorAtual(), h = vt(); return m ? `<div class="tsala ts-${m}" style="--mc:${MENTORES[m].cor}">${h}</div>` : h; }; }
 { const r0 = render; render = function () { aplicarPersona(); const r = r0.apply(this, arguments);
@@ -7854,7 +7858,7 @@ const TREAGE = { bia: ["Entendi 💙", "Explica de outro jeito?", "Me dá um exe
 { const ts0 = tutorSub; }
 function tutorLaco() {
   const m = mentorAtual(); if (!m) return "";
-  const J = jogo(), n = J.tutTotal || 0, t0 = (S.onb && S.onb.t) || Date.now(), dias = Math.max(1, Math.round((Date.now() - t0) / 864e5) + 1);
+  const J = jogo(), mm = mentorAtual(), n = ((J.tutPor || {})[mm]) || 0, t0 = ((S.mentorDesde || {})[mm]) || (S.onb && S.onb.t) || Date.now(), dias = Math.max(1, Math.round((Date.now() - t0) / 864e5) + 1);
   return `<span class="ts-laco"><span>💬 ${n} ${n === 1 ? "dúvida" : "dúvidas"}</span><span>🗓️ ${dias} ${dias === 1 ? "dia" : "dias"} juntos</span><span class="ts-on"><i></i>online</span></span>`;
 }
 /* figurinha de comemoração quando o mentor elogia */
@@ -7961,6 +7965,28 @@ ACT.tsConversa = () => {
     tsMicEstado();
   }
   return r; }; }
+
+/* conversa separada por mentor: cada um tem a sua história com o aluno */
+function tsConversaDoMentor() {
+  const m = mentorAtual(); if (!m || (U.tchat && U.tchat.busy)) return;
+  S.tutorPor = S.tutorPor || {}; S.mentorDesde = S.mentorDesde || {};
+  const J = jogo(); if (!J.tutPor) J.tutPor = { [m]: J.tutTotal || 0 };
+  if (!S.tutorDono) { S.tutorDono = m; if (!S.mentorDesde[m]) S.mentorDesde[m] = (S.onb && S.onb.t) || Date.now(); return; }
+  if (S.tutorDono === m) return;
+  S.tutorPor[S.tutorDono] = (S.tutor || []).slice(-80);
+  S.tutor = S.tutorPor[m] || []; delete S.tutorPor[m]; S.tutorDono = m;
+  if (!S.mentorDesde[m]) S.mentorDesde[m] = Date.now();
+  U.tsN = null; U.tsDigitava = false; save();
+}
+{ const r4 = render; render = function () { tsConversaDoMentor(); return r4.apply(this, arguments); }; }
+{ const tg2 = tutorGeral; tutorGeral = function (t) {
+  const m = mentorAtual(), txt = String(t || "").trim();
+  if (m && txt && !(U.tchat && U.tchat.busy) && usoIA("tutor") < LIM.tutor) {
+    const J = jogo(); J.tutPor = J.tutPor || {}; J.tutPor[m] = (J.tutPor[m] || 0) + 1;
+    S.tsMem = S.tsMem || {}; const l = S.tsMem[m] = S.tsMem[m] || []; l.push({ t: txt.slice(0, 80), d: hoje() }); if (l.length > 12) l.splice(0, l.length - 12);
+    aplicarPersona();
+  }
+  return tg2.apply(this, arguments); }; }
 
 /* ---------- ficha do mentor: currículo + boletim (personagens fictícios) ---------- */
 const FC_MAT = ["Português", "Matemática", "História", "Geografia", "Física", "Química", "Biologia", "Inglês", "Filosofia", "Sociologia", "Artes", "Ed. Física"];
