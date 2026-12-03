@@ -932,6 +932,110 @@ html.gbE-on,html.gbE-on body{overflow:hidden}
 /* card "continuar estudando": azul de caderno com pontinhos de cartão-resposta */
 html:not(.tema) .cont{background:var(--azul) radial-gradient(circle,rgba(255,255,255,.13) 1.6px,transparent 2.2px) 0 0/16px 16px;box-shadow:5px 5px 0 var(--tinta);border:1.5px solid var(--tinta)}
 html:not(.tema) .cont .btn,html:not(.tema) .cont a.btn{color:var(--tinta)}
+/* ================= DIAGNÓSTICO (Fase 2) ================= */
+.dgm{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:end;gap:6px;margin:0 0 16px;border-bottom:1.5px solid var(--tinta)}
+.dgm img{width:96px;height:96px;object-fit:cover;object-position:50% 6%;display:block}
+.dgm-fala{position:relative;background:#fff;border:1.5px solid var(--tinta);border-radius:16px;padding:10px 13px 12px;margin:0 0 14px;box-shadow:4px 4px 0 var(--mc)}
+.dgm-fala b{display:block;font:700 13.5px var(--mao);color:var(--mc)}
+.dgm-fala p{font-weight:600;font-size:15.5px;line-height:1.4}
+.dg-in,.dg-run,.dg-res{max-width:860px;margin:0 auto}
+.dg-modos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.dg-modo{display:grid;gap:3px;text-align:left;background:#fff;border:1.5px solid var(--tinta);border-radius:18px;padding:18px 18px 16px;box-shadow:5px 5px 0 var(--tinta);transition:transform .15s,box-shadow .15s}
+.dg-modo:hover{transform:translate(-1px,-1px);box-shadow:7px 7px 0 var(--tinta)}
+.dg-modo:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--tinta)}
+.dg-modo.forte{background:var(--azul);color:#fff}
+.dg-modo b{font:800 28px var(--disp);font-stretch:90%}
+.dg-modo span{font-weight:700;font-size:14px}
+.dg-modo small{font-size:14px;opacity:.85;margin-top:4px;line-height:1.35}
+.dg-tag{justify-self:start;font:700 14px var(--mao)!important;background:var(--amarelo);color:var(--tinta);padding:1px 9px;border-radius:999px;margin-bottom:4px}
+.dg-regras{margin-top:16px}.dg-regras h3{margin-bottom:8px}
+.dg-regras ul{margin:0;padding-left:18px;display:grid;gap:7px;font-size:15px;color:var(--ink2)}
+.dgc{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:800;font-size:12px;color:#fff;vertical-align:1px}
+.dgc.c{background:var(--verde)}.dgc.d{background:#D99A00}.dgc.f{background:#8A8F9B}
+
+.dg-topo{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.dg-topo .num{font:800 22px var(--disp)}.dg-topo .num small{font-size:14px;color:var(--mute)}
+.dg-barra{flex:1;height:10px;border-radius:99px;background:#fff;border:1.5px solid var(--tinta);overflow:hidden}
+.dg-barra i{display:block;height:100%;background:var(--tinta);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.dgq.vem{animation:gbDaDireita .38s cubic-bezier(.2,.8,.2,1)}
+.dg-cdf{margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line2)}
+.dg-cdf p{font-weight:700;font-size:14.5px;margin-bottom:10px}
+.dg-cdf.pisca .dg-cdfb button:not(:disabled){animation:dgPisca .5s ease}
+@keyframes dgPisca{40%{transform:translateY(-3px)}}
+.dg-cdfb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dg-cdfb button{display:grid;justify-items:center;gap:2px;padding:10px 6px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;transition:transform .12s,border-color .15s,background-color .15s}
+.dg-cdfb button:disabled{opacity:.4;cursor:not-allowed}
+.dg-cdfb button:not(:disabled):active{transform:scale(.96)}
+.dg-cdfb i{font:800 18px var(--disp);font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.dg-cdfb .c i{background:var(--verde)}.dg-cdfb .d i{background:#D99A00}.dg-cdfb .f i{background:#8A8F9B}
+.dg-cdfb b{font-size:14px}.dg-cdfb small{font-size:11.5px;color:var(--mute);text-align:center;line-height:1.2}
+.dg-cdfb button:not(:disabled):hover{border-color:var(--tinta)}
+
+.dg-h{margin:26px 0 12px;font-size:21px}
+.dg-placar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border:1.5px solid var(--tinta);box-shadow:5px 5px 0 var(--tinta)}
+.dg-placar>div{display:grid;gap:2px}
+.dg-big{font:800 clamp(30px,6vw,44px)/1 var(--disp);font-stretch:88%}
+.dg-big small{font-size:.42em;color:var(--mute);margin-left:3px;font-weight:700}
+.dg-lbl{font-size:13px;color:var(--mute);font-weight:700}
+.dg-meta{grid-column:1/-1;border-top:1.5px dashed var(--line2);padding-top:12px}
+.dg-meta b{font-size:16px;background:linear-gradient(transparent 60%,var(--amarelo) 60%)}
+.dg-meta small{color:var(--mute);font-size:12.5px;display:block;margin-top:4px}
+@media (max-width:560px){.dg-placar{grid-template-columns:1fr 1fr}.dg-placar>div:first-child{grid-column:1/-1}}
+
+.dg-cartas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;perspective:1000px}
+@media (max-width:700px){.dg-cartas{grid-template-columns:1fr 1fr}}
+.dg-carta{position:relative;aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transition-delay:calc(var(--i)*.28s);cursor:pointer}
+.dg-cartas.viradas .dg-carta{transform:rotateY(180deg)}
+.dg-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:1.5px solid var(--tinta);display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;padding:10px}
+.dg-face.frente{background:var(--azul) radial-gradient(circle,rgba(255,255,255,.14) 1.6px,transparent 2.2px) 0 0/14px 14px;color:#fff;box-shadow:4px 4px 0 var(--tinta)}
+.dg-face.frente b{font:800 20px var(--disp)}.dg-face.frente small{opacity:.8;font-size:12px}
+.dg-bol{width:34px;height:34px;border-radius:50%;border:3px solid #fff;margin-bottom:6px}
+.dg-face.verso{background:#fff;transform:rotateY(180deg);box-shadow:4px 4px 0 var(--nc)}
+.dg-emo{font-size:44px;line-height:1}
+.dg-face.verso b{font:800 20px var(--disp);color:var(--nc)}
+.dg-area{font-weight:700;font-size:13.5px;color:var(--mute)}
+.dg-nota{font:800 30px var(--disp);margin-top:4px}.dg-nota small{font-size:13px;color:var(--mute)}
+.dg-face.verso>small{font-size:12.5px;color:var(--mute)}
+.dg-escala{margin-top:8px}
+.dg-perfil{display:flex;align-items:center;gap:16px;margin-top:16px;background:var(--amareloS);border:1.5px solid var(--tinta)}
+.dg-pemo{font-size:52px;line-height:1;flex:none}
+.dg-perfil h2{font-size:26px;margin:2px 0 4px}
+.dg-perfil p{color:var(--ink2)}
+.dg-forte ul,.dg-foco ul{margin:8px 0 0;padding-left:18px;display:grid;gap:8px;font-size:15px;color:var(--ink2)}
+.dg-forte{border-top:5px solid var(--verde)}.dg-foco{border-top:5px solid var(--azul)}
+.dg-mapa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dg-q{background:#fff;border:1.5px solid var(--line2);border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.dg-qn{font:800 34px/1 var(--disp)}
+.dg-q b{font-size:15px}.dg-q small{color:var(--mute);font-size:13px}
+.dgq-dom{border-color:var(--verde);background:#F1FAF5}.dgq-acima{border-color:#D99A00;background:#FFF9E6}
+.dgq-conf{border-color:var(--red);background:#FFF2F2}.dgq-lac{border-color:#8A8F9B;background:#F5F6F8}
+.dg-cartao{display:grid;gap:8px}
+.dg-l{background:#fff;border:1.5px solid var(--line2);border-radius:14px;overflow:hidden}
+.dg-l.ab{border-color:var(--tinta)}
+.dg-lh{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;background:none;text-align:left}
+.dg-n{font:800 16px var(--disp);width:24px}
+.dg-bols{display:flex;gap:5px;margin-left:auto}
+.dg-bols i{width:24px;height:24px;border-radius:50%;border:1.5px solid #B9BFCB;display:grid;place-items:center;font:700 11px var(--body);font-style:normal;color:#8A8F9B}
+.dg-bols i.cer{border-color:var(--verde);border-width:2.5px;color:var(--verde)}
+.dg-bols i.marc{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.dg-bols i.marc.x{background:var(--red);border-color:var(--red)}
+.dg-bols i.marc.ok{background:var(--verde);border-color:var(--verde)}
+.dg-cdfm{width:22px;height:22px;border-radius:6px;margin-left:4px;display:grid;place-items:center;font:800 11px var(--body);color:#fff;background:#8A8F9B}
+.dg-cdfm.c{background:var(--verde)}.dg-cdfm.d{background:#D99A00}
+.dg-st{font-weight:800;width:16px;text-align:center}.dg-l.ok .dg-st{color:var(--verde)}.dg-l.erro .dg-st{color:var(--red)}
+@media (max-width:420px){.dg-bols i{width:21px;height:21px;font-size:10px}.dg-lh{gap:7px;padding:10px}}
+.dg-exp{padding:2px 14px 14px;display:grid;gap:10px;animation:gbSobe .3s ease both}
+.dg-exp details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--azul)}
+.dg-exp .qtxt{margin-top:8px;font-size:14.5px}
+.dge{border-radius:12px;padding:11px 13px;border:1.5px solid}
+.dge b{font-size:14.5px}.dge p,.dge ol{margin:4px 0 0;font-size:15px;line-height:1.5}
+.dge ol{padding-left:20px}
+.dge.v{background:#EFF9F3;border-color:#9FD8B8}.dge.r{background:#FFF1F1;border-color:#F2B3B6}
+.dge.n{background:#EEF2FC;border-color:#B9C8F1}.dge.a{background:#FFF8D6;border-color:#F0D873}
+.dg-alts2 ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--ink2);display:grid;gap:5px}
+.dg-prox{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1.5px solid var(--tinta);box-shadow:5px 5px 0 var(--azul)}
+.dg-prox>div{flex:1 1 280px}
+@media (prefers-reduced-motion:reduce){.dg-carta{transition:none}}
 
 .loginc{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .loginc>div{flex:1 1 260px}.loginc p{margin-top:4px;color:var(--ink2)}
@@ -6443,6 +6547,304 @@ Object.assign(ACT, { gbMentor: () => abrirTrocaMentor() });
     return (x ? `<section class="card gbMent" style="--mc:${x.cor}"><img src="${mImg(m, "feliz")}" alt=""><div><b>Seu mentor: ${esc(x.nome)}</b><p class="small">${esc(x.papel)} · ${esc(x.desc)}</p></div><button class="btn ghost sm" data-act="gbMentor">Trocar mentor</button></section>` : "") + vp2();
   };
 }
+
+/* ================= DIAGNÓSTICO ADAPTATIVO (Fase 2) ================= */
+const DPOOL = {"e2019_90": {"d": 2, "t": "int", "m": "Geografia", "a": "Fome e distribuição de renda", "ok": "O texto diz que a fome existe mesmo havendo comida suficiente. Então o problema não é produzir, e sim quem consegue comprar: a renda está mal distribuída. Isso é uma questão política.", "x": ["Produtividade é questão técnica, e o texto diz justamente que a fome não é problema técnico.", null, "Armazenamento também é técnico. O autor descarta esse tipo de causa.", "O texto afirma que já existem alimentos para todos, então crescimento populacional não explica.", "Custo de transporte é logística, não a dimensão política citada."], "dica": "Quando o texto diz \"não é técnico\", a resposta costuma estar em renda, poder ou desigualdade.", "area": "CH"}, "e2020_46": {"d": 3, "t": "cont", "m": "Geografia", "a": "Comércio exterior e industrialização", "ok": "O Brasil vende produtos básicos (baratos) e compra industrializados (caros). Para mudar isso a longo prazo, é preciso produzir bens de maior valor agregado, e isso depende de ciência e tecnologia.", "x": ["Mais extrativismo aumentaria a venda de produtos básicos, piorando a assimetria.", "Mais agricultura também reforça a exportação de commodities.", "Mudar a matriz energética não muda o tipo de produto que exportamos.", null, "Fiscalizar a alfândega controla fluxo, mas não muda o que o país produz."], "dica": "Assimetria comercial = vender matéria-prima e comprar tecnologia. A saída é sempre agregar valor.", "area": "CH"}, "e2018_60": {"d": 2, "t": "int", "m": "Geografia", "a": "Refugiados e conflitos", "ok": "Os refugiados sírios saíram do país por causa da guerra civil. Isso é desterritorialização forçada: perder o próprio território por causa de conflito armado.", "x": ["Não foi catástrofe natural: a crise síria vem da guerra.", "Não há mistura cultural de grupos homogêneos no texto.", "Não se trata de militantes de seitas, e sim de famílias comuns.", "Não é peregrinação religiosa: são pessoas fugindo.", null], "dica": "Refugiado + Síria = guerra. Procure a alternativa que fala em conflito.", "area": "CH"}, "e2017_56": {"d": 2, "t": "int", "m": "Geografia", "a": "Infraestrutura e logística", "ok": "O texto reclama de filas enormes de navios, caminhões e trens para embarcar a soja. A solução direta é aumentar a capacidade dos portos, construindo mais terminais.", "x": ["Tirar impostos não acaba com as filas físicas nos portos.", null, "Ter mais compradores não resolve o gargalo do embarque.", "Mais trabalhadores ajudam pouco se faltam terminais para atracar.", "Policiamento não tem relação com a fila de embarque."], "dica": "Leia o problema citado (filas e ociosidade) e procure a solução que ataca exatamente isso.", "area": "CH"}, "e2020_72": {"d": 3, "t": "cont", "m": "Filosofia", "a": "Filosofia moderna", "ok": "Montaigne criou o ensaio: um texto em que o autor expõe sua visão pessoal sobre um tema, com dúvidas e correções aparecendo no próprio texto.", "x": ["Confissão é relato de transformação de vida, associada a Santo Agostinho.", null, "Carta é comunicação com um destinatário, não um gênero filosófico novo.", "Meditação é o formato de Descartes, não de Montaigne.", "Diálogo é o formato de Platão, com vários interlocutores."], "dica": "Montaigne = Ensaios. Espaço do \"eu\" + hesitações = ensaio.", "area": "CH"}, "e2019_55": {"d": 4, "t": "int", "m": "História", "a": "Independência do Brasil", "ok": "Maria Quitéria precisou se disfarçar de homem para lutar, porque mulheres eram proibidas nos batalhões. Isso mostra como a sociedade tinha papéis rígidos e hierárquicos.", "x": [null, "Ela só entrou escondida. Não houve inserção feminina aberta nos ofícios militares.", "O texto trata de uma brasileira lutando contra portugueses, não de imigrantes.", "O governo proibia mulheres; não houve flexibilidade.", "A metrópole lutava contra a independência, não era receptiva."], "dica": "Cuidado com a pegadinha: o caso dela foi exceção escondida. O que o caso revela é a regra que ela precisou burlar.", "area": "CH"}, "e2017_62": {"d": 3, "t": "cont", "m": "História", "a": "Crise de 1929 e New Deal", "ok": "Depois da crise de 1929, o New Deal fez o Estado intervir na economia (controlar preços, produção e salários) para reativar o consumo e a economia.", "x": ["O New Deal fez o contrário: regulou o mercado, não flexibilizou.", "Não buscava tributação regressiva (que pesa mais sobre os pobres).", "O objetivo era reativar o mercado, não conter o crédito.", "Não se tratava de automação industrial.", null], "dica": "New Deal = intervenção do Estado (ideias de Keynes) para sair da crise.", "area": "CH"}, "e2018_84": {"d": 2, "t": "int", "m": "História", "a": "Primeira República", "ok": "Capangas entregando cédulas e anotando quem recusava: é o voto de cabresto. Havia repressão aberta ao direito de votar livremente.", "x": ["O texto não fala de analfabetos sendo identificados.", "Não era monitoramento legal, e sim intimidação.", null, "Não há propaganda para o campo; há coação.", "Não aparecem operários sindicalizados nem polícia."], "dica": "Primeira República + eleição + capanga = voto de cabresto e coronelismo.", "area": "CH"}, "e2016_27": {"d": 4, "t": "cont", "m": "História", "a": "Era Vargas", "ok": "Nos anos 1930, parte do governo Vargas simpatizava com o nazifascismo. A política antissemita de vistos refletia essa simpatia pelo projeto totalitário alemão.", "x": ["O texto não fala em controle sionista da economia.", "Reservar emprego seria motivo genérico, mas a restrição era só a judeus, o que indica preconceito.", "A Igreja não aparece como causa no texto.", "Não há relação com líderes árabes.", null], "dica": "Restrição só a judeus nos anos 1930 aponta para antissemitismo de inspiração nazista.", "area": "CH"}, "e2023_90": {"d": 3, "t": "cont", "m": "Filosofia", "a": "Sofistas", "ok": "Brás Cubas só decorou frases bonitas para usar na conversa, sem se importar com a verdade. Os sofistas eram criticados justamente por usar o discurso para persuadir, não para conhecer.", "x": ["Elaborar conceitos é o que Sócrates e Platão defendiam, o oposto do personagem.", null, "Rapsodos recitavam poemas épicos; não é o caso.", "Investigar a natureza (physis) era coisa dos pré-socráticos.", "Não há nada sobre escrita em imagens."], "dica": "Sofista = retórica e persuasão. Filósofo = busca da verdade.", "area": "CH"}, "e2019_73": {"d": 3, "t": "int", "m": "História", "a": "Igreja e cultura popular", "ok": "A Igreja pegou festas antigas do fogo, que não eram cristãs, e as transformou em festas de São João. Ou seja, se apropriou de cerimônias seculares.", "x": ["Ecumenismo é diálogo entre religiões; não é isso.", "A festa não veio da Bíblia, veio de tradições antigas.", null, "Não houve retomada de ensinamentos dos apóstolos.", "As festas do fogo não eram fundamentalistas."], "dica": "\"Incorporou antigas práticas\" = apropriação. O texto já entrega a ideia.", "area": "CH"}, "e2021_84": {"d": 2, "t": "int", "m": "Sociologia", "a": "Cultura e identidade", "ok": "O torém era feito por famílias e vizinhos, como encontro e brincadeira. Isso fortalece os laços do grupo: coesão social.", "x": ["Não há história oficial no ritual descrito.", null, "O texto não fala de artesanato.", "Não há manipulação de memória.", "Não há comércio envolvido."], "dica": "Ritual feito em família e com a comunidade quase sempre aponta para coesão e identidade.", "area": "CH"}, "e2015_17": {"d": 2, "t": "int", "m": "Filosofia", "a": "Filosofia medieval", "ok": "Tomás de Aquino compara o rei ao piloto do navio: alguém precisa guiar todos para o mesmo destino. Esse destino é o bem comum.", "x": ["O texto não fala de movimentos religiosos contestatórios.", "Não há participação da sociedade civil; há um dirigente único.", null, "Não fala em reforma religiosa nem tradição helenística.", "Tomás de Aquino não separava política e religião."], "dica": "A metáfora do navio e do piloto resume a resposta: unir todos rumo a um fim.", "area": "CH"}, "e2014_28": {"d": 2, "t": "cont", "m": "História", "a": "Ditadura militar", "ok": "A Comissão Nacional da Verdade investigou as violações de direitos humanos cometidas durante a ditadura, para esclarecer o que aconteceu.", "x": ["A CNV não tinha poder para anular a Lei da Anistia.", "Não revia condenações judiciais.", "Não era para perdoar militantes.", "Não buscava provar apoio aos golpistas.", null], "dica": "Comissão da Verdade = esclarecer a verdade, não punir nem perdoar.", "area": "CH"}, "e2022_71": {"d": 3, "t": "int", "m": "Sociologia", "a": "Estado de direito e democracia", "ok": "Estado de direito exige que o poder siga a lei e que os cidadãos escolham seus representantes. Suprimir eleições é exercer o poder de forma arbitrária.", "x": [null, "Ação social da Igreja não viola o Estado de direito.", "Projetos em universidades não violam a lei.", "Concentração de renda é desigualdade, mas não violação direta do princípio jurídico.", "Regulamentar o trabalho por lei é justamente aplicar o Estado de direito."], "dica": "Procure a alternativa que mostra poder agindo fora ou acima da lei.", "area": "CH"}, "e2014_7": {"d": 1, "t": "int", "m": "Sociologia", "a": "Trabalho no campo", "ok": "O caboclo planta, mas tem que dividir o que colhe com quem não planta (o dono da terra). Ele reclama da distribuição desigual da produção.", "x": [null, "Não fala de financiamento.", "Não fala de escolas.", "A canção até diz que está chovendo, então a seca não é o problema.", "Não fala de falta de insumos."], "dica": "\"O que eu colho é dividido com quem não planta nada\" já é a resposta.", "area": "CH"}, "e2017_85": {"d": 3, "t": "cont", "m": "Filosofia", "a": "Kant e a ética", "ok": "Para Kant, só é moral a ação que poderia virar regra para todos (imperativo categórico). Se todos fizessem promessas falsas, ninguém mais acreditaria em promessas. Então ela não pode ser universal.", "x": ["Discussão participativa é a ideia de Habermas.", "Preservar a vida futura é a ética de Hans Jonas.", null, "\"Os fins justificam os meios\" é atribuído a Maquiavel, não a Kant.", "Maior felicidade para o maior número é o utilitarismo."], "dica": "Kant = imperativo categórico: \"aja como se sua ação pudesse virar lei universal\".", "area": "CH"}, "e2020_77": {"d": 3, "t": "cont", "m": "Filosofia", "a": "Aristóteles", "ok": "Aristóteles liga a cidade (política) à busca do bem (ética). Para ele, a vida na pólis serve para alcançar a felicidade, a eudaimonia.", "x": [null, "Retórica não é o foco do trecho.", "Metafísica trata do ser, não da vida em comunidade.", "Democracia não é o tema; Aristóteles fala de bem comum.", "Geração e corrupção são temas da física, da natureza."], "dica": "Aristóteles + cidade + bem = ética e política rumo à eudaimonia.", "area": "CH"}, "e2023_54": {"d": 5, "t": "cont", "m": "Filosofia", "a": "Descartes e o corpo", "ok": "Descartes separa mente (pensamento) e corpo (matéria): é o dualismo. Merleau-Ponty discorda, dizendo que a raiva está no corpo. Por isso Descartes é o contraponto.", "x": [null, "Naturalismo reduziria tudo à natureza; Descartes não faz isso.", "Realismo não é o ponto central da discussão.", "Idealismo não descreve a divisão corpo e mente de Descartes.", "Intencionalidade é um conceito da fenomenologia, não de Descartes."], "dica": "Descartes = dualismo: res cogitans (mente) e res extensa (corpo).", "area": "CH"}, "e2014_24": {"d": 2, "t": "int", "m": "Filosofia", "a": "Filosofia helenística", "ok": "Epicuro ensina a escolher bem os desejos para evitar a dor. O objetivo é um prazer moderado, que leva à tranquilidade e à felicidade.", "x": [null, "Deveres sociais não são o centro do epicurismo.", "Aceitar o sofrimento com resignação lembra o estoicismo.", "Normas dadas pela divindade não aparecem no trecho.", "Indiferença e impossibilidade de saber lembram o ceticismo."], "dica": "Epicuro = prazer moderado e ausência de dor (ataraxia).", "area": "CH"}, "e2019_8": {"d": 2, "t": "int", "m": "Português", "a": "Gêneros textuais", "ok": "Gregson lista o que NÃO aconteceu (não houve assalto, sangue, feridas) para descartar causas da morte. Isso ajuda Holmes a pensar no caso.", "x": ["Ele pede a opinião de Holmes; não quer ficar com a investigação só para si.", null, "O local é dito numa frase afirmativa, não pelas negações.", "As negações falam do crime, não de Holmes.", "O vigia não é tratado como suspeito."], "dica": "Pergunte: o que as frases com \"não\" estão fazendo? Aqui, eliminando hipóteses.", "area": "LC"}, "e2019_20": {"d": 1, "t": "int", "m": "Português", "a": "Interpretação de texto", "ok": "O DataViva reúne dados de exportação, empregos e salários que qualquer pessoa consulta em poucos cliques. Ou seja: dá acesso a informações estratégicas.", "x": ["O texto não fala em fiscalizar o governo.", "Não é sobre divulgar órgãos públicos.", null, "Não há ambientes coletivos de interação entre pessoas.", "Não fala em comunicação entre órgãos."], "dica": "Questão de leitura direta: procure a alternativa que resume o texto inteiro.", "area": "LC"}, "e2020_39": {"d": 2, "t": "int", "m": "Português", "a": "Descrição e sentido", "ok": "O hino descreve a bandeira com adjetivos grandiosos: céu puríssimo, verdura sem par, esplendor. Descrever assim valoriza seus elementos.", "x": ["O futuro aparece em um verso, mas não é o que a descrição faz.", "União dos cidadãos não é o efeito da descrição.", null, "\"Sagrado\" aparece, mas a descrição não é religiosa no todo.", "O hino não conta a história da bandeira."], "dica": "A pergunta é sobre a descrição: veja os adjetivos e o que eles fazem.", "area": "LC"}, "e2017_15": {"d": 3, "t": "int", "m": "Português", "a": "Variação linguística", "ok": "O menino sabe que \"jerimum\" se escreve com j, mas insiste no g porque foi assim que seu lugar foi registrado. A grafia mostra o laço dele com o lugar de origem.", "x": ["A escolha não é sobre informalidade nacional.", "Ele foge da norma-padrão, não a confirma.", "Não é um processo comum de mudança da língua.", "Não trata de diversidade étnica.", null], "dica": "\"Meu lugar foi registrado\" mostra que a grafia é uma marca de identidade.", "area": "LC"}, "e2019_39": {"d": 5, "t": "int", "m": "Literatura", "a": "Poesia contemporânea", "ok": "O eu lírico lista as dores deixadas pela relação (\"tudo isso te devo\"). A repetição mostra alguém que amadureceu e fala com ironia e desapego do que sofreu.", "x": ["Ele não apaga a memória; faz um inventário dela.", null, "São lembranças de dor, não de alegrias.", "Não há delírio nem desejo reprimido.", "Não há arrependimento de erros próprios."], "dica": "\"Te devo\" dito sobre dores é ironia. Poemas difíceis pedem atenção ao tom.", "area": "LC"}, "e2017_10": {"d": 4, "t": "int", "m": "Português", "a": "Coesão e progressão", "ok": "\"Longe disso\" muda o rumo: em vez de se ofender, o narrador achou curiosa a forma de falar das moças. É aí que entra um aspecto novo do tema.", "x": ["\"A singularidade\" retoma algo já dito (o hábito das moças).", "\"Tais vantagens\" retoma os elogios já citados.", "\"Os gabos\" também retoma os elogios.", null, "\"Em geral\" introduz uma comparação, mas a virada principal veio antes."], "dica": "Expressões como \"tal\", \"esse\" e \"os\" costumam retomar. Procure a que abre algo novo.", "area": "LC"}, "e2016_133": {"d": 2, "t": "int", "m": "Português", "a": "Tabu linguístico", "ok": "\"Caga-lume\" era considerado indecoroso, então os poetas evitavam a palavra. Tabu linguístico é justamente evitar um termo mal aceito socialmente.", "x": ["Não houve recuperação de significado antigo.", "O sentido não foi ampliado; a palavra foi trocada.", "O problema não era a produção dos poetas.", "O grego foi só a solução, não o tabu.", null], "dica": "Tabu linguístico = palavra evitada por vergonha ou desconforto social.", "area": "LC"}, "e2023_36": {"d": 3, "t": "int", "m": "Artes", "a": "Cultura afro-brasileira", "ok": "O Marabaixo nasceu do lamento pelos escravizados mortos, mas virou dança, música e festa. É uma tragédia ressignificada em nova prática cultural.", "x": [null, "O nome vem do mar, mas a dança não imita o mar.", "Ele começou como lamento, mas hoje é festa e celebração.", "O Marabaixo preserva a memória, não a apaga.", "Não é sobre ritualizar funerais com festa."], "dica": "Começou de um jeito e virou outro: isso é ressignificar.", "area": "LC"}, "e2020_41": {"d": 3, "t": "int", "m": "Português", "a": "Variação linguística", "ok": "Policarpo escreve uma petição ao Congresso, um documento oficial. Essa situação formal exige a norma-padrão.", "x": [null, "A briga entre gramáticos é assunto da petição, não o motivo da linguagem formal.", "A importância das línguas indígenas não explica a escolha da norma.", "Não há ironia no uso da norma; ela é exigida pela situação.", "A tentativa de pedir algo não define sozinha a linguagem; o que define é ser um documento oficial."], "dica": "Norma-padrão aparece quando a situação é formal (documentos, pedidos oficiais).", "area": "LC"}, "e2022_12": {"d": 2, "t": "int", "m": "Português", "a": "Adequação linguística", "ok": "É uma conversa informal entre amigos. Corrigir pronomes ali é inadequado: a norma-padrão não combina com esse contexto.", "x": ["Não há conflito de gerações no texto.", null, "A diferença de polidez não é o centro.", "Não se fala de escolaridade.", "Não se fala de classe social."], "dica": "Adequação depende do contexto. Conversa informal não pede norma rígida.", "area": "LC"}, "e2023_18": {"d": 3, "t": "int", "m": "Literatura", "a": "Intertextualidade em canções", "ok": "Nos anos 1960 eram as bancas de revista; hoje são as telas e os algoritmos. As duas canções falam do excesso de informação trazido pela tecnologia da época.", "x": ["As cores aparecem, mas não são o ponto em comum.", null, "Vício e virtude só aparecem na segunda canção.", "Liberdade de expressão não é o tema central.", "Notícias aparecem só na primeira."], "dica": "Em questões de comparação, a resposta precisa valer para os dois textos.", "area": "LC"}, "e2023_13": {"d": 4, "t": "int", "m": "Literatura", "a": "Poesia modernista", "ok": "Depois de lembrar seus amores, o eu lírico diz que finalmente descansou dos cuidados com o amor atual. É uma entrega tranquila: serenidade.", "x": ["As marcas do tempo aparecem, mas sem vergonha.", "Ele não está indeciso: o quarto amor é o presente.", null, "Não há vontade de voltar ao passado.", "O amor atual é o repouso, não um prazer passageiro."], "dica": "O último verso costuma revelar o estado final do eu lírico: \"me repousei\".", "area": "LC"}, "e2015_130": {"d": 4, "t": "int", "m": "Literatura", "a": "Cecília Meireles", "ok": "O poema diz que a gente morre e renasce todo dia nas emoções (amor, tristeza, dúvida, desejo). Viver as emoções é o que nos transforma e eleva.", "x": [null, "Não há desalento; o tom é de renovação.", "Não é ceticismo, é uma exortação.", "Não fala de adolescência.", "O medo existe, mas o poema propõe superá-lo."], "dica": "Cecília fala de transitoriedade: morrer e renascer nas emoções.", "area": "LC"}, "e2023_31": {"d": 4, "t": "int", "m": "Literatura", "a": "Poesia contemporânea", "ok": "O fim do amor, que pediria um cenário dramático, acontece numa mesa de café, recolhendo migalhas. A dor fica diluída no banal, bem contemporâneo.", "x": ["Não há convite para o outro decidir algo.", "Não questiona o amor em si.", null, "Não há paz; há um fim silencioso.", "O poema mostra que o fim aconteceu fora dos espaços idealizados."], "dica": "Contraste entre o cenário grandioso imaginado e o cenário comum real.", "area": "LC"}, "e2021_11": {"d": 2, "t": "int", "m": "Artes", "a": "Música e escravidão", "ok": "A canção mostra um escravizado sendo ameaçado de tronco e mutilação, e fala da imposição religiosa (\"choro em iorubá, mas oro por Jesus\"). É violência física e simbólica.", "x": [null, "A música não está valorizando influências; está denunciando violência.", "Não relativiza o sincretismo.", "Não é relação amorosa.", "Não discute visões de mundo; mostra opressão."], "dica": "Tronco, aleijar, furar os olhos: o tema é violência.", "area": "LC"}, "e2015_117": {"d": 3, "t": "int", "m": "Artes", "a": "Arte e cultura", "ok": "O texto diz que as artes de diferentes povos vêm de impulsos humanos comuns. Essa base comum é antropológica, ligada ao próprio ser humano.", "x": ["Os suportes (materiais) são diferentes.", "O texto reconhece que os níveis tecnológicos são diferentes.", null, "As estéticas são diferentes.", "Os temas também variam."], "dica": "\"Impulsos humanos comuns\" = base antropológica.", "area": "LC"}, "e2023_42": {"d": 1, "t": "int", "m": "Educação Física", "a": "Atividade física e sociedade", "ok": "O texto mostra que o lazer ativo se concentra nos mais ricos, e os mais pobres só se exercitam no deslocamento. O fator central é a desigualdade entre classes.", "x": ["Gênero aparece, mas como um dos grupos afetados, não o centro.", "O texto não diz que não existem políticas públicas.", "Idade aparece como um dos grupos, não o fator central.", "Raça aparece também, mas o texto organiza tudo pela renda.", null], "dica": "Quando o texto fala em \"abastados\" e \"menos favorecidos\", o tema é classe social.", "area": "LC"}, "e2019_27": {"d": 2, "t": "int", "m": "Educação Física", "a": "Saúde e hábitos", "ok": "O texto diz que saúde se constrói ao longo da vida, juntando alimentação, estresse, lazer e atividade física. Isso é constituir hábitos saudáveis.", "x": ["Lazer é só um dos fatores.", "Dieta é só um dos fatores.", null, "Fugir do estresse é só um dos fatores.", "Atividade física é só um dos fatores."], "dica": "Quando várias alternativas são partes, a certa costuma ser a que junta todas.", "area": "LC"}, "e2013_77": {"d": 4, "t": "calc", "m": "Química", "a": "Estequiometria", "ok": "O carbono cai de 3,3% para 0,3%, então saem 3% de 2.500 kg = 75 kg de carbono. Cada 12 g de C vira 44 g de CO₂: 75 × 44 ÷ 12 = 275 kg.", "x": ["28 kg não corresponde a nenhuma conta coerente com os dados.", "75 kg é a massa de carbono retirada, não de CO₂.", "175 kg viria de uma proporção errada entre C e CO₂.", null, "303 kg viria de usar os 3,3% inteiros em vez de 3%."], "dica": "Massa que sai = diferença de teores. Depois use a proporção C : CO₂ = 12 : 44.", "p": ["Carbono removido: 3,3% − 0,3% = 3% de 2.500 kg = 75 kg", "C + O₂ → CO₂: 12 g de C formam 44 g de CO₂", "75 × 44 ÷ 12 = 275 kg"], "area": "CN"}, "e2013_59": {"d": 3, "t": "cont", "m": "Biologia", "a": "Ecologia e decomposição", "ok": "A árvore morta é decomposta por fungos e bactérias, que respiram e consomem O₂. Por isso o O₂ perto do solo diminui no local.", "x": [null, "Árvore morta não \"economiza\" O₂: ela vira alimento para decompositores.", "As árvores jovens não aparecem de imediato no local da queda.", "O equilíbrio vale para a floresta toda, mas no local há decomposição extra.", "A falta de fotossíntese de uma árvore pesa menos que o consumo pela decomposição."], "dica": "Decomposição = respiração de microrganismos = consumo de O₂.", "area": "CN"}, "e2020_91": {"d": 3, "t": "cont", "m": "Química", "a": "pH e corpo humano", "ok": "O estômago é muito ácido. Um revestimento que só se dissolve em pH neutro passa intacto pelo estômago e libera o remédio no intestino, protegendo o fármaco do suco gástrico.", "x": ["O objetivo é liberar no intestino, não diminuir a absorção lá.", "O fármaco é solubilizado justamente no intestino, que tem pH próximo do neutro.", null, "A saliva age na boca; o revestimento não depende de amilase.", "O texto fala de pH, não de sais biliares."], "dica": "Estômago ácido, intestino quase neutro. Revestimento que só abre no neutro protege do estômago.", "area": "CN"}, "e2019_125": {"d": 4, "t": "calc", "m": "Química", "a": "Termoquímica", "ok": "A glicose vira 2 ácidos láticos. A energia liberada nessa etapa é a diferença: 2.800 − 2 × 1.344 = 112 kJ. Bem menos que os 2.800 kJ da oxidação completa.", "x": [null, "467 kJ não sai de nenhuma combinação correta dos dados.", "2.688 kJ é a energia guardada nos 2 ácidos láticos, que não é liberada.", "O processo libera energia; não absorve.", "O processo não absorve energia."], "dica": "Use a Lei de Hess: monte o caminho glicose → 2 lactato com as combustões dadas.", "p": ["Glicose → 2 ácido lático", "ΔH = ΔH(glicose) − 2 × ΔH(lactato)", "−2.800 − (2 × −1.344) = −112 kJ: libera 112 kJ"], "area": "CN"}, "e2023_113": {"d": 2, "t": "cont", "m": "Biologia", "a": "Divisão celular", "ok": "Micronúcleos são pedaços de DNA que ficaram para trás na divisão celular. Esse DNA vem dos cromossomos.", "x": ["Nucléolo produz ribossomos; não vira micronúcleo.", "Lisossomo faz digestão celular.", "Ribossomo produz proteínas.", "Mitocôndria tem DNA próprio, mas não participa do fuso mitótico.", null], "dica": "Fragmento de DNA + fuso mitótico = cromossomos.", "area": "CN"}, "e2017_107": {"d": 1, "t": "cont", "m": "Biologia", "a": "Antibióticos", "ok": "Antibióticos atacam estruturas que só a bactéria tem, como a parede celular ou seus ribossomos. Por isso matam a bactéria sem destruir nossas células.", "x": ["Quem ativa a imunidade é a vacina.", "Anti-inflamatórios agem na inflamação.", "Antibiótico não remove toxinas.", "Não atacam as nossas células.", null], "dica": "Antibiótico = alvo específico da célula bacteriana.", "area": "CN"}, "e2023_111": {"d": 3, "t": "cont", "m": "Biologia", "a": "Botânica", "ok": "Na casca fica o floema, que leva a seiva com açúcares das folhas até as raízes. Tirar um anel completo corta esse caminho, e as raízes morrem de fome.", "x": ["A fotossíntese acontece nas folhas, que continuam lá.", "A transpiração é nas folhas e depende do xilema, que fica mais por dentro.", "A troca de gases acontece nas folhas.", "Brotos não são o problema imediato.", null], "dica": "Floema = açúcar descendo para as raízes. Anel cortado = raiz sem comida.", "area": "CN"}, "e2015_66": {"d": 2, "t": "cont", "m": "Biologia", "a": "Genética", "ok": "47, XY, +18 significa um cromossomo 18 a mais (Síndrome de Edwards). Mudança no número de um cromossomo só é aneuploidia.", "x": ["Deleção é perda de pedaço de cromossomo, não cromossomo a mais.", "Euploidia é ter conjuntos completos normais.", "Poliploidia é ter conjuntos inteiros a mais (3n, 4n).", "Duplicação é pedaço repetido, não cromossomo inteiro a mais.", null], "dica": "Um cromossomo a mais ou a menos = aneuploidia. Conjuntos inteiros = poliploidia.", "area": "CN"}, "e2015_56": {"d": 3, "t": "cont", "m": "Biologia", "a": "Evolução", "ok": "Mesmo que um chihuahua não cruze com um dogue alemão, as raças intermediárias cruzam com as duas. Os genes continuam circulando entre as raças, e isso impede a especiação.", "x": ["Oscilação genética não impede especiação.", "Convergência é quando espécies diferentes ficam parecidas.", "Não há isolamento geográfico entre raças de cães.", "A seleção dos cães é artificial e não impede a especiação.", null], "dica": "Espécie nova exige isolamento reprodutivo. Se os genes ainda circulam, não há especiação.", "area": "CN"}, "e2018_93": {"d": 2, "t": "cont", "m": "Biologia", "a": "Ecologia", "ok": "Os corredores ligam fragmentos de mata. Os animais passam de um lugar para outro e cruzam com outras populações. Isso é fluxo gênico, que mantém a diversidade.", "x": [null, "O corredor não é manejo direto das espécies.", "Ele reduz a fragmentação, não amplia a ocupação humana.", "Mais indivíduos podem até vir, mas o ganho principal é genético.", "Ilhas isoladas são justamente o problema que o corredor resolve."], "dica": "Corredor ecológico = conexão entre populações = fluxo gênico.", "area": "CN"}, "e2024_95": {"d": 4, "t": "cont", "m": "Biologia", "a": "Biotecnologia", "ok": "A RT-PCR parte do RNA, e só existe RNA de um gene quando ele está sendo usado (expresso). Por isso a técnica detecta genes expressos.", "x": [null, "Plasmídeos são DNA; a técnica parte do RNA.", "Ela não serve só para genes de bactérias.", "Dominância é um conceito de herança, não de expressão.", "Autossômico é localização no cromossomo, não expressão."], "dica": "RNA presente = gene ligado. RT-PCR olha o RNA.", "area": "CN"}, "e2022_114": {"d": 3, "t": "int", "m": "Biologia", "a": "Fisiologia e coagulação", "ok": "O veneno causa hemorragia porque mexe na coagulação. Um remédio que modula a coagulação pode evitar coágulos (trombos), como os do AVC.", "x": [null, "O remédio não repõe sangue perdido.", "Urticária é alergia, sem relação com coagulação.", "Inchaço de linfonodos é resposta imune.", "Pressão arterial não é o alvo do remédio."], "dica": "Coagulação: pouca causa hemorragia, demais causa trombose.", "area": "CN"}, "e2014_84": {"d": 2, "t": "cont", "m": "Física", "a": "Ondas", "ok": "Sintonizar o rádio é ajustar o circuito para vibrar na mesma frequência da onda da estação. Quando as frequências coincidem, há máxima absorção: ressonância.", "x": ["Difração é a onda contornar obstáculos.", "Refração é a onda mudar de meio.", "Polarização é filtrar a direção de vibração.", "Interferência é a soma de ondas.", null], "dica": "Mesma frequência + máxima energia = ressonância.", "area": "CN"}, "e2019_122": {"d": 5, "t": "calc", "m": "Física", "a": "Calor e condução", "ok": "O calor que entra é proporcional a k × área. B tem área interna 12.800 cm² e A tem 9.600 cm². Como B derreteu o dobro: kB × 12.800 = 2 × kA × 9.600, então kA/kB ≈ 0,67.", "x": ["0,50 ignora a diferença de área entre as caixas.", null, "0,75 é só a razão das áreas, sem considerar o dobro de gelo.", "1,33 é a razão invertida.", "2,00 considera só o gelo e esquece a área."], "dica": "Escreva Q ∝ k·A para cada caixa e divida uma equação pela outra.", "p": ["Área A: 6 × 40 × 40 = 9.600 cm²", "Área B: 4 × 60 × 40 + 2 × 40 × 40 = 12.800 cm²", "kB × 12.800 = 2 × kA × 9.600 → kA/kB = 12.800 ÷ 19.200 ≈ 0,67"], "area": "CN"}, "e2023_135": {"d": 3, "t": "calc", "m": "Física", "a": "Velocidade média", "ok": "Carro: 480 ÷ 100 = 4,8 h = 288 min, mais 10 pedágios × 3 min = 318 min. Caminhão: 480 ÷ 80 = 6 h = 360 min. Diferença: 42 minutos.", "x": ["30 é só o tempo dos pedágios.", null, "72 é a diferença sem contar os pedágios do carro.", "288 é só o tempo de estrada do carro.", "360 é o tempo do caminhão."], "dica": "Some o tempo parado nos pedágios ao tempo de estrada.", "p": ["Carro: 480 ÷ 100 = 4,8 h = 288 min", "Pedágios do carro: 10 × 3 = 30 min → total 318 min", "Caminhão: 480 ÷ 80 = 6 h = 360 min → 360 − 318 = 42"], "area": "CN"}, "e2013_76": {"d": 3, "t": "cont", "m": "Física", "a": "Atrito", "ok": "Ao andar, o pé empurra o chão para trás. Pela 3ª lei de Newton, o chão empurra o pé para a frente: o atrito é paralelo à rampa e no sentido do movimento.", "x": ["O atrito é paralelo à superfície, não perpendicular.", "O atrito no pé que caminha aponta para a frente.", null, "Na rampa, a direção é a da rampa, não horizontal.", "Vertical para cima seria a força normal num chão plano."], "dica": "Pé empurra o chão para trás, chão empurra o pé para frente.", "area": "CN"}, "e2022_115": {"d": 4, "t": "cont", "m": "Física", "a": "Gravitação", "ok": "A gravidade depende da massa e da distância. Com a mesma massa do Sol no mesmo lugar, a atração sobre os planetas não muda, e as órbitas continuam iguais.", "x": ["Não haveria espiral, porque a força continua a mesma.", "Não há motivo para oscilações aleatórias.", "Os planetas estão muito longe do horizonte de eventos.", "A precessão não mudaria de forma relevante.", null], "dica": "Lei da gravitação: F depende de massa e distância, não do tamanho do corpo.", "area": "CN"}, "e2022_133": {"d": 4, "t": "calc", "m": "Física", "a": "Circuitos elétricos", "ok": "Com uma pilha invertida, a força eletromotriz vira 1,5 + 1,5 − 1,5 = 1,5 V. Resistências: lâmpada 4,5 Ω (4,5² ÷ 4,5) e pilhas 1,5 Ω. Corrente: 1,5 ÷ 6 = 0,25 A.", "x": [null, "0,33 A esquece a resistência interna das pilhas.", "0,75 A usa 4,5 V com a pilha invertida.", "1,00 A é a corrente normal da lâmpada.", "1,33 A não corresponde ao circuito."], "dica": "Pilha invertida subtrai a sua tensão, mas a resistência dela continua somando.", "p": ["ε = 1,5 + 1,5 − 1,5 = 1,5 V", "R lâmpada = V² ÷ P = 4,5² ÷ 4,5 = 4,5 Ω; r pilhas = 3 × 0,5 = 1,5 Ω", "i = 1,5 ÷ (4,5 + 1,5) = 0,25 A"], "area": "CN"}, "e2017_121": {"d": 3, "t": "cont", "m": "Física", "a": "Pressão e osmose", "ok": "Naturalmente a água iria para o lado salgado (osmose). Para inverter isso, a pressão mecânica precisa empurrar no sentido oposto e ser maior que a pressão osmótica.", "x": ["No mesmo sentido não haveria inversão do fluxo.", "Com a mesma intensidade, nada se moveria.", "Se a osmótica vencer, acontece osmose normal, não reversa.", "No mesmo sentido não há osmose reversa.", null], "dica": "Osmose reversa = vencer a osmose com uma força maior em sentido oposto.", "area": "CN"}, "e2018_160": {"d": 3, "t": "calc", "m": "Matemática", "a": "Números inteiros", "ok": "Chame o andar inicial de x: x + 7 − 10 − 13 + 9 − 4 = 5, então x = 16. O ponto mais alto do trajeto foi logo depois de subir 7: 16 + 7 = 23º andar, que é o último.", "x": ["16 é o andar onde a criança entrou.", "22 erra a conta por um andar.", null, "25 não aparece no trajeto.", "32 soma todos os movimentos sem considerar as descidas."], "dica": "Monte a equação com o andar inicial e depois procure o ponto mais alto do caminho.", "p": ["x + 7 − 10 − 13 + 9 − 4 = 5", "x − 11 = 5 → x = 16", "Maior altura: 16 + 7 = 23"], "area": "MT"}, "e2024_137": {"d": 2, "t": "calc", "m": "Matemática", "a": "Média aritmética", "ok": "Se a soma das notas é S: S/4 − S/5 = 1, então S/20 = 1 e S = 20. A média correta é 20 ÷ 4 = 5.", "x": ["4 é a média errada (20 ÷ 5).", null, "6 não sai da equação.", "19 e 21 confundem a soma com a média.", "21 confunde a soma com a média."], "dica": "Chame a soma de S e escreva a diferença entre as duas médias.", "p": ["S/4 − S/5 = 1", "S/20 = 1 → S = 20", "Média certa: 20 ÷ 4 = 5"], "area": "MT"}, "e2020_160": {"d": 3, "t": "calc", "m": "Matemática", "a": "Probabilidade e média ponderada", "ok": "CRC = 0,7 × (com chuva) + 0,3 × (sem chuva). Pneu I: 4,2 + 0,9 = 5,1, o maior de todos.", "x": [null, "Pneu II: 4,9 − 1,2 = 3,7.", "Pneu III: −1,4 + 3,0 = 1,6.", "Pneu IV: 1,4 + 2,4 = 3,8.", "Pneu V: −4,2 + 2,1 = −2,1."], "dica": "Média ponderada pela probabilidade: multiplique cada valor pela sua chance e some.", "p": ["Chuva 70% e sem chuva 30%", "I: 0,7 × 6 + 0,3 × 3 = 5,1", "Compare com os outros: o maior é o I"], "area": "MT"}, "e2015_173": {"d": 1, "t": "calc", "m": "Matemática", "a": "Leitura de tabela", "ok": "Pela tabela, 3 kg correspondem a 0,208 m². A dose é 250 mg por m²: 250 × 0,208 = 52 mg.", "x": ["0,624 confunde a massa com a área.", null, "156 multiplica pela massa (3 kg) em vez da área.", "750 usa 250 × 3.", "1.201,9 divide em vez de multiplicar."], "dica": "Ache na tabela a área do gato de 3 kg e multiplique pela dose por m².", "p": ["3,0 kg → 0,208 m²", "250 × 0,208 = 52 mg"], "area": "MT"}, "e2023_156": {"d": 3, "t": "calc", "m": "Matemática", "a": "Potências de 10", "ok": "São 5 litros, para 200.000 larvas por litro: 1.000.000 de larvas. Saindo de 100, a população precisa ser multiplicada por 10 quatro vezes. Cada vez leva 3 dias: 12 dias.", "x": ["2 dias nem completa um ciclo.", "4 é o número de ciclos, não de dias.", "6 dias dá só 10.000 larvas.", null, "18 dias passa do ponto: dá 100 milhões de larvas."], "dica": "Conte quantas vezes precisa multiplicar por 10 e depois converta em dias.", "p": ["5 × 200.000 = 1.000.000 de larvas", "100 → 1.000 → 10.000 → 100.000 → 1.000.000: 4 ciclos", "4 × 3 = 12 dias"], "area": "MT"}, "e2017_162": {"d": 1, "t": "calc", "m": "Matemática", "a": "Razão e proporção", "alts": ["5/4", "1/4", "4/3", "4/1", "3/4"], "ok": "A distância às cegas é proporcional ao tempo olhando o celular. Como X gasta 25% do tempo de Y, a razão entre as distâncias de X e Y é 1/4.", "x": ["5/4 somaria 25% em vez de usar 25%.", null, "4/3 não tem relação com 25%.", "4/1 é a razão invertida (Y por X).", "3/4 é o que falta para 100%, não a razão."], "dica": "Proporcional quer dizer que a razão das distâncias é a mesma razão dos tempos.", "p": ["tX = 0,25 × tY", "dX/dY = tX/tY = 1/4"], "area": "MT"}, "e2019_160": {"d": 4, "t": "calc", "m": "Matemática", "a": "Análise combinatória", "ok": "Oito pessoas formam 105 conjuntos de quatro duplas. Desses, 15 têm os dois canhotos juntos (eles viram uma dupla e os outros 6 formam 15 combinações). Sobram 105 − 15 = 90.", "x": ["69 não sai de nenhuma contagem correta.", "70 é C(8,4), que conta grupos de 4, não duplas.", null, "104 desconta só uma possibilidade.", "105 é o total, sem tirar os casos proibidos."], "dica": "Conte tudo e tire os casos proibidos (canhotos juntos).", "p": ["Total de formas de fazer 4 duplas com 8: 7 × 5 × 3 × 1 = 105", "Canhotos juntos: sobram 6 pessoas → 5 × 3 × 1 = 15", "105 − 15 = 90"], "area": "MT"}, "e2023_150": {"d": 4, "t": "calc", "m": "Matemática", "a": "Volume do cilindro", "ok": "Sobraram 3 × 5² × 1,5 = 112,5 m³ = 112.500 L. Para 75 pessoas durante 10 dias: 112.500 ÷ 750 = 150 L por pessoa por dia. Como cada uma gasta 200 L, precisa economizar 50 L.", "x": [null, "60 erra a conta do volume.", "80 não sai dos dados.", "140 está perto do consumo possível, mas a pergunta é a economia.", "150 é quanto cada um pode gastar, não quanto deve economizar."], "dica": "Calcule o volume que sobrou, divida por pessoas × dias e compare com o consumo normal.", "p": ["V = π × r² × h = 3 × 25 × 1,5 = 112,5 m³ = 112.500 L", "112.500 ÷ (75 × 10) = 150 L por pessoa por dia", "200 − 150 = 50 L de economia"], "area": "MT"}, "e2017_139": {"d": 3, "t": "calc", "m": "Matemática", "a": "Volume e medidas", "ok": "O cubo de 80 cm só cabe em caixas com as três medidas iguais ou maiores que 80 cm. A caixa 2 tem 75 cm, então não serve. Das restantes, a de menor volume é a 3 (85 × 82 × 90 = 627.300 cm³).", "x": ["A caixa 1 serve, mas tem volume maior (86³ = 636.056 cm³).", "Na caixa 2 o objeto não cabe (75 cm < 80 cm).", null, "A caixa 4 serve, mas tem mais espaço livre (638.780 cm³).", "A caixa 5 serve, mas é a maior (646.000 cm³)."], "dica": "Primeiro elimine as caixas onde o cubo não cabe. Depois compare os volumes.", "p": ["Elimine: caixa 2 (75 < 80)", "Volumes: 1 → 636.056; 3 → 627.300; 4 → 638.780; 5 → 646.000", "Menor volume: caixa 3"], "area": "MT"}, "e2013_143": {"d": 3, "t": "calc", "m": "Matemática", "a": "Regra de três composta", "ok": "Seis ralos esvaziam 900 m³ em 6 h: cada ralo escoa 25 m³ por hora. O novo precisa de 500 m³ em 4 h, ou seja, 125 m³ por hora: 125 ÷ 25 = 5 ralos.", "x": ["2 ralos levariam 10 horas.", "4 ralos levariam 5 horas.", null, "8 ralos é mais do que o necessário.", "9 ralos é mais do que o necessário."], "dica": "Descubra quanto um ralo escoa por hora.", "p": ["Um ralo: 900 ÷ 6 ÷ 6 = 25 m³/h", "Novo: 500 ÷ 4 = 125 m³/h", "125 ÷ 25 = 5 ralos"], "area": "MT"}, "e2020_153": {"d": 4, "t": "calc", "m": "Matemática", "a": "Contagem", "ok": "Conte o 2 em cada posição. Na unidade aparece 10 vezes por centena (30 no total). Na dezena também (30). Na centena, de 200 a 299 (100). Total: 160 peças.", "x": [null, "157 desconta números como 222 sem motivo: cada algarismo é uma peça.", "130 esquece uma das posições.", "120 erra a contagem das dezenas.", "60 conta só unidades e dezenas."], "dica": "Separe por posição: unidade, dezena e centena. Cada algarismo é uma peça.", "p": ["Unidades: 3 centenas × 10 = 30", "Dezenas: 3 × 10 = 30", "Centenas: 200 a 299 = 100 → total 160"], "area": "MT"}, "e2019_136": {"d": 2, "t": "calc", "m": "Matemática", "a": "Proporção e unidades", "ok": "500 mg × 20 kg = 10 g por dia. Em 5 dias, 50 g. Como 1 g ocupa 1 cm³ = 1 mL, são 50 mL.", "x": ["10 mL é só um dia de tratamento.", null, "100 mL dobra a dose.", "250 mL sobraria muito.", "500 mL sobraria muito."], "dica": "Dose por kg × massa × dias. Depois converta g para mL.", "p": ["500 mg × 20 = 10.000 mg = 10 g por dia", "10 g × 5 dias = 50 g", "50 g = 50 cm³ = 50 mL"], "area": "MT"}, "e2020_165": {"d": 3, "t": "calc", "m": "Matemática", "a": "Notação científica", "ok": "Faltam 9 L = 9.000 mL. Por segundo caem 5 × 0,05 = 0,25 mL. Tempo: 9.000 ÷ 0,25 = 36.000 s = 10 h = 1 × 10¹ h.", "x": ["2 × 10¹ h seria encher o balde inteiro, mas ele já está pela metade.", null, "2 × 10⁻² h é poucos segundos, impossível.", "1 × 10⁻² h também é muito pouco.", "1 × 10⁻³ h é só alguns segundos."], "dica": "Calcule a vazão por segundo e lembre que só falta metade do balde.", "p": ["Falta: 50% de 18 L = 9.000 mL", "Vazão: 5 × 0,05 = 0,25 mL/s", "9.000 ÷ 0,25 = 36.000 s = 10 h"], "area": "MT"}, "e2016_149": {"d": 1, "t": "calc", "m": "Matemática", "a": "Razão e porcentagem", "txt": "Cinco marcas de pão integral apresentam as seguintes concentrações de fibras (massa de fibra por massa de pão):\n• Marca A: 2 g de fibras a cada 50 g de pão;\n• Marca B: 5 g de fibras a cada 40 g de pão;\n• Marca C: 5 g de fibras a cada 100 g de pão;\n• Marca D: 6 g de fibras a cada 90 g de pão;\n• Marca E: 7 g de fibras a cada 70 g de pão.\nRecomenda-se a ingestão do pão que possui a maior concentração de fibras.\nDisponível em: www.blog.saude.gov.br. Acesso em: 25 fev. 2013.", "ok": "Divida fibra por pão: A = 4%, B = 12,5%, C = 5%, D ≈ 6,7%, E = 10%. A maior concentração é a da marca B.", "x": ["A tem só 4%.", null, "C tem 5%.", "D tem cerca de 6,7%.", "E tem 10%: tem mais fibra em gramas, mas menor concentração."], "dica": "Concentração é razão (fibra ÷ pão), não a quantidade de fibra.", "p": ["A: 2/50 = 0,04", "B: 5/40 = 0,125", "E: 7/70 = 0,10 → B é a maior"], "area": "MT"}, "e2014_165": {"d": 5, "t": "cont", "m": "Matemática", "a": "Divisores e fatoração", "txt": "Durante a Segunda Guerra Mundial, para decifrarem as mensagens secretas, foi utilizada a técnica de decomposição em fatores primos. Um número N é dado pela expressão 2^x · 5^y · 7^z, na qual x, y e z são números inteiros não negativos. Sabe-se que N é múltiplo de 10 e não é múltiplo de 7.", "ok": "O número de divisores de 2^x · 5^y · 7^z é (x+1)(y+1)(z+1). Tirando o próprio N, sobra (x+1)(y+1)(z+1) − 1.", "x": ["Isso não é a fórmula de divisores.", "Essa fórmula esquece o −1 (o próprio N) e o fator do 7.", "Multiplicar os expoentes não conta divisores.", "Essa fórmula não usa (z+1) nem tira o N.", null], "dica": "Divisores: some 1 a cada expoente e multiplique. Depois tire o próprio número.", "p": ["Nº de divisores = (x+1)(y+1)(z+1)", "\"Diferentes de N\" → tirar 1", "Resposta: (x+1)(y+1)(z+1) − 1"], "area": "MT"}};
+const DB = { 1: -0.6, 2: 0.2, 3: 0.9, 4: 1.6, 5: 2.4 }, DA = 1.5, DCH = 0.2;
+const DQUOTA = { rapido: { CH: 3, LC: 3, MT: 3, CN: 3 }, completo: { CH: 12, LC: 12, CN: 11, MT: 10 } };
+const DORDEM = ["CH", "LC", "MT", "CN"];
+const DGRID = Array.from({ length: 81 }, (_, i) => -4 + i * 0.1);
+const DNIVEIS = [
+  { min: 0, nome: "Semente", emo: "🌱", cor: "#3E8E5A", txt: "O começo de tudo. Daqui pra frente cada questão conta." },
+  { min: 500, nome: "Aprendiz", emo: "📘", cor: "#2148C0", txt: "A base já existe. Agora é ganhar ritmo." },
+  { min: 600, nome: "Competidor", emo: "⚡", cor: "#C98A00", txt: "Você já briga por vaga. Falta lapidar." },
+  { min: 700, nome: "Destaque", emo: "🔥", cor: "#D2452B", txt: "Nível de quem passa em curso concorrido." },
+  { min: 780, nome: "Gabaritador", emo: "👑", cor: "#7A1F3D", txt: "Topo. Agora é manter e não deixar escapar ponto." },
+];
+const nivelDe = n => DNIVEIS.filter(x => n >= x.min).pop();
+const p3 = (t, b) => DCH + (1 - DCH) / (1 + Math.exp(-DA * (t - b)));
+function dEap(rs) {
+  let w = DGRID.map(t => Math.exp(-t * t / (2 * 1.4 * 1.4)));
+  for (const r of rs) w = w.map((x, k) => x * (r.ok ? p3(DGRID[k], r.b) : 1 - p3(DGRID[k], r.b)));
+  const s = w.reduce((a, b) => a + b, 0) || 1, m = w.reduce((a, x, k) => a + x * DGRID[k], 0) / s;
+  return { th: m, sd: Math.sqrt(w.reduce((a, x, k) => a + x * (DGRID[k] - m) ** 2, 0) / s) };
+}
+const dInfo = (t, b) => { const p = p3(t, b), q = 1 - p; return DA * DA * (q / p) * ((p - DCH) / (1 - DCH)) ** 2; };
+const dNota = t => Math.round(Math.min(990, Math.max(300, 500 + 105 * t)));
+const dQ = id => { const q = qById(id), x = DPOOL[id]; if (!q || !x) return null; return { ...q, txt: x.txt || q.txt, cmd: x.cmd || q.cmd, alts: x.alts || q.alts, mat: x.m || q.mat, assunto: x.a || q.assunto }; };
+const dIds = a => Object.keys(DPOOL).filter(id => DPOOL[id].area === a && ENEM_MAP.has(id));
+const DG = { sel: null, cdf: null, t0: 0, aberto: null, virou: false };
+
+function dRespArea(run, a) { return run.itens.filter(it => it.area === a && run.ans[it.id]).map(it => ({ b: DB[DPOOL[it.id].d], ok: run.ans[it.id].sel === qById(it.id).c })); }
+function dProxima(run) {
+  const q = DQUOTA[run.modo], feito = a => run.itens.filter(it => it.area === a).length;
+  for (let k = 0; k < 4; k++) {
+    const a = DORDEM[(run.giro + k) % 4];
+    if (feito(a) >= q[a]) continue;
+    const usados = new Set(run.itens.map(it => it.id)), ass = new Set(run.itens.filter(it => it.area === a).map(it => DPOOL[it.id].a));
+    const th = dEap(dRespArea(run, a)).th;
+    const cand = dIds(a).filter(id => !usados.has(id)).map(id => ({ id, v: dInfo(th, DB[DPOOL[id].d]) - (ass.has(DPOOL[id].a) ? .25 : 0) + Math.random() * .04 })).sort((x, y) => y.v - x.v);
+    if (!cand.length) continue;
+    run.giro = (run.giro + k + 1) % 4;
+    run.itens.push({ id: cand[0].id, area: a });
+    return true;
+  }
+  return false;
+}
+function dIniciar(modo) {
+  const run = { modo, giro: 0, itens: [], ans: {}, ini: Date.now() };
+  dProxima(run); S.dgRun = run; DG.sel = null; DG.cdf = null; DG.t0 = Date.now(); save();
+  location.hash = "diagnostico"; render(); window.scrollTo(0, 0);
+}
+function dResponder(cdf) {
+  const run = S.dgRun; if (!run) return;
+  const it = run.itens[run.itens.length - 1];
+  run.ans[it.id] = { sel: DG.sel, cdf, t: Math.round((Date.now() - DG.t0) / 1000) };
+  DG.sel = null; DG.cdf = null; DG.t0 = Date.now();
+  try { fx("toque"); } catch {}
+  if (!dProxima(run)) return dFinalizar();
+  save(); render(); window.scrollTo({ top: 0, behavior: reduzMov() ? "auto" : "smooth" });
+  const c = document.querySelector(".dgq"); if (c && !reduzMov()) c.classList.add("vem");
+}
+function dFinalizar() {
+  const run = S.dgRun, itens = [], areas = {};
+  for (const it of run.itens) {
+    const q = qById(it.id), a = run.ans[it.id]; if (!q || !a) continue;
+    const ok = a.sel === q.c, x = DPOOL[it.id];
+    itens.push({ id: it.id, area: it.area, sel: a.sel, ok, cdf: a.cdf, t: a.t, d: x.d, tipo: x.t, mat: x.m, ass: x.a });
+    try { responder(q, a.sel, "Diagnóstico", a.cdf); } catch {}
+  }
+  for (const a of DORDEM) {
+    const rs = itens.filter(i => i.area === a); if (!rs.length) continue;
+    const e = dEap(rs.map(i => ({ b: DB[i.d], ok: i.ok })));
+    areas[a] = { th: e.th, sd: e.sd, nota: dNota(e.th), mg: Math.round(e.sd * 105), n: rs.length, ac: rs.filter(i => i.ok).length };
+  }
+  const res = { d: hoje(), modo: run.modo, itens, areas, dur: Math.round((Date.now() - run.ini) / 60000) };
+  S.dgRes = res; S.dgHist = (S.dgHist || []).concat({ d: res.d, modo: res.modo, notas: Object.fromEntries(Object.entries(areas).map(([k, v]) => [k, v.nota])) }).slice(-8);
+  S.diag = { d: hoje(), n: itens.length, ac: itens.filter(i => i.ok).length, mini: run.modo === "rapido" };
+  S.dgRun = null; DG.virou = false; DG.aberto = null;
+  ganhar(run.modo === "rapido" ? 80 : 200, run.modo === "rapido" ? "Diagnóstico rápido concluído" : "Diagnóstico completo concluído");
+  save(); render(); window.scrollTo(0, 0);
+}
+
+/* ---------- textos do mentor ---------- */
+const DFALA = {
+  intro: { bia: "Calma, isso não é prova de verdade! É só pra eu entender de onde você parte. Responde com sinceridade, tá?", rafa: "Isso aqui mede seu ponto de partida. Responde sem chutar à toa: a marcação de certeza conta.", marta: "Sem gabarito, sem dica e sem pressa. Quero ver o que você sabe de verdade. Concentração." },
+  meio: { bia: ["Tá indo super bem, continua no seu ritmo 💙", "Respira. Lê o comando com calma antes das alternativas.", "Metade já foi! Orgulho de você."], rafa: ["Bom ritmo. Lembra: leia o comando primeiro.", "Na dúvida, elimine as absurdas e marque D.", "Metade feita. Segue."], marta: ["Foco. Uma questão de cada vez.", "Não marque certeza no que é dúvida. Honestidade aqui vale nota depois.", "Metade. Nada de relaxar agora."] },
+  res: {
+    bia: (n, f, c) => `${n}, olha que orgulho: ${f} é o seu ponto forte! 💙 Agora a gente cuida de ${c} com calma, um passo de cada vez.`,
+    rafa: (n, f, c) => `Resultado na mão, ${n}. Seu forte é ${f}. Prioridade agora: ${c}. O caminho já está pronto.`,
+    marta: (n, f, c) => `${f}: bom trabalho, ${n}, é esse o nível que eu espero. ${c}: é aí que a gente vai suar. Começamos hoje.`,
+  },
+};
+const mNome = () => mentorAtual() || "rafa";
+const dFala = (k, i) => { const m = mNome(), v = DFALA[k][m]; return Array.isArray(v) ? v[(i || 0) % v.length] : v; };
+const mentorMini = (exp, txt) => { const m = mNome(), x = MENTORES[m]; return `<div class="dgm" style="--mc:${x.cor}"><img src="${mImg(m, exp)}" alt="${esc(x.nome)}"><div class="dgm-fala"><b>${esc(x.nome)}</b><p>${esc(txt)}</p></div></div>`; };
+
+/* ---------- telas ---------- */
+function dInicioHTML() {
+  const r = S.dgRes;
+  return `<div class="dg-in">
+    <div class="top"><div><h1>Diagnóstico</h1><p>Questões reais do ENEM que se ajustam a você, como na TRI.</p></div></div>
+    ${mentorMini("normal", dFala("intro"))}
+    <div class="dg-modos">
+      <button class="dg-modo" data-act="dgIni" data-m="rapido"><span class="dg-tag">Rápido</span><b>12 questões</b><span>3 por área · uns 20 minutos</span><small>Dá uma primeira ideia do seu nível em cada área.</small></button>
+      <button class="dg-modo forte" data-act="dgIni" data-m="completo"><span class="dg-tag">Completo</span><b>45 questões</b><span>11 ou 12 por área · uns 80 minutos</span><small>Nível bem mais preciso, com os assuntos fortes e fracos.</small></button>
+    </div>
+    <section class="card dg-regras"><h3>Como funciona</h3>
+      <ul>
+        <li><b>Adaptativo:</b> se você acerta, a próxima fica mais difícil. Se erra, mais fácil.</li>
+        <li><b>Marcação CDF:</b> depois de escolher, diga se foi <span class="dgc c">C</span> Certeza, <span class="dgc d">D</span> Dúvida ou <span class="dgc f">F</span> Falha (chute ou não sabia).</li>
+        <li><b>Sem gabarito agora:</b> você só vê o que acertou no final, com explicação de cada questão.</li>
+        <li><b>Sem dicas</b> e sem pressa. Dá pra sair e continuar depois.</li>
+        <li><b>Chute não compensa:</b> acertar a difícil e errar a fácil vale menos, igual no ENEM.</li>
+      </ul></section>
+    ${r ? `<p class="small mute" style="margin-top:12px">Seu último diagnóstico foi em ${fmtD(r.d)}. <a href="#diagnostico" data-act="dgVer">Ver resultado</a></p>` : ""}
+  </div>`;
+}
+function dQuestaoHTML() {
+  const run = S.dgRun, it = run.itens[run.itens.length - 1], q = dQ(it.id), tot = Object.values(DQUOTA[run.modo]).reduce((a, b) => a + b, 0), n = run.itens.length;
+  const meio = n === Math.ceil(tot / 2) || (run.modo === "completo" && n % 12 === 0);
+  const cdfs = [["c", "Certeza", "Sei que é essa"], ["d", "Dúvida", "Acho que é essa"], ["f", "Falha", "Chutei ou não sei"]];
+  return `<div class="dg-run">
+    <div class="dg-topo"><span class="num">${n}<small>/${tot}</small></span><span class="dg-barra"><i style="width:${pct(n - 1, tot)}%"></i></span>${areaChip(it.area)}</div>
+    ${meio && n > 1 ? mentorMini("feliz", dFala("meio", Math.floor(n / 6))) : ""}
+    <section class="card dgq">
+      <div class="qmeta"><span class="chip">${esc(q.mat)}</span><span class="small mute">ENEM ${q.ano}</span></div>
+      <p class="qtxt" style="white-space:pre-line">${esc(q.txt)}</p><p class="qcmd">${esc(q.cmd)}</p>
+      <div class="alts dg-alts">${q.alts.map((a, i) => `<button class="alt" data-act="dgAlt" data-i="${i}" aria-pressed="${DG.sel === i}"><span class="bub">${LETRAS[i]}</span><span>${esc(a)}</span></button>`).join("")}</div>
+      <div class="dg-cdf"><p>${DG.sel == null ? "Escolha uma alternativa. Se não faz ideia, toque em F." : "Agora: quanta certeza você tem?"}</p>
+        <div class="dg-cdfb">${cdfs.map(([k, t, s]) => `<button class="${k}" data-act="dgCdf" data-k="${k}" ${k !== "f" && DG.sel == null ? "disabled" : ""}><i>${k.toUpperCase()}</i><b>${t}</b><small>${s}</small></button>`).join("")}</div></div>
+    </section>
+    <p class="small mute" style="text-align:center;margin-top:12px">Pode sair quando quiser: o progresso fica salvo.</p>
+  </div>`;
+}
+function dPerfil(A) {
+  const n = k => (A[k] ? A[k].nota : 500), hum = (n("CH") + n("LC")) / 2, exa = (n("MT") + n("CN")) / 2, ns = DORDEM.map(n), mx = Math.max(...ns), mn = Math.min(...ns);
+  const top = DORDEM[ns.indexOf(mx)];
+  if (mn >= 680) return { emo: "👑", nome: "Gabaritador em formação", txt: "Você vai bem em todas as áreas. Seu desafio agora é constância e redação." };
+  if (mx < 520) return { emo: "🚀", nome: "Em decolagem", txt: "Você está no começo, e é aqui que a nota mais sobe com estudo. Cada semana vai fazer diferença." };
+  if (hum - exa >= 60) return { emo: "📜", nome: "Humanas raiz", txt: "Leitura, interpretação e repertório são sua praia. Exatas vão virar aliadas com método." };
+  if (exa - hum >= 60) return exa >= 600 ? { emo: "🧮", nome: "Mente de exatas", txt: "Cálculo e raciocínio lógico são seu forte. Humanas e linguagens fecham a conta." } : { emo: "🔧", nome: "Exatas em construção", txt: "Você vai melhor nas exatas. Com base sólida, elas puxam sua média pra cima." };
+  if (top === "LC" && mx - mn >= 50) return { emo: "📚", nome: "Leitor de elite", txt: "Você lê e interpreta muito bem. Isso ajuda em todas as provas do ENEM." };
+  if (top === "CN" && mx - mn >= 50) return { emo: "🔬", nome: "Cientista curioso", txt: "Natureza é sua área. Agora é equilibrar as outras." };
+  return { emo: "⚖️", nome: "Equilibrado", txt: "Seu desempenho é parecido em todas as áreas. Dá pra subir tudo junto." };
+}
+function dConf(it) {
+  const g = { dom: [], acima: [], sorte: [], conf: [], lac: [] };
+  for (const i of it) { if (i.ok) (i.cdf === "c" ? g.dom : i.cdf === "d" ? g.acima : g.sorte).push(i); else (i.cdf === "c" ? g.conf : g.lac).push(i); }
+  return g;
+}
+const DTIPO = { int: "interpretação", cont: "conteúdo", calc: "cálculo" };
+function dResultadoHTML() {
+  const R = S.dgRes, A = R.areas, it = R.itens, tot = it.length, ac = it.filter(i => i.ok).length;
+  const cert = it.filter(i => i.cdf === "c").length, g = dConf(it), m = mNome();
+  const notas = DORDEM.filter(a => A[a]).map(a => ({ a, ...A[a] })).sort((x, y) => y.nota - x.nota);
+  const forte = notas[0], fraco = notas[notas.length - 1];
+  const media = Math.round(notas.reduce((s, x) => s + x.nota, 0) / notas.length), mg = Math.round(notas.reduce((s, x) => s + x.mg, 0) / notas.length / Math.sqrt(notas.length));
+  const meta = metaAtual(), pf = dPerfil(A);
+  const pesos = meta.p || {}, wsum = DORDEM.reduce((s, a) => s + (pesos[a] || 1), 0), mpond = Math.round(DORDEM.reduce((s, a) => s + (A[a] ? A[a].nota : media) * (pesos[a] || 1), 0) / wsum);
+  const exp = media >= 650 ? "orgulhoso" : media >= 540 ? "feliz" : "pensativo";
+  const erros = it.filter(i => !i.ok), tipos = {}; erros.forEach(i => { tipos[i.tipo] = (tipos[i.tipo] || 0) + 1; });
+  const tipoTop = Object.entries(tipos).sort((x, y) => y[1] - x[1])[0];
+  const assFortes = [...new Set(g.dom.map(i => i.ass))].slice(0, 5);
+  const onbDif = (S.onb && S.onb.dific) || [], DIF_AREA = { "Matemática": "MT", "Física": "CN", "Química": "CN", "Biologia": "CN", "História": "CH", "Geografia": "CH", "Filosofia e Sociologia": "CH", "Interpretação de texto": "LC", "Literatura": "LC", "Gramática": "LC" };
+  const surpresas = onbDif.filter(d => DIF_AREA[d] && A[DIF_AREA[d]] && A[DIF_AREA[d]].nota >= 600);
+  const nome = (S.nome || "").split(" ")[0] || "você";
+  const linhaTipo = !erros.length ? "Você não errou nenhuma. Sério." : tipoTop[0] === "int" ? "A maior parte dos erros foi de interpretação: o conteúdo você tem, o ajuste está na leitura do comando e do texto."
+    : tipoTop[0] === "calc" ? "A maior parte dos erros foi em questões de cálculo: vale treinar a montagem da conta passo a passo."
+    : "A maior parte dos erros foi de conteúdo: são assuntos que ainda não foram estudados ou precisam de revisão. Isso se resolve com o cronograma.";
+  const linhaConf = g.acima.length >= Math.max(2, ac * .3) ? `Você acertou ${g.acima.length} marcando dúvida: você sabe mais do que acha. Falta confiança, não conteúdo.`
+    : g.conf.length >= 2 ? `Você errou ${g.conf.length} com certeza. São os erros mais importantes: algum conceito ficou confundido, e as explicações abaixo mostram qual.`
+    : g.sorte.length >= 2 ? `${g.sorte.length} acertos vieram de chute. Eles não entram como domínio no seu cronograma.` : "Sua marcação de certeza bateu bem com os acertos. Ótimo sinal de autoconhecimento.";
+  return `<div class="dg-res">
+    <div class="top"><div><h1>Seu resultado</h1><p>Diagnóstico ${R.modo === "rapido" ? "rápido" : "completo"} de ${fmtD(R.d)} · ${tot} questões${R.dur ? ` · ${R.dur} min` : ""}</p></div>
+      <div class="row"><button class="btn ghost sm" data-act="dgShare">Compartilhar</button><button class="btn ghost sm" data-act="dgNovo">Refazer</button></div></div>
+    ${mentorMini(exp, DFALA.res[m](nome, AREAS[forte.a].curta, AREAS[fraco.a].curta))}
+    <section class="dg-placar card">
+      <div><span class="dg-big">${media}<small>±${mg}</small></span><span class="dg-lbl">nota média estimada</span></div>
+      <div><span class="dg-big">${pct(ac, tot)}%</span><span class="dg-lbl">de acertos (${ac} de ${tot})</span></div>
+      <div><span class="dg-big">${pct(cert, tot)}%</span><span class="dg-lbl">marcadas com certeza</span></div>
+      ${meta && meta.corte ? `<div class="dg-meta"><span class="dg-lbl">Sua meta: ${esc(meta.t)}</span><b>${mpond >= meta.corte ? `Você já está ${mpond - Math.round(meta.corte)} pontos acima da nota de corte (${fmtNota(meta.corte)})` : `Faltam cerca de ${Math.round(meta.corte) - mpond} pontos para a nota de corte (${fmtNota(meta.corte)})`}</b><small>Média com os pesos do curso, sem a redação, que não entra no diagnóstico.</small></div>` : ""}
+    </section>
+    <h2 class="dg-h">Seu nível em cada área</h2>
+    <div class="dg-cartas ${DG.virou ? "viradas" : ""}">${DORDEM.filter(a => A[a]).map((a, i) => { const x = A[a], nv = nivelDe(x.nota); return `<div class="dg-carta" data-act="dgVirar" role="button" style="--i:${i};--nc:${nv.cor}" tabindex="0" aria-label="${esc(AREAS[a].nome)}: ${nv.nome}, nota ${x.nota}">
+        <div class="dg-face frente"><span class="dg-bol"></span><b>${esc(AREAS[a].curta)}</b><small>toque pra revelar</small></div>
+        <div class="dg-face verso"><span class="dg-emo">${nv.emo}</span><b>${nv.nome}</b><span class="dg-area">${esc(AREAS[a].curta)}</span><span class="dg-nota">${x.nota}<small> ±${x.mg}</small></span><small>${x.ac} de ${x.n} acertos</small></div></div>`; }).join("")}</div>
+    <p class="small mute dg-escala">${DNIVEIS.map(x => `${x.emo} ${x.nome}${x.min ? ` ${x.min}+` : ""}`).join(" · ")}</p>
+    <section class="card dg-perfil"><span class="dg-pemo">${pf.emo}</span><div><span class="dg-lbl">Seu perfil de estudante</span><h2>${pf.nome}</h2><p>${pf.txt}</p></div></section>
+    <div class="grid g2" style="margin-top:16px;align-items:start">
+      <section class="card dg-forte"><h3>✨ Seus pontos fortes</h3><ul>
+        <li><b>${esc(AREAS[forte.a].nome)}</b> foi sua melhor área: ${nivelDe(forte.nota).emo} ${nivelDe(forte.nota).nome}, nota ${forte.nota}.</li>
+        ${assFortes.length ? `<li>Você acertou <b>com certeza</b> questões de: ${assFortes.map(esc).join(", ")}.</li>` : ""}
+        ${surpresas.length ? `<li>Surpresa boa: você marcou <b>${esc(surpresas.join(", "))}</b> como dificuldade, mas foi bem na área.</li>` : ""}
+        ${g.acima.length ? `<li>${g.acima.length} acerto${g.acima.length > 1 ? "s" : ""} marcando dúvida: tem conhecimento aí que você ainda não reconhece.</li>` : ""}
+      </ul></section>
+      <section class="card dg-foco"><h3>🎯 Onde focar primeiro</h3><ul>
+        <li><b>${esc(AREAS[fraco.a].nome)}</b> é onde a nota mais pode subir agora (${fraco.nota}).</li>
+        <li>${linhaTipo}</li>
+        <li>${linhaConf}</li>
+      </ul></section>
+    </div>
+    <h2 class="dg-h">Mapa da confiança</h2>
+    <div class="dg-mapa">
+      ${[["dom", "✅", "Domínio", "Acertou com certeza. Já é seu."], ["acima", "🤔", "Sabe mais do que acha", "Acertou com dúvida. Falta confiança."], ["conf", "⚠️", "Conceito confundido", "Errou com certeza. Revisar primeiro."], ["lac", "📖", "Lacuna", "Errou com dúvida ou falha. É só estudar."]].map(([k, e, t, s]) => `<div class="dg-q dgq-${k}"><span class="dg-qn">${g[k].length}</span><b>${e} ${t}</b><small>${s}</small></div>`).join("")}
+    </div>
+    ${g.sorte.length ? `<p class="small mute" style="margin-top:8px">🎲 ${g.sorte.length} acerto${g.sorte.length > 1 ? "s" : ""} no chute (marcado F). Não conta como domínio no cronograma.</p>` : ""}
+    <h2 class="dg-h">Cartão-resposta</h2>
+    <p class="small mute" style="margin:-6px 0 10px">Toque numa questão para ver a explicação.</p>
+    <div class="dg-cartao">${it.map((i, k) => dLinhaHTML(i, k)).join("")}</div>
+    <section class="card dg-prox"><div><h3>Próximo passo</h3><p class="small">Seu cronograma usa este resultado: mais tempo para ${esc(AREAS[fraco.a].curta)} e revisão para os conceitos confundidos.${R.modo === "rapido" ? " Quando puder, faça o completo: ele mostra os assuntos com precisão." : ""}</p></div>
+      <div class="row"><a class="btn" href="#plano">Montar meu cronograma</a>${R.modo === "rapido" ? `<button class="btn ghost" data-act="dgIni" data-m="completo">Fazer o completo</button>` : ""}</div></section>
+  </div>`;
+}
+function dLinhaHTML(i, k) {
+  const q = dQ(i.id), x = DPOOL[i.id], ab = DG.aberto === i.id;
+  const st = i.ok ? "ok" : "erro", cdf = { c: "C", d: "D", f: "F" }[i.cdf] || "";
+  return `<div class="dg-l ${st} ${ab ? "ab" : ""}">
+    <button class="dg-lh" data-act="dgAbre" data-id="${i.id}" aria-expanded="${ab}">
+      <span class="dg-n">${k + 1}</span>${areaChip(i.area)}
+      <span class="dg-bols">${LETRAS.map((L, j) => `<i class="${j === q.c ? "cer" : ""} ${j === i.sel ? (i.ok ? "marc ok" : "marc x") : ""}">${L}</i>`).join("")}</span>
+      <span class="dg-cdfm ${i.cdf}" title="${{ c: "Certeza", d: "Dúvida", f: "Falha" }[i.cdf] || ""}">${cdf}</span><span class="dg-st">${i.ok ? "✓" : "✗"}</span></button>
+    ${ab ? `<div class="dg-exp">
+      <p class="small mute">${esc(q.mat)} · ${esc(q.assunto)} · ENEM ${q.ano} · ${DTIPO[x.t]}</p>
+      <details><summary>Ver a questão</summary><p class="qtxt" style="white-space:pre-line">${esc(q.txt)}</p><p class="qcmd">${esc(q.cmd)}</p></details>
+      <div class="dge v"><b>🟢 Por que a ${LETRAS[q.c]} é a certa</b><p>${esc(x.ok)}</p></div>
+      ${!i.ok && i.sel != null ? `<div class="dge r"><b>🔴 Por que a ${LETRAS[i.sel]} (a sua) não serve</b><p>${esc(x.x[i.sel])}</p></div>` : ""}
+      ${x.p ? `<div class="dge n"><b>🔢 Passo a passo</b><ol>${x.p.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>` : ""}
+      <div class="dge a"><b>🟡 Macete</b><p>${esc(x.dica)}</p></div>
+      <details class="dg-alts2"><summary>Por que as outras estão erradas</summary><ul>${x.x.map((t, j) => t && j !== i.sel ? `<li><b>${LETRAS[j]})</b> ${esc(t)}</li>` : "").join("")}</ul></details>
+    </div>` : ""}
+  </div>`;
+}
+function vDiag2() {
+  if (!ENEM.length) return `<div class="top"><div><h1>Diagnóstico</h1></div></div>${carregando("Carregando as provas do ENEM...")}`;
+  if (S.dgRun && S.dgRun.itens.length) return dQuestaoHTML();
+  if (S.dgRes && !DG.novo) return dResultadoHTML();
+  return dInicioHTML();
+}
+VIEWS.diagnostico = vDiag2;
+
+/* cartas viram uma a uma quando aparecem */
+function dVirarCartas() {
+  const box = document.querySelector(".dg-cartas"); if (!box || DG.virou) return;
+  const vai = () => { DG.virou = true; box.classList.add("viradas"); try { fx("bloco"); } catch {} try { if (!reduzMov()) confete(); } catch {} };
+  if (reduzMov() || !("IntersectionObserver" in window)) return vai();
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(vai, 250); } }, { threshold: .5 });
+  io.observe(box);
+}
+{ const r0 = render; render = function () { r0.apply(this, arguments); const emDg = rota() === "diagnostico" && S.dgRun; const fab = document.getElementById("fab"); if (fab && emDg) fab.hidden = true; if (rota() === "diagnostico" && S.dgRes && !S.dgRun) setTimeout(dVirarCartas, 60); }; }
+
+/* cartão para compartilhar */
+async function dCartaoImg() {
+  const R = S.dgRes, A = R.areas, pf = dPerfil(A), m = mNome();
+  const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+  try { await document.fonts.ready; } catch {}
+  g.fillStyle = "#EEF1F5"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "rgba(20,22,27,.07)"; for (let y = 20; y < H; y += 30) for (let x = 20; x < W; x += 30) { g.beginPath(); g.arc(x, y, 1.6, 0, 7); g.fill(); }
+  const img = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = mImg(m, "orgulhoso"); });
+  if (img) g.drawImage(img, W - 540, H - 170 - 560, 580, 580);
+  g.fillStyle = "#14161B"; g.lineWidth = 6; g.strokeStyle = "#14161B";
+  g.beginPath(); g.arc(98, 110, 30, 0, 7); g.stroke(); g.beginPath(); g.arc(98, 110, 18, 0, 7); g.fill();
+  g.font = '800 64px Archivo, sans-serif'; g.textBaseline = "middle"; g.fillText("gabarita", 148, 112);
+  g.font = '700 40px Kalam, cursive'; g.fillText("Meu perfil no diagnóstico do ENEM", 70, 220);
+  g.font = '120px sans-serif'; const ew = g.measureText(pf.emo).width; g.fillText(pf.emo, 64, 340);
+  const tx = 64 + ew + 22, tw = W - tx - 50; let fs = 84; g.font = `800 ${fs}px Archivo, sans-serif`;
+  while (g.measureText(pf.nome).width > tw && fs > 44) { fs -= 4; g.font = `800 ${fs}px Archivo, sans-serif`; }
+  g.globalCompositeOperation = "multiply"; g.fillStyle = "#FFDD3C"; g.fillRect(tx - 6, 340 + fs * .18, g.measureText(pf.nome).width + 12, fs * .3); g.globalCompositeOperation = "source-over";
+  g.fillStyle = "#14161B"; g.fillText(pf.nome, tx, 340);
+  let y = 500;
+  for (const a of DORDEM) { if (!A[a]) continue; const nv = nivelDe(A[a].nota);
+    g.fillStyle = "#FFFFFF"; g.strokeStyle = "#14161B"; g.lineWidth = 4; rr(g, 64, y - 62, 540, 118, 26); g.fill(); g.stroke();
+    g.font = '64px sans-serif'; g.fillStyle = "#14161B"; g.fillText(nv.emo, 92, y);
+    g.font = '800 40px Archivo, sans-serif'; g.fillText(AREAS[a].curta, 180, y - 18);
+    g.font = '700 32px "Atkinson Next", sans-serif'; g.fillStyle = nv.cor; g.fillText(`${nv.nome} · ${A[a].nota}`, 180, y + 26);
+    y += 146; }
+  g.fillStyle = "#14161B"; g.fillRect(0, H - 170, W, 170);
+  g.fillStyle = "#FFDD3C"; g.font = '700 36px Kalam, cursive'; g.fillText("Descubra o seu nível:", 70, H - 112);
+  g.fillStyle = "#FFFFFF"; g.font = '800 38px Archivo, sans-serif'; g.fillText("ryanlucas8831-design.github.io/plataforma-gabarita", 70, H - 58);
+  return new Promise(res => c.toBlob(res, "image/png"));
+}
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+async function dCompartilhar() {
+  toast("Preparando a imagem...", 0);
+  const b = await dCartaoImg(); if (!b) return toast("Não deu pra gerar a imagem agora.", 0);
+  const f = new File([b], "meu-perfil-gabarita.png", { type: "image/png" });
+  try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: "Meu perfil no Gabarita", text: "Fiz o diagnóstico do ENEM no Gabarita! Descubra o seu: " + LINK_GABARITA }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  const u = URL.createObjectURL(b), a = document.createElement("a"); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+  toast("Imagem salva. É só postar!", 0);
+}
+
+Object.assign(ACT, {
+  dgIni: b => { DG.novo = false; dIniciar(b.dataset.m); },
+  dgNovo: () => { DG.novo = true; render(); window.scrollTo(0, 0); },
+  dgVer: () => { DG.novo = false; render(); },
+  dgAlt: b => { DG.sel = Number(b.dataset.i); try { fx("toque"); } catch {} document.querySelectorAll(".dg-alts .alt").forEach(x => x.setAttribute("aria-pressed", x === b)); const p = document.querySelector(".dg-cdf p"); if (p) p.textContent = "Agora: quanta certeza você tem?"; document.querySelectorAll(".dg-cdfb button").forEach(x => x.disabled = false); const cdf = document.querySelector(".dg-cdf"); if (cdf && !reduzMov()) { cdf.classList.remove("pisca"); void cdf.offsetWidth; cdf.classList.add("pisca"); } },
+  dgCdf: b => { const k = b.dataset.k; if (k !== "f" && DG.sel == null) return; dResponder(k); },
+  dgAbre: b => { const id = b.dataset.id; DG.aberto = DG.aberto === id ? null : id; const y = b.getBoundingClientRect().top; render(); const nb = document.querySelector(`[data-act="dgAbre"][data-id="${id}"]`); if (nb) window.scrollBy(0, nb.getBoundingClientRect().top - y); },
+  dgShare: () => dCompartilhar(),
+  dgVirar: () => { const box = document.querySelector(".dg-cartas"); if (box && !box.classList.contains("viradas")) { DG.virou = true; box.classList.add("viradas"); try { fx("bloco"); } catch {} } },
+});
 
 try { if (S.crono && S.crono.inicio !== segunda(hoje())) { planVirada(); arquivarSemana(); if (S.plan) planSemana(); else gerarSemana(); save(); } } catch (e) { console.error(e); reportarErro(e, "virada"); }
 try { conquistasCheck(); } catch (e) { console.error(e); }
