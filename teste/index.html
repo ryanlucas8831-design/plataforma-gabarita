@@ -1502,6 +1502,44 @@ body.ts-cheia .tsala .ts-voz{flex:none}
 .pdx-f{max-width:100%}
 .pdx .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
 .pdx-c{text-align:left;min-width:0}
+/* Hackeando ENEM */
+.hk-imp{max-width:560px}
+.hk-imp p{margin-top:6px}
+.hk-file{margin-top:14px;cursor:pointer}
+.hk-res{margin-bottom:12px}
+.hk-fil{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.hk-fil input{width:100%}
+.hk-seg{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.hk-seg button{white-space:nowrap;flex:none}
+.hk-area{margin-bottom:12px;padding-bottom:6px}
+.hk-cap{border-top:1px solid var(--line);padding:2px 0 8px}
+.hk-h{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:10px 0 6px;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.hk-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.hk-t b{font-size:14.5px;line-height:1.3}
+.hk-tag{display:inline-flex;align-items:center;font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--pri,#2148C0);background:color-mix(in srgb,var(--pri,#2148C0) 10%,transparent);border-radius:6px;padding:5px 6px;flex:none}
+.hk-s{flex:none;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 8px;background:var(--line);color:var(--ink2,#444)}
+.hk-s3{background:#FFE7D6;color:#9A3A00}
+.hk-s1{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.hk-sr{background:#E6F0FF;color:#18379A}
+.hk-pr{flex:none;font-size:13px;color:var(--mute);min-width:42px;text-align:right}
+.hk-bar{display:block;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.hk-bar i{display:block;height:100%;background:var(--green,#16a34a)}
+.hk-aulas{list-style:none;margin:8px 0 0;padding:0}
+.hk-a{display:grid;grid-template-columns:22px 26px 1fr;align-items:start;gap:6px;width:100%;background:none;border:0;border-radius:8px;padding:7px 4px;text-align:left;font:inherit;font-size:14px;line-height:1.35;color:inherit;cursor:pointer}
+.hk-a:hover{background:color-mix(in srgb,var(--line) 60%,transparent)}
+.hk-ck{width:20px;height:20px;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;margin-top:-1px}
+.hk-ck .i{width:14px;height:14px}
+.hk-a.on .hk-ck{background:var(--green,#16a34a);border-color:var(--green,#16a34a);color:#fff}
+.hk-a.on span:last-child{color:var(--mute)}
+.hk-n{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;text-align:right;padding-right:2px}
+.hk-bl{list-style:none;margin:6px 0 0;padding:0;font-size:13.5px;line-height:1.35}
+.hk-bl li{display:grid;grid-template-columns:24px 1fr;gap:4px;padding:2px 0}
+.hk-op{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.hk-op:first-of-type{border-top:0}
+.hk-op input{margin-top:4px;flex:none}
+.hk-op>span{display:flex;flex-direction:column;gap:2px}
+.hk-pl .btn{flex:none}
+@media (max-width:420px){.hk-s{display:none}.hk-cap.open .hk-s{display:inline-flex}}
 
 .loginc{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .loginc>div{flex:1 1 260px}.loginc p{margin-top:4px;color:var(--ink2)}
@@ -8369,6 +8407,336 @@ VIEWS.padroes = vPadroes; ROTAS.push(["padroes"]);
 { const iP = NAV.findIndex(x => x[0] === "professores"); if (!NAV.some(x => x[0] === "padroes")) NAV.splice(iP >= 0 ? iP + 1 : NAV.length, 0, ["padroes", "Padrões do ENEM", "target"]); }
 ACT.padF = b => { U.padG = b.dataset.g; render(); };
 ACT.padQ = b => { const m = b.dataset.m; U.qtab = "resolver"; U.qf = { area: areaDe(m), mat: m, ass: b.dataset.a, fonte: "", st: "todas" }; U.qi = b.dataset.id; U.qdone = false; U.qsel = null; U.qcdf = null; U.chat = null; if (location.hash !== "#questoes") location.hash = "questoes"; else render(); };
+
+/* ================= HACKEANDO ENEM: lista de aulas na conta do aluno + cronograma ================= */
+/* A lista do curso (pago) nunca vai nos arquivos do site: o aluno importa o arquivo e ela fica
+   no aparelho dele e no documento data/users/{uid}/hackeando, que só ele lê. */
+const HK_KEY = "gabarita-hk";
+let HK = null, HK_REF = null;
+const hkValido = d => d && typeof d === "object" && Array.isArray(d.caps) && d.caps.length > 10 && d.caps.every(c => c && typeof c.tag === "string" && Array.isArray(c.aulas));
+try { const x = JSON.parse(localStorage.getItem(HK_KEY) || "null"); if (hkValido(x)) HK = x; } catch {}
+const hkV = () => (S.hkv && typeof S.hkv === "object" ? S.hkv : (S.hkv = {}));
+const hkVista = (tag, n) => (hkV()[tag] || []).includes(n);
+function hkMarcar(tag, nums, on) {
+  const v = hkV(), s = new Set(v[tag] || []);
+  for (const n of nums) on ? s.add(n) : s.delete(n);
+  if (s.size) v[tag] = [...s].sort((a, b) => a - b); else delete v[tag];
+  if (S.plan && S.plan.hk && on) S.plan.fila = S.plan.fila.filter(x => !x.hk || x.hk.tag !== tag || x.hk.nums.some(n => !hkVista(tag, n)));
+}
+const hkCap = tag => HK && HK.caps.find(c => c.tag === tag);
+const HK_AREA = { "Matemática": "MT", "Física": "CN", "Química": "CN", "Biologia": "CN", "História": "CH", "Geografia": "CH", "Filosofia": "CH", "Sociologia": "CH", "Humanas": "CH", "Português": "LC", "Literatura": "LC", "Redação": "RED" };
+const HK_CKID = { "História": "historia", "Geografia": "geografia", "Filosofia": "filosofia", "Sociologia": "sociologia", "Português": "portugues", "Literatura": "literatura" };
+const HK_FORA = p => p === "o" || p === "m";
+function hkNav() { if (HK && !NAV.some(x => x[0] === "hackeando")) { const i = NAV.findIndex(x => x[0] === "plano"); NAV.splice(i >= 0 ? i + 1 : NAV.length, 0, ["hackeando", "Hackeando ENEM", "play"]); } }
+hkNav();
+function hkGuardar(d, nuvem) {
+  HK = d; try { localStorage.setItem(HK_KEY, JSON.stringify(d)); } catch {}
+  hkNav();
+  if (nuvem && HK_REF) HK_REF.set({ json: JSON.stringify(d), upd: Date.now() }).catch(() => {});
+}
+async function hkLigar() {
+  try {
+    if (!window.claude || !claude.use) return;
+    const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+    const id = db && user && await user.id(); if (!id) return;
+    const r = db.doc("data/users/" + id + "/hackeando"); HK_REF = r;
+    const s = await r.get();
+    if (s.exists) { const d = JSON.parse(s.data().json || "null"); if (hkValido(d) && (!HK || (d.t || 0) > (HK.t || 0))) { hkGuardar(d, false); render(); } }
+    else if (HK) hkGuardar(HK, true);
+  } catch {}
+}
+hkLigar(); window.addEventListener("gbauth", () => setTimeout(hkLigar, 300));
+
+/* ---------- página com todas as aulas ---------- */
+const HK_ORD = ["Matemática", "Biologia", "Física", "Química", "História", "Geografia", "Sociologia", "Filosofia", "Humanas", "Linguagens", "Redação", "Conteúdos Adicionais", "Mentorias"];
+function hkSelo(c) {
+  return c.p === 3 ? `<span class="hk-s hk-s3">🔥 Cai muito</span>` : c.p === "o" ? `<span class="hk-s">Opcional</span>` : c.p === "r" ? `<span class="hk-s hk-sr">Resolução de prova</span>` : c.p === "m" ? `<span class="hk-s">Mentoria</span>` : c.p === 1 ? `<span class="hk-s hk-s1">Cai pouco</span>` : "";
+}
+function hkImportCard() {
+  return `<section class="card hk-imp"><h2>Hackeando ENEM</h2>
+    <p>Aqui ficam todas as aulas do curso do Pedro Assaad, na ordem do curso, ligadas ao seu cronograma.</p>
+    <p class="small mute">A lista é do curso pago, então ela não fica no site: você importa o arquivo <b>hackeando.json</b> e ela fica só na sua conta.</p>
+    <label class="btn hk-file">${I("plus")} Importar a lista<input type="file" accept=".json,application/json" data-hkimp hidden></label>
+    ${U.hkErr ? `<p class="err" style="margin-top:10px">${esc(U.hkErr)}</p>` : ""}</section>`;
+}
+function vHackeando() {
+  if (!HK) return `<div class="top"><div><h1>Hackeando ENEM</h1></div></div>${hkImportCard()}`;
+  const v = hkV(), q = sem(U.hkQ || ""), ar = U.hkA || "";
+  const areas = HK_ORD.filter(a => HK.caps.some(c => c.area === a));
+  let tot = 0, vis = 0; for (const c of HK.caps) if (!HK_FORA(c.p)) { tot += c.aulas.length; vis += (v[c.tag] || []).length; }
+  const caps = HK.caps.filter(c => (!ar || c.area === ar) && (!q || sem(c.cap + " " + c.tag).includes(q) || c.aulas.some(a => sem(a[1]).includes(q))));
+  const capHTML = c => {
+    const feitas = (v[c.tag] || []).length, n = c.aulas.length, aberto = U.hkOpen === c.tag || (q && caps.length <= 6);
+    const lista = aberto ? `<ol class="hk-aulas">${c.aulas.filter(a => !q || sem(c.cap + " " + c.tag).includes(q) || sem(a[1]).includes(q)).map(a => `<li><button class="hk-a ${hkVista(c.tag, a[0]) ? "on" : ""}" data-act="hkAula" data-t="${esc(c.tag)}" data-n="${a[0]}" aria-pressed="${hkVista(c.tag, a[0])}"><span class="hk-ck">${hkVista(c.tag, a[0]) ? I("check") : ""}</span><span class="hk-n">${a[0]}</span><span>${esc(a[1])}</span></button></li>`).join("")}</ol>
+      <div class="row" style="gap:6px;margin-top:8px"><button class="btn ghost sm" data-act="hkCopiar" data-t="${esc(c.tag)}">Copiar ${esc(c.tag)}</button><button class="btn ghost sm" data-act="hkTodas" data-t="${esc(c.tag)}">${feitas === n ? "Desmarcar todas" : "Marcar todas como vistas"}</button>${c.ass ? `<button class="btn ghost sm" data-act="treinarAss" data-m="${esc(c.mat)}" data-a="${esc(c.ass)}">Questões</button>` : ""}</div>` : "";
+    return `<div class="hk-cap ${aberto ? "open" : ""}"><button class="hk-h" data-act="hkAbrir" data-t="${esc(c.tag)}" aria-expanded="${aberto}"><span class="hk-tag">${esc(c.tag)}</span><span class="hk-t"><b>${esc(c.cap)}</b><span class="small mute">${n} ${n > 1 ? "aulas" : "aula"}${c.pdf ? ` · ${c.pdf} PDF de apoio` : ""}</span></span>${hkSelo(c)}<span class="hk-pr num">${feitas}/${n}</span></button>
+      <span class="hk-bar"><i style="width:${pct(feitas, n)}%"></i></span>${lista}</div>`;
+  };
+  const porArea = areas.filter(a => !ar || a === ar).map(a => { const cs = caps.filter(c => c.area === a); if (!cs.length) return ""; const na = cs.reduce((s, c) => s + c.aulas.length, 0);
+    return `<section class="card hk-area"><div class="row between" style="margin-bottom:8px"><h2>${esc(a)}</h2><span class="small mute">${na} aulas</span></div>${cs.map(capHTML).join("")}</section>`; }).join("");
+  return `<div class="top"><div><h1>Hackeando ENEM</h1><p>Todas as aulas do curso, na ordem. No Telegram, pesquise a tag do capítulo (ex.: #B66) pra ir direto nele.</p></div></div>
+  <section class="card hk-res"><div class="row between"><b>${vis} de ${tot} aulas vistas</b><b class="num">${pct(vis, tot)}%</b></div><span class="bar" style="display:block;margin-top:8px"><i style="width:${pct(vis, tot)}%"></i></span>
+    <p class="small mute" style="margin-top:8px">Quando você conclui um bloco do cronograma, as aulas dele são marcadas aqui. As que você marcar aqui saem do cronograma.</p></section>
+  <div class="hk-fil"><input type="text" enterkeyhint="search" placeholder="Buscar aula ou capítulo" value="${esc(U.hkQ || "")}" data-hkq aria-label="Buscar aula ou capítulo">
+    <div class="seg hk-seg"><button data-act="hkArea" data-a="" aria-pressed="${!ar}">Tudo</button>${areas.map(a => `<button data-act="hkArea" data-a="${esc(a)}" aria-pressed="${ar === a}">${esc(a)}</button>`).join("")}</div></div>
+  ${porArea || `<p class="mute" style="padding:20px 0">Nenhuma aula encontrada.</p>`}
+  <p class="small mute" style="margin:14px 0 4px">${esc(HK.fonte || "")}. A lista fica só na sua conta.</p>`;
+}
+VIEWS.hackeando = vHackeando; ROTAS.push(["hackeando"]);
+Object.assign(ACT, {
+  hkAbrir: b => { U.hkOpen = U.hkOpen === b.dataset.t ? "" : b.dataset.t; render(); },
+  hkArea: b => { U.hkA = b.dataset.a; U.hkOpen = ""; render(); },
+  hkAula: b => { const t = b.dataset.t, n = +b.dataset.n; hkMarcar(t, [n], !hkVista(t, n)); save(); render(); },
+  hkTodas: b => { const c = hkCap(b.dataset.t); if (!c) return; const todas = (hkV()[c.tag] || []).length === c.aulas.length; hkMarcar(c.tag, c.aulas.map(a => a[0]), !todas); save(); render(); },
+  hkCopiar: b => { const t = b.dataset.t; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(`${t} copiado. Cole na busca do canal no Telegram.`, 0)).catch(() => toast(`No Telegram, pesquise ${t}`, 0)); },
+});
+document.addEventListener("change", e => {
+  const el = e.target.closest("[data-hkimp]"); if (!el || !el.files || !el.files[0]) return;
+  const f = el.files[0]; U.hkErr = "";
+  if (f.size > 2e6) { U.hkErr = "Esse arquivo é grande demais. Use o hackeando.json que eu te mandei."; render(); return; }
+  f.text().then(t => { const d = JSON.parse(t); if (!hkValido(d)) throw 0; d.t = Date.now(); hkGuardar(d, true); render(); toast(`Lista importada: ${d.caps.reduce((s, c) => s + c.aulas.length, 0)} aulas`, 0); })
+    .catch(() => { U.hkErr = "Não reconheci esse arquivo. Use o hackeando.json que eu te mandei."; render(); });
+});
+let hkQT = null;
+document.addEventListener("input", e => {
+  const el = e.target.closest("[data-hkq]"); if (!el) return;
+  clearTimeout(hkQT); hkQT = setTimeout(() => { U.hkQ = el.value; const pos = el.selectionStart; render(); const n = document.querySelector("[data-hkq]"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch {} } }, 250);
+});
+
+/* ---------- cronograma com as aulas do Hackeando ---------- */
+const hkUsa = c => !!HK && (c.fonte || "hack") === "hack";
+/* tempo das aulas: estimativa pelo tipo de aula, já que o canal não mostra a duração */
+function hkSessoes(c, blocoMax) {
+  const fazer = c.aulas.filter(a => !hkVista(c.tag, a[0]));
+  if (!fazer.length) return [];
+  const treino = a => /treinamento|brainwork|desafio|fixa[cç][aã]o|exerc[ií]cio|simulado|resolu[cç][aã]o|call de|quest[oõ]es/i.test(a[1]);
+  const semQ = c.mat === "Redação" || c.p === "r" || HK_AREA[c.mat] === "CH" && !c.ass;
+  const out = []; let cur = [], m = 0;
+  const alvo = Math.max(20, blocoMax - (semQ ? 0 : 10));
+  for (const a of fazer) { if (cur.length && m + a[2] > alvo) { out.push(cur); cur = []; m = 0; } cur.push(a); m += a[2]; }
+  if (cur.length) out.push(cur);
+  return out.map((ss, i) => {
+    const fim = i === out.length - 1, am = ss.reduce((s, a) => s + a[2], 0), soTreino = ss.every(treino);
+    let qmin = semQ || soTreino ? 0 : fim ? 20 : 15;
+    qmin = Math.min(qmin, Math.max(0, blocoMax - am)); if (qmin < 10) qmin = 0;
+    const nums = ss.map(a => a[0]), faixa = nums.length > 1 ? `aulas ${nums[0]} a ${nums[nums.length - 1]}` : `aula ${nums[0]}`;
+    const passos = [`${c.tag} · ${faixa} (${am} min)`];
+    if (qmin) passos.push(`${Math.round(qmin / 2.5)} questões do assunto (${qmin} min)`);
+    if (fim && c.pdf) passos.push(`Fechou o capítulo: material de apoio`);
+    return { nums, aulas: ss.map(a => [a[0], a[1]]), min: Math.max(15, Math.round((am + qmin) / 5) * 5), passos, fim: fim ? 1 : 0, faixa };
+  });
+}
+function hkItens(c, pw, dm, ckOrd) {
+  const itens = [], area = HK_AREA[c.mat] || "LC", base = (pw[area === "RED" ? "RED" : area] || 1);
+  const pr = c.p === 3 ? 3 : c.p === "r" ? 0 : c.p === 1 ? 1 : 2;
+  let v = c.ass ? dominioDe(c.mat, c.ass) : null; if (v == null && c.niv) v = dominioDe("Matemática", "");
+  if (c.niv && v != null && v >= .8) return { itens, pulado: 1 };
+  const ckId = HK_CKID[c.mat];
+  let ord = c.ordH;
+  if (c.p === "r") ord = 99500 + c.ordH / 1000;
+  else if (ckId) {
+    const sub = (c.subst || []).map(k => ckOrd[k]).filter(x => x != null);
+    if (sub.length) ord = Math.min(...sub);
+    else if (c.depois === "*fim") ord = 99000 + c.ordH / 1000;
+    else if (c.depois && ckOrd[c.depois] != null) ord = ckOrd[c.depois] + .5;
+    else ord = -1 + c.ordH / 100000;
+  }
+  hkSessoes(c, pcfg().blocoMax).forEach((s, i) => itens.push({
+    k: `hk|${c.tag}|${s.nums[0]}-${s.nums[s.nums.length - 1]}`, id: ckId || "hk-" + c.mat, t: `${c.cap} · ${s.faixa}`, m: c.mat, a: area === "RED" ? "LC" : area,
+    ass: c.ass || "", f: c.p === 3 ? 1 : 0, ord: ord + i / 1000, v, pr, min: s.min, area5: area,
+    pri: base * (pr === 3 ? 1.7 : pr === 2 ? 1.2 : pr === 1 ? .8 : .6) * (1.25 - (v == null ? .55 : v)),
+    hk: { tag: c.tag, cap: c.cap, aulas: s.aulas, nums: s.nums, fim: s.fim, passos: s.passos, pdf: c.pdf || 0 } }));
+  return { itens, pulado: 0 };
+}
+async function planGerarHack() {
+  const c = pcfg(), passos = ["Lendo seu diagnóstico e seu domínio em cada assunto", "Calculando o tempo até a prova e dividindo em fases", "Separando as aulas do Hackeando na ordem do curso", "Dando mais tempo pras áreas que pesam no seu curso", "Escolhendo o que entra quando não dá tempo de tudo", "Encaixando tudo nos seus horários", IA ? "Revisão do plano pela IA" : "Finalizando"];
+  U.pgen = { passos, i: 0, err: "" }; render(); window.scrollTo(0, 0);
+  const passo = async i => { U.pgen.i = i; render(); await tick(420); };
+  try {
+    await passo(0);
+    const ck = await ckPromessa(), dm = dominio();
+    await passo(1);
+    const ini = hoje(), F = fasesDe(c.prova, segunda(ini));
+    if (c.prova <= addD(ini, 6)) throw new Error("A data da prova precisa ser pelo menos uma semana depois de hoje.");
+    await passo(2);
+    const pw = pesoCurso(c), subst = new Set(), ckOrd = {};
+    for (const h of HK.caps) if (!HK_FORA(h.p)) for (const k of h.subst || []) subst.add(k);
+    for (const m of ck) m.fases.forEach((f, fi) => f.topicos.forEach((t, ti) => { ckOrd[m.id + "|" + t.t] = fi * 100 + ti; }));
+    const it = []; let dom0 = 0, pulados = 0;
+    HK.caps.forEach((h, i) => { h.ordH = i * 10; });
+    for (const h of HK.caps) { if (HK_FORA(h.p)) continue; const r = hkItens(h, pw, dm, ckOrd); pulados += r.pulado; it.push(...r.itens); }
+    /* Humanas e Linguagens: o curso tem pouco conteúdo próprio, então o Checklist completa com os professores do YouTube */
+    const porT = {};
+    for (const m of ck) {
+      const mat = CK_MAT[m.id] || m.nome;
+      if (["matematica", "fisica", "quimica", "biologia", "redacao"].includes(m.id)) continue;
+      if ((m.id === "ingles" && S.lingua === "Espanhol") || (m.id === "espanhol" && S.lingua !== "Espanhol")) continue;
+      const area = AREA_MAT[mat] || "LC";
+      m.fases.forEach((f, fi) => f.topicos.forEach((t, ti) => {
+        const k = m.id + "|" + t.t; porT[k] = t;
+        if (subst.has(k)) return;
+        if ((ckSt()[k] || 0) >= 3) { dom0++; return; }
+        const ass = ckAssunto(m, t), v = dominioDe(mat, ass);
+        const pr = t.f ? 3 : (m.id === "portugues" || m.id === "ingles" || m.id === "espanhol") && fi <= 2 ? 1 : 2;
+        it.push({ k, id: m.id, t: t.t, m: mat, a: area, area5: area, ass, f: t.f ? 1 : 0, ord: fi * 100 + ti + (pr === 1 ? 50000 : 0), v, pr, pri: (pw[area] || 1) * (pr === 3 ? 1.7 : pr === 2 ? 1.2 : .8) * (1.25 - (v == null ? .55 : v)), min: minutosTopico(mat, t, v) });
+      }));
+    }
+    await passo(3);
+    const semMin = c.jan.reduce((s, js) => s + janMin(js), 0);
+    if (semMin < 60) throw new Error("Coloque pelo menos 1 hora de estudo por semana.");
+    const fixo = c.redSem * 80 + 7 * 10, contSem = Math.max(30, (semMin - fixo) * .82);
+    let cap = contSem * (F.B + F.A * .7);
+    /* técnica de redação entra sempre (ela é a base das redações da semana) */
+    const red = it.filter(x => x.area5 === "RED"); cap -= red.reduce((s, x) => s + x.min, 0);
+    const BASE = { LC: 1.1, CH: 1.2, MT: 1.2, CN: .7 }, wA = {}; let wT = 0;
+    for (const a in BASE) { wA[a] = (pw[a] || 1) * BASE[a]; wT += wA[a]; }
+    await passo(4);
+    /* unidade = capítulo do Hackeando ou tópico do Checklist; entra a unidade inteira, pela prioridade */
+    const unid = {};
+    for (const x of it) { if (x.area5 === "RED") continue; const u = x.hk ? "hk|" + x.hk.tag : x.k; (unid[u] ||= { a: x.area5, pr: x.pr, pri: 0, min: 0, itens: [], ord: x.ord, m: x.m, t: x.hk ? `${x.hk.tag} ${x.hk.cap}` : x.t, n: 0 }); const U0 = unid[u]; U0.min += x.min; U0.pri = Math.max(U0.pri, x.pri); U0.itens.push(x); U0.n += x.hk ? x.hk.nums.length : 1; }
+    const porA = {}; for (const u of Object.values(unid)) (porA[u.a] ||= []).push(u);
+    for (const a in porA) {
+      const vez = {}; porA[a].sort((p, q) => p.ord - q.ord).forEach(u => { const kk = u.m + "|" + u.pr; vez[kk] = (vez[kk] || 0) + 1; u.vez = vez[kk]; });
+      porA[a].sort((p, q) => (q.pr || 0) - (p.pr || 0) || p.vez - q.vez || q.pri - p.pri || p.ord - q.ord);
+    }
+    const dentro = new Set(), budget = {}, usado = {};
+    for (const a in BASE) { budget[a] = Math.max(0, cap) * wA[a] / wT; usado[a] = 0; }
+    for (let rodada = 0; rodada < 4; rodada++) {
+      for (const a in porA) for (const u of porA[a]) { if (dentro.has(u)) continue; if (usado[a] + u.min <= budget[a] || (u.pr === 3 && usado[a] + u.min <= budget[a] * 1.1)) { dentro.add(u); usado[a] += u.min; } }
+      let sobra = 0; const falta = [];
+      for (const a in BASE) { const resto = (porA[a] || []).some(u => !dentro.has(u)); if (!resto) { sobra += budget[a] - usado[a]; budget[a] = usado[a]; } else falta.push(a); }
+      if (sobra <= 1 || !falta.length) break;
+      const wf = falta.reduce((s, a) => s + wA[a], 0); for (const a of falta) budget[a] += sobra * wA[a] / wf;
+    }
+    const fora = Object.values(unid).filter(u => !dentro.has(u)).sort((p, q) => (p.a + p.m).localeCompare(q.a + q.m) || p.ord - q.ord);
+    const lista = red.concat([...dentro].flatMap(u => u.itens));
+    /* intercala as matérias: cada uma anda no ritmo do volume que ainda tem, sem repetir matéria seguida */
+    const intercalar = L => {
+      const filaM = {}; for (const x of L.slice().sort((p, q) => p.ord - q.ord)) (filaM[x.m] ||= []).push(x);
+      const out = [], cred = {}; let ult = "";
+      while (Object.values(filaM).some(q => q.length)) {
+        let best = null, bv = -Infinity, tot = 0;
+        for (const mt in filaM) { const q = filaM[mt]; if (!q.length) continue; const w = q.reduce((s, y) => s + y.min, 0) * (q[0].area5 === "RED" ? 1.6 : 1); cred[mt] = (cred[mt] || 0) + w; tot += w; }
+        for (const mt in filaM) { if (!filaM[mt].length) continue; const sc = cred[mt] - (mt === ult ? tot * .5 : 0); if (sc > bv) { bv = sc; best = mt; } }
+        cred[best] -= tot; out.push(filaM[best].shift()); ult = best;
+      }
+      return out;
+    };
+    const filaOut = intercalar(lista.filter(x => x.pr !== 0)).concat(intercalar(lista.filter(x => x.pr === 0)));
+    const total = lista.reduce((s, x) => s + x.min, 0);
+    const aulasPlano = lista.reduce((s, x) => s + (x.hk ? x.hk.nums.length : 0), 0), aulasFora = fora.reduce((s, u) => s + (u.itens[0].hk ? u.n : 0), 0);
+    const P = { v: 1, hk: 1, criado: hoje(), cfg: JSON.parse(JSON.stringify(c)), fases: F, fila: filaOut.map(({ pri, ord, v, pr, area5, ...r }) => r), extra: fora.map(u => ({ k: u.itens[0].k, t: u.t + (u.itens[0].hk ? ` (${u.n} ${u.n > 1 ? "aulas" : "aula"})` : ""), m: u.m })), feitos: {}, aprofundar: [], ia: null,
+      stats: { n: Object.keys(unid).length + red.length, dom0, horas: Math.round(total / 60), semH: Math.round(semMin / 60 * 10) / 10, cobertura: pct(dentro.size, Object.keys(unid).length), comprimidos: 0, extra: fora.length, aulas: aulasPlano, aulasFora, pulados,
+        area: Object.fromEntries(Object.keys(BASE).map(a => [a, Math.round((usado[a] || 0) / 60)])), redH: Math.round(red.reduce((s, x) => s + x.min, 0) / 60) } };
+    const todosCk = []; for (const m of ck) { const mat = CK_MAT[m.id] || m.nome; if ((m.id === "ingles" && S.lingua === "Espanhol") || (m.id === "espanhol" && S.lingua !== "Espanhol")) continue; m.fases.forEach(f => f.topicos.forEach(t => { if (t.f) { const ass = ckAssunto(m, t); todosCk.push({ k: m.id + "|" + t.t, t: t.t, m: mat, a: AREA_MAT[mat] || "LC", ass, id: m.id, v: dominioDe(mat, ass), w: pw[AREA_MAT[mat] || "LC"] || 1 }); } })); }
+    P.aprofundar = todosCk.sort((p, q) => q.w - p.w || (p.v ?? .5) - (q.v ?? .5)).slice(0, 40).map(({ v, w, ...r }) => r);
+    await passo(5);
+    if (S.crono) { const feitos = S.crono.semana.flatMap(d => d.blocos).filter(b => b.feito && !b.plan).length; if (feitos) arquivarSemana(); }
+    await passo(6);
+    if (IA) {
+      try {
+        const resumo = { hoje: hoje(), prova: c.prova, semanas: F.W, horas_por_semana: P.stats.semH, curso: (PCURSOS.find(k => k.id === c.curso) || {}).t || "personalizado", pesos: pw,
+          fonte: "aulas do curso Hackeando ENEM (Pedro Assaad) na ordem do curso; Humanas e Linguagens completadas com o Checklist e professores do YouTube",
+          horas_por_area: P.stats.area, aulas_no_plano: aulasPlano, aulas_fora: aulasFora, capitulos_fora: fora.slice(0, 15).map(u => u.m + ": " + u.t), redacoes_por_semana: c.redSem,
+          primeiros: filaOut.slice(0, 12).map(x => x.m + ": " + x.t) };
+        const r = await IA.json(`${PERSONA}
+Você é um coordenador pedagógico experiente em ENEM. Analise este plano de estudos gerado automaticamente para um aluno e escreva orientações curtas, concretas e honestas, em português do Brasil, falando direto com o aluno (você).
+Dados do plano: ${JSON.stringify(resumo)}
+Regras: não invente números que não estão nos dados; se a carga horária for pouca para cobrir o conteúdo, diga isso com clareza e sugira o que fazer; nada de frases genéricas de motivação.
+Responda só com JSON: {"estrategia":"2 a 3 frases sobre a lógica do plano para este aluno","base":"1 frase sobre o que fazer na fase Base","aprofundamento":"1 frase","reta":"1 frase","alertas":["até 3 riscos ou ajustes concretos"],"habitos":["até 3 hábitos práticos para cumprir o plano"]}`, { modelTier: "complex", cache: false });
+        const s = v => typeof v === "string" ? v.slice(0, 400) : "", arr = v => Array.isArray(v) ? v.filter(x => typeof x === "string").slice(0, 3).map(x => x.slice(0, 220)) : [];
+        if (r && s(r.estrategia)) P.ia = { estrategia: s(r.estrategia), base: s(r.base), apr: s(r.aprofundamento), reta: s(r.reta), alertas: arr(r.alertas), habitos: arr(r.habitos) };
+      } catch (e) { P.iaErr = 1; }
+    }
+    S.plan = P; S.pcfg = c;
+    if (S.meta && c.curso !== "igual" && c.curso !== "custom") S.meta = { ...(S.meta || {}), id: c.curso };
+    planSemana(); save();
+    U.pgen = null; U.pcfgOpen = false; render(); window.scrollTo(0, 0);
+    toast("Seu cronograma está pronto", 0);
+  } catch (e) {
+    U.pgen = { ...(U.pgen || {}), err: e && e.message && !/fetch|json/i.test(e.message) ? e.message : "Não consegui montar o plano agora. Tenta de novo em instantes." }; render();
+  }
+}
+{
+  const g0 = planGerar;
+  planGerar = function () { return hkUsa(pcfg()) ? planGerarHack() : g0.apply(this, arguments); };
+  const p0 = passosDe;
+  passosDe = function (x, min) { return x && x.hk ? (min < x.min ? [x.hk.passos[0] + " · parte"] : x.hk.passos) : p0.apply(this, arguments); };
+  /* aulas marcadas na página do curso saem da fila antes de montar a semana */
+  const s0 = planSemana;
+  planSemana = function () {
+    const P = S.plan;
+    if (P && P.hk) P.fila = P.fila.filter(x => !x.hk || x.hk.nums.some(n => !hkVista(x.hk.tag, n)));
+    return s0.apply(this, arguments);
+  };
+  const w0 = planWizard;
+  planWizard = function () {
+    const h = w0.apply(this, arguments); if (!HK || U.pgen) return h;
+    const c = pcfg(), f = c.fonte || "hack";
+    const sec = `<section class="card hk-fonte" style="margin-bottom:14px"><h2 style="margin-bottom:6px">Aulas do cronograma</h2>
+      <label class="hk-op"><input type="radio" name="hkf" value="hack" data-hkf ${f === "hack" ? "checked" : ""}><span><b>Hackeando ENEM</b><span class="small mute">As aulas do curso na ordem dele. Em Humanas e Linguagens, onde o curso tem pouca aula, entram os professores do YouTube.</span></span></label>
+      <label class="hk-op"><input type="radio" name="hkf" value="yt" data-hkf ${f === "yt" ? "checked" : ""}><span><b>Só professores do YouTube</b><span class="small mute">O cronograma segue o Checklist do ENEM com a aula de cada assunto.</span></span></label></section>`;
+    const i = h.indexOf(`<section class="card" style="margin-bottom:14px"><h2 style="margin-bottom:4px">2.`);
+    return i >= 0 ? h.slice(0, i) + sec + h.slice(i) : h;
+  };
+  const v0 = planView;
+  planView = function () {
+    const h = v0.apply(this, arguments), P = S.plan; if (!P || !P.hk || !HK) return h;
+    let vistas = 0, noPlano = 0; const ks = new Set();
+    for (const x of P.fila) if (x.hk) ks.add(x.hk.tag);
+    for (const k in P.feitos) if (k.startsWith("hk|")) ks.add(k.split("|")[1]);
+    for (const t of ks) { const c = hkCap(t); if (c) { noPlano += c.aulas.length; vistas += (hkV()[t] || []).length; } }
+    const st = P.stats, ar = st.area || {};
+    const h2 = h.replace(/<span class="num">\d+\/\d+<\/span><span>conteúdos estudados<\/span>/, `<span class="num">${vistas}/${noPlano}</span><span>aulas vistas</span>`);
+    const card = `<section class="card hk-pl" style="margin-bottom:14px"><div class="row between"><b>Hackeando ENEM no plano</b><a class="btn ghost sm" href="#hackeando">Ver aulas</a></div>
+      <p class="small" style="margin-top:6px">${st.aulas} aulas do curso no cronograma${st.aulasFora ? ` · <b>${st.aulasFora} ficaram de fora</b> por falta de tempo (as que menos caem)` : ""}${st.pulados ? ` · ${st.pulados} ${st.pulados > 1 ? "capítulos" : "capítulo"} de nivelamento pulados pelo seu diagnóstico` : ""}.</p>
+      <p class="small mute" style="margin-top:4px">Horas de conteúdo novo: Humanas ${ar.CH || 0}h · Linguagens ${ar.LC || 0}h · Matemática ${ar.MT || 0}h · Natureza ${ar.CN || 0}h · técnica de redação ${st.redH || 0}h, fora as redações da semana.</p></section>`;
+    const i = h2.indexOf(`<section class="card" style="margin-bottom:14px"><div class="row between"><b>`);
+    return i >= 0 ? h2.slice(0, i) + card + h2.slice(i) : h2 + card;
+  };
+  const b0 = planBloco;
+  planBloco = function (b, di, bi) {
+    if (b.tipo === "rev" && String(b.qk || "").startsWith("hk|")) {
+      const tag = String(b.qk).split("|")[1];
+      return `<div style="display:grid;grid-template-columns:54px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)">
+    <div class="num small" style="color:var(--mute);line-height:1.3">${esc(b.ini || "")}<br>${esc(b.fim || "")}</div>
+    <div style="border-left:4px solid var(--teal);padding-left:10px">
+      <div class="row between" style="flex-wrap:nowrap;gap:8px"><span><b>${esc(b.mat)}</b> <span class="small mute">· ${b.min} min · ${esc(b.k || "")}</span><br><span style="font-size:14.5px">Revisão: ${esc(b.assunto)}</span></span>
+      <button class="btn ${b.feito ? "" : "ghost"} sm" data-act="bloco" data-d="${di}" data-b="${bi}" aria-pressed="${b.feito}" style="white-space:nowrap">${b.feito ? "✅ Feito" : "Concluir"}</button></div>
+      <p class="small mute" style="margin-top:4px">Reler suas anotações do capítulo (5 min) → questões do assunto (10 min)</p>
+      <div class="row" style="margin-top:6px;gap:6px"><span class="hk-tag">${esc(tag)}</span>${b.ass ? `<button class="btn ghost sm" data-act="treinarAss" data-m="${esc(b.mat)}" data-a="${esc(b.ass)}">Questões</button>` : ""}</div></div></div>`;
+    }
+    const x = b.item; if (!x || !x.hk) return b0.apply(this, arguments);
+    const cor = (AREAS[b.area] || {}).cor || "var(--blue)", hk = x.hk;
+    return `<div style="display:grid;grid-template-columns:54px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)">
+    <div class="num small" style="color:var(--mute);line-height:1.3">${esc(b.ini || "")}<br>${esc(b.fim || "")}</div>
+    <div style="border-left:4px solid ${cor};padding-left:10px">
+      <div class="row between" style="flex-wrap:nowrap;gap:8px"><span><b>${esc(b.mat)}</b> <span class="small mute">· ${b.min} min · ${esc(b.k || "")}</span><br><span style="font-size:14.5px">${esc(hk.cap)}</span></span>
+      <button class="btn ${b.feito ? "" : "ghost"} sm" data-act="bloco" data-d="${di}" data-b="${bi}" aria-pressed="${b.feito}" style="white-space:nowrap">${b.feito ? "✅ Feito" : "Concluir"}</button></div>
+      <ol class="hk-bl">${hk.aulas.map(a => `<li><span class="hk-n">${a[0]}</span>${esc(a[1])}</li>`).join("")}</ol>
+      ${b.passos && b.passos.length > 1 ? `<p class="small mute" style="margin-top:4px">Depois: ${b.passos.slice(1).map(esc).join(" → ")}</p>` : ""}
+      <div class="row" style="margin-top:6px;gap:6px"><span class="hk-tag">${esc(hk.tag)}</span><button class="btn ghost sm" data-act="hkCopiar" data-t="${esc(hk.tag)}">Copiar tag</button>${b.ass ? `<button class="btn ghost sm" data-act="treinarAss" data-m="${esc(b.mat)}" data-a="${esc(b.ass)}">Questões</button>` : ""}</div></div></div>`;
+  };
+  const a0 = ACT.bloco;
+  ACT.bloco = b => {
+    const blk = S.crono && S.crono.semana[+b.dataset.d] && S.crono.semana[+b.dataset.d].blocos[+b.dataset.b];
+    const hk = blk && blk.item && blk.item.hk, era = blk && blk.feito;
+    a0(b);
+    if (blk && String(blk.qk || "").startsWith("hk|")) { delete ckSt()[blk.qk]; delete ckSt()[String(blk.qk).replace(/#\d+$/, "")]; }
+    if (!hk || !S.plan || blk.parcial) return;
+    if (blk.feito && !era) {
+      hkMarcar(hk.tag, hk.nums, true);
+      /* revisão (1, 7 e 30 dias) só quando o capítulo fecha, com o nome do capítulo */
+      const f = S.plan.feitos[blk.qk];
+      if (f) { if (hk.fim) { f.t = hk.cap; f.k = blk.qk; } else delete S.plan.feitos[blk.qk]; }
+      save(); render();
+    } else if (!blk.feito && era) { hkMarcar(hk.tag, hk.nums, false); save(); render(); }
+  };
+}
+document.addEventListener("change", e => {
+  const el = e.target.closest("[data-hkf]"); if (!el) return;
+  pcfg().fonte = el.value === "yt" ? "yt" : "hack"; save(); render();
+});
 
 try { if (S.crono && S.crono.inicio !== segunda(hoje())) { planVirada(); arquivarSemana(); if (S.plan) planSemana(); else gerarSemana(); save(); } } catch (e) { console.error(e); reportarErro(e, "virada"); }
 try { conquistasCheck(); } catch (e) { console.error(e); }
