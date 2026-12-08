@@ -1597,6 +1597,19 @@ body.ts-cheia .tsala .ts-voz{flex:none}
 .hk-pcic>div.on{border-color:var(--blue)}
 .hk-pcic b{font-size:13px}
 .hk-md{text-align:left}.hk-md .hk-mseg{flex-wrap:nowrap}
+.cq-step{display:flex;align-items:center;gap:14px}
+.cq-step b{min-width:76px;text-align:center;font-size:22px}
+.cq-pm{width:48px;height:48px;border-radius:50%;border:1.5px solid #CDD2DB;background:#fff;font:800 24px/1 var(--body);color:var(--tinta,#14161B);cursor:pointer}
+.cq-pm:disabled{opacity:.35}
+.cq-rap{margin-top:2px}
+.cq-dia{grid-template-columns:44px 1fr;align-items:center}
+.cq-dia .cq-step b{font-size:18px;min-width:64px}
+.cq-dia .cq-pm{width:40px;height:40px;font-size:20px}
+.gbO-f input[type=time]{max-width:180px}
+.hk-nota{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+.hk-nota b{font-size:30px;min-width:56px;color:var(--blue)}
+.hk-nota input[type=range]{width:100%;accent-color:var(--blue)}
+.hk-md .hk-notas{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:8px}
 
 .loginc{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .loginc>div{flex:1 1 260px}.loginc p{margin-top:4px;color:var(--ink2)}
@@ -6343,8 +6356,10 @@ function planSemana(manter) {
         if (cabe < 20) break;
         if (fase !== "reta" && P.fila.length) {
           let j = ultK ? P.fila.findIndex(y => y.k === ultK && parteDe(y) <= cabe) : -1;
+          if (j < 0 && typeof planEscolher === "function") j = planEscolher(P, i, ultM, cabe, parteDe);
+          if (j === -2) j = -1; else {
           if (j < 0) j = P.fila.findIndex((y, n) => n < 6 && y.m !== ultM && parteDe(y) <= cabe);
-          if (j < 0) j = P.fila.findIndex((y, n) => n < 10 && parteDe(y) <= cabe);
+          if (j < 0) j = P.fila.findIndex((y, n) => n < 10 && parteDe(y) <= cabe); }
           if (j >= 0) {
             const x = P.fila[j];
             if (x.min <= c.blocoMax) { P.fila.splice(j, 1); pôr(w, { tipo: "est", plan: 1, area: x.a, mat: x.m, assunto: x.t, ass: x.ass, qk: x.k, min: x.min, k: x.parte ? `Parte ${x.parte} (final)` : x.rapido ? "Leitura rápida" : x.f ? "🔥 cai muito" : "Conteúdo novo", passos: passosDe(x, x.min), item: { ...x } }); ultM = x.m; ultK = ""; }
@@ -8535,13 +8550,22 @@ function vAssaad() {
   <p class="small mute" style="margin:14px 0 4px">Aulas gratuitas do canal do Pedro Assaad no Telegram. A Gabarita só organiza a lista; as aulas ficam no canal. O que você conclui no cronograma vira "estudei" aqui, e o que você marca como estudei sai do cronograma.</p>`;
 }
 VIEWS.assaad = vAssaad; ROTAS.push(["assaad"]);
+function hkNotaUI() {
+  const v = U.hkNt && U.hkNt.nota, el = document.querySelector("[data-hknv]"), r = document.querySelector("[data-hknr]");
+  if (el) el.textContent = v == null ? "–" : String(v).replace(".", ",");
+  if (r && v != null) r.value = v;
+  document.querySelectorAll(".hk-notas [data-act=hkMNota]").forEach(x => x.setAttribute("aria-pressed", v != null && +x.dataset.v === v));
+}
+document.addEventListener("input", e => { const r = e.target.closest("[data-hknr]"); if (r && U.hkNt) { U.hkNt.nota = Math.round(+r.value * 10) / 10; hkNotaUI(); } });
 function hkNotaModal(tag, n) {
   const c = hkCap(tag), a = c && c.aulas.find(x => x[0] === n); if (!a) return;
   const nt = hkN()[tag + "|" + n] || {}, e = hkEst(tag, n);
   U.hkNt = { tag, n, nota: typeof nt.n === "number" ? nt.n : null, e };
   modal(`<div class="hk-md"><span class="small mute">${esc(c.mat)} · ${esc(tag)} · aula ${n}</span><h2 style="margin:4px 0 12px">${esc(a[1])}</h2>
     <p class="hk-ml">Situação</p><div class="seg hk-mseg">${HK_EST.map((x, i) => `<button data-act="hkMEst" data-e="${i}" aria-pressed="${e === i}">${x[0]}</button>`).join("")}</div>
-    <p class="hk-ml">Sua nota pra essa aula <span class="small mute">(o quanto você entendeu, de 0 a 10)</span></p><div class="hk-notas">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(x => `<button data-act="hkMNota" data-v="${x}" aria-pressed="${U.hkNt.nota === x}">${x}</button>`).join("")}</div>
+    <p class="hk-ml">Sua nota pra essa aula <span class="small mute">(o quanto você entendeu, de 0 a 10)</span></p>
+    <div class="hk-nota"><b class="num" data-hknv>${U.hkNt.nota == null ? "–" : String(U.hkNt.nota).replace(".", ",")}</b><input type="range" min="0" max="10" step="0.1" value="${U.hkNt.nota ?? 7}" data-hknr aria-label="Nota de 0 a 10"><button class="btn ghost sm" data-act="hkMNota" data-v="">Sem nota</button></div>
+    <div class="hk-notas">${[5, 6, 7, 8, 9, 10].map(x => `<button data-act="hkMNota" data-v="${x}">${x}</button>`).join("")}</div>
     <p class="hk-ml">Anotações</p><textarea class="hk-mtx" data-hkmt rows="5" maxlength="1500" placeholder="O que você aprendeu, fórmulas, dúvidas pra tirar...">${esc(nt.t || "")}</textarea>
     <div class="row" style="justify-content:flex-end;margin-top:14px;gap:8px"><button class="btn ghost" data-act="fecharModal">Cancelar</button><button class="btn" data-act="hkMSalvar">Salvar</button></div></div>`);
 }
@@ -8552,7 +8576,7 @@ Object.assign(ACT, {
   hkEst: b => { const t = b.dataset.t, n = +b.dataset.n, e = (hkEst(t, n) + 1) % 3; hkSetVou(t, n, e === 1); hkMarcar(t, [n], e === 2); save(); render(); },
   hkNota: b => hkNotaModal(b.dataset.t, +b.dataset.n),
   hkMEst: b => { if (!U.hkNt) return; U.hkNt.e = +b.dataset.e; document.querySelectorAll("[data-act=hkMEst]").forEach(x => x.setAttribute("aria-pressed", x === b)); },
-  hkMNota: b => { if (!U.hkNt) return; const v = +b.dataset.v; U.hkNt.nota = U.hkNt.nota === v ? null : v; document.querySelectorAll("[data-act=hkMNota]").forEach(x => x.setAttribute("aria-pressed", +x.dataset.v === U.hkNt.nota)); },
+  hkMNota: b => { if (!U.hkNt) return; const v = b.dataset.v === "" ? null : +b.dataset.v; U.hkNt.nota = v; hkNotaUI(); },
   hkMSalvar: () => { const x = U.hkNt; if (!x) return; const t = (document.querySelector("[data-hkmt]") || {}).value || "", k = x.tag + "|" + x.n, N = hkN();
     if (x.nota == null && !t.trim()) delete N[k]; else N[k] = { ...(x.nota != null ? { n: x.nota } : {}), ...(t.trim() ? { t: t.trim().slice(0, 1500) } : {}), d: hoje() };
     hkSetVou(x.tag, x.n, x.e === 1); hkMarcar(x.tag, [x.n], x.e === 2); U.hkNt = null; save(); $("#modal").classList.remove("on"); toast("Salvo", 0); render(); },
@@ -8568,17 +8592,20 @@ document.addEventListener("input", e => {
 });
 
 /* ---------- perguntas pra montar o cronograma (no estilo do começo do app) ---------- */
-const CQ_PASSOS = ["foco", "dias", "horario", "pausa", "metodo", "dific", "redacao", "rotina", "diag", "fim"];
+const CQ_PASSOS = ["foco", "dias", "horario", "pausa", "metodo", "materias", "dific", "redacao", "rotina", "diag", "fim"];
+const CQ_MATS = [[1, "Uma matéria por dia", "Foco total: segunda Biologia, terça Química... É o que o Assaad recomenda"], [2, "Duas matérias por dia", "Uma maior e uma menor, se revezando"], [0, "Várias misturadas", "Um pouco de cada matéria todo dia"]];
+const cqDur = m => m < 60 ? m + " min" : Math.floor(m / 60) + "h" + (m % 60 ? "30" : "");
 const CQ_FOCO = [["eq", "Equilibrado pelo meu curso", "A Gabarita divide o tempo pelos pesos do curso que você quer"], ["CH", "Humanas", "História, Geografia, Filosofia e Sociologia"], ["LC", "Linguagens e Redação", "Interpretação, gramática, literatura e redação"], ["MT", "Matemática", "Do básico às questões que mais caem"], ["CN", "Natureza", "Biologia, Física e Química"]];
 const CQ_METODO = [["aula", "Assistindo aula e anotando", "Gosto de entender a teoria com calma antes de treinar"], ["questoes", "Fazendo muitas questões", "Aprendo errando e corrigindo"], ["resumo", "Fazendo resumo e revisando", "Preciso escrever pra fixar"], ["misto", "Misturando tudo", "Um pouco de cada, sem regra fixa"]];
 const CQ_PAUSA = [[25, "25 min", "Curtinho, com pausas frequentes"], [50, "50 min", "Um bloco de aula com questões"], [90, "1h30", "Rendo melhor em blocos longos"]];
-const CQ_EXP = { foco: "pensativo", dias: "normal", horario: "normal", pausa: "pensativo", metodo: "feliz", dific: "alerta", redacao: "normal", rotina: "pensativo", diag: "alerta", fim: "orgulhoso" };
+const CQ_EXP = { materias: "pensativo", foco: "pensativo", dias: "normal", horario: "normal", pausa: "pensativo", metodo: "feliz", dific: "alerta", redacao: "normal", rotina: "pensativo", diag: "alerta", fim: "orgulhoso" };
 const CQ_FALA = {
   foco: { bia: "Primeira coisa: qual é o seu foco neste ano? Pode escolher até duas áreas.", rafa: "Bora montar teu plano. Qual é o foco do ano? Até duas áreas.", marta: "Antes de tudo, defina o foco do ano. Escolha até duas áreas." },
-  dias: { bia: "Agora o tempo. Quanto você consegue estudar por dia, e em quais dias?", rafa: "Quanto tempo tu tem por dia? E em quais dias?", marta: "Seja realista: quanto tempo por dia e em quais dias você estuda?" },
-  horario: { bia: "Em que horário você rende mais?", rafa: "Que hora do dia tua cabeça funciona melhor?", marta: "Em que horário o seu rendimento é melhor?" },
+  dias: { bia: "Agora o tempo. Quanto tempo exato você consegue estudar por dia, e em quais dias?", rafa: "Quanto tempo tu tem por dia? E em quais dias?", marta: "Seja realista: quanto tempo por dia e em quais dias você estuda?" },
+  horario: { bia: "Que horas você começa a estudar?", rafa: "Que horas tu começa a estudar?", marta: "A que horas você começa os estudos?" },
   pausa: { bia: "Quanto tempo você aguenta focado antes de precisar de uma pausa?", rafa: "Quanto tempo tu aguenta focado sem pausa?", marta: "Quanto tempo você mantém a concentração sem pausa?" },
   metodo: { bia: "E como você aprende melhor? Não tem jeito certo, tem o seu jeito.", rafa: "Como tu aprende melhor? Sem resposta certa.", marta: "Como você aprende melhor? Responda com sinceridade." },
+  materias: { bia: "Você prefere estudar uma matéria por dia, com foco total, ou misturar?", rafa: "Tu curte uma matéria por dia, focadão, ou prefere misturar?", marta: "Uma matéria por dia, com profundidade, ou várias? Escolha com consciência." },
   dific: { bia: "Quais matérias você sente mais dificuldade? Elas ganham mais tempo.", rafa: "Onde tu trava mais? Essas ganham mais tempo.", marta: "Onde estão as suas dificuldades? Elas recebem mais tempo." },
   redacao: { bia: "Quantas redações por semana você quer fazer? E simulado, quer?", rafa: "Quantas redações por semana? E simulado, bora?", marta: "Quantas redações por semana? E simulados?" },
   rotina: { bia: "Me conta da sua rotina: escola, trabalho, o que te atrapalha. Eu levo tudo em conta.", rafa: "Fala da tua rotina: o que tu faz, o que te atrapalha. Eu encaixo.", marta: "Descreva a sua rotina e o que atrapalha os seus estudos. Vou considerar tudo." },
@@ -8592,11 +8619,20 @@ function cqDados() {
   const c = pcfg(), o = S.onb || {}, x = c.cq || {};
   const dias = Array.isArray(x.dias) ? x.dias : Array.isArray(o.dias) ? o.dias : [0, 1, 2, 3, 4];
   return { foco: Array.isArray(x.foco) && x.foco.length ? x.foco.slice() : ["eq"], min: x.min || o.min || 120, dias: dias.slice(), porDia: { ...(x.porDia || {}) }, difer: !!x.difer,
-    ini: x.ini || o.ini || "19:00", pausa: x.pausa || 50, metodo: x.metodo || "", dific: Array.isArray(x.dific) ? x.dific.slice() : Array.isArray(o.dific) ? o.dific.slice() : [],
+    ini: x.ini || o.ini || "19:00", pausa: x.pausa || 50, metodo: x.metodo || "", porMat: x.porMat ?? 1, dific: Array.isArray(x.dific) ? x.dific.slice() : Array.isArray(o.dific) ? o.dific.slice() : [],
     red: c.redSem ?? 2, sim: c.simul !== false, rotina: x.rotina || "" };
 }
 const cqMinDia = (d, i) => d.difer && d.porDia[i] != null ? d.porDia[i] : d.min;
 const cqSemana = d => d.dias.reduce((s, i) => s + cqMinDia(d, i), 0);
+/* horário exato: começa na hora escolhida; dia longo ganha 1h de almoço no meio; nada passa das 23h30 */
+function cqJanelas(ini, min) {
+  min = Math.max(30, Math.round(min / 30) * 30); let a = hm(ini);
+  const pausa = min > 300 ? 60 : 0, tot = min + pausa, lim = 23 * 60 + 30;
+  if (a + tot > lim) a = Math.max(5 * 60, lim - tot);
+  if (!pausa) return [{ i: mh(a), f: mh(Math.min(lim, a + min)) }];
+  const m1 = Math.ceil(min / 2 / 30) * 30;
+  return [{ i: mh(a), f: mh(a + m1) }, { i: mh(a + m1 + 60), f: mh(Math.min(lim, a + m1 + 60 + (min - m1))) }];
+}
 function cqValido() {
   const d = CQ.d, p = CQ_PASSOS[CQ.passo];
   if (p === "foco") return d.foco.length > 0;
@@ -8610,15 +8646,21 @@ function cqResp() {
   if (p === "foco") return `<div class="gbO-lista">${CQ_FOCO.map(([v, t, s]) => `<button type="button" class="gbO-op ${d.foco.includes(v) ? "sel" : ""}" data-cq="foco" data-v="${v}" aria-pressed="${d.foco.includes(v)}"><b>${esc(t)}</b><small>${esc(s)}</small></button>`).join("")}</div>
     <p class="gbO-nota">${d.foco.includes("eq") ? "As áreas ganham tempo pelo peso do seu curso." : `Foco em <b>${d.foco.map(a => (CQ_FOCO.find(f => f[0] === a) || [])[1]).join(" + ")}</b>. As outras áreas continuam no plano, com menos tempo.`}</p>`;
   if (p === "dias") {
-    return `<p class="gbO-rot">Por dia</p><div class="gbO-chips">${TEMPOS.map(([v, t]) => `<button type="button" class="gbO-chip ${d.min === v ? "sel" : ""}" data-cq="set" data-k="min" data-v="${v}">${t}</button>`).join("")}</div>
+    const passo = (dia, v) => `<div class="cq-step"><button type="button" class="cq-pm" data-cq="mais" data-i="${dia}" data-v="-30" aria-label="Menos meia hora" ${v <= 30 ? "disabled" : ""}>−</button><b class="num">${cqDur(v)}</b><button type="button" class="cq-pm" data-cq="mais" data-i="${dia}" data-v="30" aria-label="Mais meia hora" ${v >= 720 ? "disabled" : ""}>+</button></div>`;
+    return `<p class="gbO-rot">Tempo por dia</p>${passo(-1, d.min)}<div class="gbO-chips cq-rap">${[60, 120, 180, 240, 360, 480].map(v => `<button type="button" class="gbO-chip ${d.min === v ? "sel" : ""}" data-cq="set" data-k="min" data-v="${v}">${cqDur(v)}</button>`).join("")}</div>
       <p class="gbO-rot">Em quais dias</p><div class="gbO-chips gbO-dias">${DSEM.map((t, i) => `<button type="button" class="gbO-chip ${d.dias.includes(i) ? "sel" : ""}" data-cq="dia" data-i="${i}" aria-pressed="${d.dias.includes(i)}">${t}</button>`).join("")}</div>
       <button type="button" class="cq-lnk" data-cq="difer">${d.difer ? "Todos os dias com o mesmo tempo" : "Alguns dias têm tempo diferente"}</button>
-      ${d.difer ? `<div class="cq-dias">${d.dias.slice().sort((a, b) => a - b).map(i => `<div class="cq-dia"><b>${DSEM[i]}</b><div class="gbO-chips">${TEMPOS.map(([v, t]) => `<button type="button" class="gbO-chip ${cqMinDia(d, i) === v ? "sel" : ""}" data-cq="pd" data-i="${i}" data-v="${v}">${t}</button>`).join("")}</div></div>`).join("")}</div>` : ""}
+      ${d.difer ? `<div class="cq-dias">${d.dias.slice().sort((a, b) => a - b).map(i => `<div class="cq-dia"><b>${DSEM[i]}</b>${passo(i, cqMinDia(d, i))}</div>`).join("")}</div>` : ""}
       <p class="gbO-nota">${d.dias.length ? `Dá <b>${fmtHoras(cqSemana(d))} por semana</b>.` : "Escolha pelo menos um dia."}</p>`;
   }
-  if (p === "horario") return `<div class="gbO-lista">${PERIODOS.map(([v, t]) => op("ini", v, t, v === "08:00" ? "Começo às 8h" : v === "14:00" ? "Começo às 14h" : "Começo às 19h", d.ini === v)).join("")}</div>`;
+  if (p === "horario") { const maxMin = Math.max(...d.dias.map(i => cqMinDia(d, i)), 0), jan = cqJanelas(d.ini, maxMin);
+    return `<div class="gbO-chips">${PERIODOS.map(([v, t]) => `<button type="button" class="gbO-chip ${d.ini === v ? "sel" : ""}" data-cq="set" data-k="ini" data-v="${v}">${t} · ${v.slice(0, 2)}h</button>`).join("")}</div>
+      <label class="gbO-f"><span>Hora exata</span><input type="time" data-cqh step="1800" value="${esc(d.ini)}"></label>
+      <p class="gbO-nota">No seu dia mais longo: ${jan.map(j => `<b>${j.i} às ${j.f}</b>`).join(" e ")}${jan.length > 1 ? ", com pausa pro almoço no meio" : ""}.</p>`; }
   if (p === "pausa") return `<div class="gbO-lista">${CQ_PAUSA.map(([v, t, s]) => op("pausa", v, t, s, d.pausa === v)).join("")}</div>`;
   if (p === "metodo") return `<div class="gbO-lista">${CQ_METODO.map(([v, t, s]) => op("metodo", v, t, s, d.metodo === v)).join("")}</div>`;
+  if (p === "materias") return `<div class="gbO-lista">${CQ_MATS.map(([v, t, s]) => op("porMat", v, t, s, d.porMat === v)).join("")}</div>
+      <p class="gbO-nota">${d.porMat === 1 ? "As matérias se revezam pelos dias conforme o peso e o quanto falta de cada uma. A <b>revisão espaçada</b> continua todo dia, pra você não esquecer o resto." : d.porMat === 2 ? "Duas matérias por dia, se revezando. A revisão espaçada continua todo dia." : "Todo dia tem um pouco de cada matéria."}</p>`;
   if (p === "dific") return `<div class="gbO-chips">${DIFIC.map(t => `<button type="button" class="gbO-chip ${d.dific.includes(t) ? "sel" : ""}" data-cq="dific" data-t="${esc(t)}" aria-pressed="${d.dific.includes(t)}">${esc(t)}</button>`).join("")}</div>
       <p class="gbO-nota">${d.dific.length ? `${d.dific.length} marcada${d.dific.length > 1 ? "s" : ""}.` : "Se não sentir dificuldade em nenhuma, pode seguir."}</p>`;
   if (p === "redacao") return `<p class="gbO-rot">Redações por semana</p><div class="gbO-chips">${[0, 1, 2, 3].map(n => `<button type="button" class="gbO-chip ${d.red === n ? "sel" : ""}" data-cq="set" data-k="red" data-v="${n}">${n}</button>`).join("")}</div>
@@ -8634,8 +8676,8 @@ function cqResp() {
     const c = pcfg(), mt = (PCURSOS.find(k => k.id === c.curso) || {}).t || "Seu curso";
     return `<dl class="gbO-ficha">
       <div><dt>Foco</dt><dd>${d.foco.includes("eq") ? "Equilibrado pelo curso" : d.foco.map(a => esc((CQ_FOCO.find(f => f[0] === a) || [])[1])).join(" + ")}<small>${esc(mt)}</small></dd></div>
-      <div><dt>Tempo</dt><dd>${fmtHoras(cqSemana(d))} por semana<small>${d.dias.slice().sort((a, b) => a - b).map(i => DSEM[i]).join(", ")} · ${esc((PERIODOS.find(x => x[0] === d.ini) || [])[1] || "")}</small></dd></div>
-      <div><dt>Jeito</dt><dd>${esc((CQ_METODO.find(x => x[0] === d.metodo) || [])[1] || "")}<small>blocos de ${d.pausa === 90 ? "1h" : d.pausa === 25 ? "30 min" : "50 min"}</small></dd></div>
+      <div><dt>Tempo</dt><dd>${fmtHoras(cqSemana(d))} por semana<small>${d.dias.slice().sort((a, b) => a - b).map(i => DSEM[i] + " " + cqDur(cqMinDia(d, i))).join(", ")} · a partir das ${esc(d.ini)}</small></dd></div>
+      <div><dt>Jeito</dt><dd>${esc((CQ_METODO.find(x => x[0] === d.metodo) || [])[1] || "")}<small>${esc((CQ_MATS.find(x => x[0] === d.porMat) || [])[1] || "")} · blocos de ${d.pausa === 90 ? "1h" : d.pausa === 25 ? "30 min" : "50 min"}</small></dd></div>
       <div><dt>Prova</dt><dd>${dataLonga(c.prova)}<small>${d.red} ${d.red === 1 ? "redação" : "redações"} por semana${d.sim ? " · com simulados" : ""}</small></dd></div>
     </dl>`;
   }
@@ -8673,10 +8715,9 @@ function cqAbrir() { CQ.d = cqDados(); CQ.passo = 0; cqMostrar(); }
 function cqFechar() { clearInterval(CQ.t); CQ.d = null; gbEFechar(); U.pcfgOpen = false; }
 function cqSalvar() {
   const d = CQ.d, c = pcfg();
-  const ini = hm(d.ini);
-  c.jan = [0, 1, 2, 3, 4, 5, 6].map(i => { if (!d.dias.includes(i)) return []; const fim = Math.min(23 * 60 + 30, ini + Math.max(30, Math.round(cqMinDia(d, i) / 30) * 30)); return [{ i: mh(Math.min(ini, fim - 30)), f: mh(fim) }]; });
+  c.jan = [0, 1, 2, 3, 4, 5, 6].map(i => d.dias.includes(i) ? cqJanelas(d.ini, cqMinDia(d, i)) : []);
   c.blocoMax = d.pausa === 25 ? 30 : d.pausa === 90 ? 60 : 50; c.redSem = d.red; c.simul = d.sim;
-  c.cq = { foco: d.foco.slice(), min: d.min, dias: d.dias.slice(), porDia: { ...d.porDia }, difer: d.difer, ini: d.ini, pausa: d.pausa, metodo: d.metodo, dific: d.dific.slice(), rotina: d.rotina.trim().slice(0, 600), t: Date.now() };
+  c.cq = { porMat: d.porMat, foco: d.foco.slice(), min: d.min, dias: d.dias.slice(), porDia: { ...d.porDia }, difer: d.difer, ini: d.ini, pausa: d.pausa, metodo: d.metodo, dific: d.dific.slice(), rotina: d.rotina.trim().slice(0, 600), t: Date.now() };
   save();
 }
 document.addEventListener("click", ev => {
@@ -8688,14 +8729,16 @@ document.addEventListener("click", ev => {
   if (a === "dia") { const i = +b.dataset.i; d.dias = d.dias.includes(i) ? d.dias.filter(x => x !== i) : d.dias.concat(i); toque(); cqAtualizar(); return; }
   if (a === "difer") { d.difer = !d.difer; toque(); cqAtualizar(); return; }
   if (a === "pd") { d.porDia[+b.dataset.i] = +b.dataset.v; toque(); cqAtualizar(); return; }
+  if (a === "mais") { const i = +b.dataset.i, dv = +b.dataset.v; if (i < 0) d.min = Math.min(720, Math.max(30, d.min + dv)); else d.porDia[i] = Math.min(720, Math.max(30, cqMinDia(d, i) + dv)); toque(); cqAtualizar(); return; }
   if (a === "dific") { const t = b.dataset.t; d.dific = d.dific.includes(t) ? d.dific.filter(x => x !== t) : d.dific.concat(t); toque(); cqAtualizar(); return; }
   if (a === "set") { const k = b.dataset.k; let v = b.dataset.v;
     if (k === "diagIr") { cqSalvar(); if (v) { cqFechar(); location.hash = "diagnostico"; toast("Depois do diagnóstico, volte no Cronograma pra montar o plano", 0); } else { CQ.passo++; cqMostrar(1); } return; }
-    if (k === "min" || k === "pausa" || k === "red") v = +v; if (k === "sim") v = v === "1";
+    if (k === "min" || k === "pausa" || k === "red" || k === "porMat") v = +v; if (k === "sim") v = v === "1";
     d[k] = v; toque(); cqAtualizar(); return; }
   if (a === "montar") { cqSalvar(); cqFechar(); if (location.hash !== "#plano") location.hash = "plano"; setTimeout(() => planGerar(), 450); }
 });
 document.addEventListener("input", e => { const el = e.target.closest("#gbE [data-cqt]"); if (el && CQ.d) CQ.d.rotina = el.value; });
+document.addEventListener("change", e => { const el = e.target.closest("#gbE [data-cqh]"); if (el && CQ.d && /^\d\d:\d\d$/.test(el.value)) { const [h, m] = el.value.split(":").map(Number); CQ.d.ini = mh(Math.min(23 * 60, Math.max(5 * 60, h * 60 + (m >= 15 && m < 45 ? 30 : m >= 45 ? 60 : 0)))); cqAtualizar(); } });
 ACT.cqAbrir = () => cqAbrir();
 
 /* ---------- montagem do plano ---------- */
@@ -8861,6 +8904,49 @@ Responda só com JSON: {"estrategia":"2 a 3 frases sobre a lógica do plano para
     U.pgen = { ...(U.pgen || {}), err: e && e.message && !/fetch|json/i.test(e.message) ? e.message : "Não consegui montar o plano agora. Tenta de novo em instantes." }; render();
   }
 }
+/* ---------- uma (ou duas) matérias por dia ---------- */
+const HK_GRUPO = { "Matemática": "Matemática", "Biologia": "Biologia", "Física": "Física", "Química": "Química", "História": "História", "Humanas": "História", "Geografia": "Geografia", "Filosofia": "Filosofia e Sociologia", "Sociologia": "Filosofia e Sociologia" };
+const hkGrupo = m => HK_GRUPO[m] || "Linguagens";
+let HK_DIA = null;
+/* cada matéria ganha dias pelo tanto de conteúdo que ainda falta nela (olhando o ciclo atual da fila);
+   o saldo de cada matéria passa de uma semana pra outra, então nenhuma fica esquecida */
+function hkDiasDaSemana(P) {
+  const c = P.cfg, n = (c.cq && c.cq.porMat) ?? 0; if (!n) return null;
+  const ini = segunda(hoje());
+  const peso = {}; let tot = 0;
+  for (const x of P.fila.slice(0, 90)) { const g = hkGrupo(x.m); peso[g] = (peso[g] || 0) + x.min; tot += x.min; }
+  if (!tot) return null;
+  const base = P.diaSem && P.diaSem.ini === ini ? P.diaSem.cred : (P.diaCred || {});
+  const cred = { ...base }; const out = []; let ontem = [];
+  for (let i = 0; i < 7; i++) {
+    const data = addD(ini, i);
+    if (!c.jan[i] || !c.jan[i].length || data > c.prova) { out.push(null); continue; }
+    const hojeG = [];
+    for (const g in peso) cred[g] = (cred[g] || 0) + peso[g] / tot * n;
+    for (let k = 0; k < n; k++) {
+      const cand = Object.keys(peso).filter(g => !hojeG.includes(g)), sem = cand.filter(g => !ontem.includes(g));
+      const lista = sem.length ? sem : cand; if (!lista.length) break;
+      const g = lista.sort((a, b) => cred[b] - cred[a])[0]; hojeG.push(g); cred[g] -= 1;
+    }
+    out.push(hojeG); ontem = hojeG;
+  }
+  if (!(P.diaSem && P.diaSem.ini === ini)) P.diaSem = { ini, cred: base };
+  P.diaCred = cred;
+  return out;
+}
+/* chamado pela montagem da semana: escolhe o próximo bloco só das matérias do dia */
+function planEscolher(P, i, ultM, cabe, parteDe) {
+  if (!HK_DIA || !HK_DIA[i] || !HK_DIA[i].length) return -1;
+  const gs = HK_DIA[i], ultG = ultM ? hkGrupo(ultM) : "";
+  /* só o próximo item de cada matéria pode entrar, pra nunca pular aula da ordem */
+  const prim = new Set(), vistos = new Set();
+  P.fila.forEach((y, k) => { if (!vistos.has(y.m)) { vistos.add(y.m); prim.add(k); } });
+  const ok = (y, k, outro) => prim.has(k) && gs.includes(hkGrupo(y.m)) && (!outro || gs.length < 2 || hkGrupo(y.m) !== ultG) && parteDe(y) <= cabe;
+  let j = P.fila.findIndex((y, k) => ok(y, k, true)); if (j < 0) j = P.fila.findIndex((y, k) => ok(y, k, false));
+  if (j >= 0) return j;
+  /* a matéria do dia não tem mais nada que caiba: se ainda tem coisa dela na fila, fecha a janela; senão, segue com o resto */
+  return P.fila.some(y => gs.includes(hkGrupo(y.m))) ? -2 : -1;
+}
 const HK_TIPO = { teo: "Aula teórica", pra: "Aula prática", exe: "Exercícios" };
 FASE_NOME.base = "Teoria"; FASE_NOME.apr = "Prática"; FASE_NOME.reta = "Reta final";
 {
@@ -8877,6 +8963,7 @@ FASE_NOME.base = "Teoria"; FASE_NOME.apr = "Prática"; FASE_NOME.reta = "Reta fi
   planSemana = function () {
     const P = S.plan;
     if (P && P.hk) P.fila = P.fila.filter(x => !x.hk || !x.hk.nums.length || x.hk.nums.some(n => !hkVista(x.hk.tag, n)));
+    HK_DIA = P && P.hk ? hkDiasDaSemana(P) : null;
     return s0.apply(this, arguments);
   };
   planWizard = function () {
