@@ -1539,7 +1539,7 @@ body.ts-cheia .tsala .ts-voz{flex:none}
 .hk-op input{margin-top:4px;flex:none}
 .hk-op>span{display:flex;flex-direction:column;gap:2px}
 .hk-pl .btn{flex:none}
-@media (max-width:420px){.hk-s{display:none}.hk-cap.open .hk-s{display:inline-flex}}
+.hk-sl{display:flex;margin-top:3px}
 .cq-lnk{justify-self:start;background:none;border:0;padding:4px 0;font:700 14px var(--body);color:var(--azul,#2148C0);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cq-dias{display:grid;gap:10px}
 .cq-dia{display:grid;gap:6px}
@@ -1557,6 +1557,46 @@ body.ts-cheia .tsala .ts-voz{flex:none}
 .hk-yt img,.hk-ytp{width:96px;aspect-ratio:16/9;border-radius:8px;object-fit:cover;background:var(--soft,#eef1f5);display:grid;place-items:center}
 .hk-yt b{display:block;font-size:13.5px;line-height:1.3}
 .hk-yt.on{opacity:.7}
+.hk-cics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.hk-cic{display:grid;gap:4px;text-align:left;background:var(--card,#fff);border:1.5px solid var(--line2,#d5d9e0);border-radius:14px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer}
+.hk-cic b{font-size:14px}
+.hk-cic .num{font-size:12.5px;color:var(--mute)}
+.hk-cic.on{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
+.hk-cdesc{margin:2px 0 12px}
+@media (max-width:640px){.hk-cics{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px 8px;padding:2px 16px}.hk-cic{flex:0 0 132px}}
+.hk-row{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;border-radius:10px}
+.hk-st{width:26px;height:26px;margin:7px 4px 0;border-radius:50%;border:2px solid var(--line2,#c9ced8);background:#fff;display:grid;place-items:center;cursor:pointer;padding:0;color:#fff}
+.hk-st .i{width:15px;height:15px}
+.hk-row.e1 .hk-st{border-color:#E8A400;background:conic-gradient(#F5B400 0 50%,#fff 0)}
+.hk-row.e2 .hk-st{border-color:var(--green,#16a34a);background:var(--green,#16a34a)}
+.hk-tx{display:grid;grid-template-columns:26px minmax(0,1fr);gap:6px;background:none;border:0;padding:7px 4px;text-align:left;font:inherit;font-size:14px;line-height:1.35;color:inherit;cursor:pointer;border-radius:8px}
+.hk-tx:hover{background:color-mix(in srgb,var(--line) 55%,transparent)}
+.hk-row.e2 .hk-tt{color:var(--mute)}
+.hk-tt{display:grid;gap:4px}
+.hk-meta{display:flex;flex-wrap:wrap;gap:4px}
+.hk-pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--line);color:var(--ink2,#444)}
+.hk-pill.vou{background:#FFF3CC;color:#7A5200}
+.hk-pill.ok{background:#DCF5E5;color:#11663A}
+.hk-pill.cr{background:#E6EDFF;color:#18379A}
+.hk-pill.nt{background:#F1E8FF;color:#5B2BA6}
+.hk-pill.an{background:#EEF1F5;color:#3A3F4A}
+.hk-an{font-size:13px;color:var(--ink2,#555);font-style:italic}
+.hk-row:not(.e0) .hk-pill:first-child{display:inline-flex}
+.hk-row.e0 .hk-meta .hk-pill:first-child{display:none}
+.hk-md h2{font-size:19px;line-height:1.3}
+.hk-ml{font-weight:800;font-size:13.5px;margin:12px 0 6px}
+.hk-mseg button{flex:1}
+.hk-notas{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.hk-notas button{min-height:40px;border-radius:10px;border:1.5px solid var(--line2,#d5d9e0);background:#fff;font:700 14px var(--body);color:var(--ink);padding:0;cursor:pointer}
+.hk-notas button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+@media (max-width:420px){.hk-notas{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.hk-mtx{width:100%;min-height:110px;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font:500 15.5px/1.45 var(--body);background:#fff;color:var(--ink);resize:vertical}
+.hk-blb{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px;width:100%;background:none;border:0;padding:3px 0;text-align:left;font:inherit;font-size:13.5px;line-height:1.35;color:inherit;cursor:pointer}
+.hk-pcic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.hk-pcic>div{display:grid;gap:4px;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
+.hk-pcic>div.on{border-color:var(--blue)}
+.hk-pcic b{font-size:13px}
+.hk-md{text-align:left}.hk-md .hk-mseg{flex-wrap:nowrap}
 
 .loginc{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .loginc>div{flex:1 1 260px}.loginc p{margin-top:4px;color:var(--ink2)}
@@ -8440,6 +8480,7 @@ function hkMarcar(tag, nums, on) {
   const v = hkV(), s = new Set(v[tag] || []);
   for (const n of nums) on ? s.add(n) : s.delete(n);
   if (s.size) v[tag] = [...s].sort((a, b) => a - b); else delete v[tag];
+  if (on && S.hkp && S.hkp[tag]) { S.hkp[tag] = S.hkp[tag].filter(n => !nums.includes(n)); if (!S.hkp[tag].length) delete S.hkp[tag]; }
   if (S.plan && S.plan.hk && on) S.plan.fila = S.plan.fila.filter(x => !x.hk || x.hk.tag !== tag || !x.hk.nums.length || x.hk.nums.some(n => !hkVista(tag, n)));
 }
 const hkCap = tag => HK && HK.caps.find(c => c.tag === tag);
@@ -8449,41 +8490,74 @@ const HK_FORA = p => p === "o" || p === "m";
 const HK_TREINO = /treinamento|brainwork|desafio|fixa[cç][aã]o|exerc[ií]cio|simulado|resolu[cç][aã]o|call de|quest[oõ]es|consolida[cç][aã]o|dominando/i;
 { const i = NAV.findIndex(x => x[0] === "plano"); if (!NAV.some(x => x[0] === "assaad")) NAV.splice(i >= 0 ? i + 1 : NAV.length, 0, ["assaad", "Aulas do Assaad", "play"]); }
 
-/* ---------- página com todas as aulas ---------- */
+/* ---------- página com todas as aulas, por ciclo ---------- */
 const HK_ORD = ["Matemática", "Biologia", "Física", "Química", "História", "Geografia", "Sociologia", "Filosofia", "Humanas", "Linguagens", "Redação", "Conteúdos Adicionais", "Mentorias"];
+const HK_CIC = [[1, "Base", "Os fundamentos de cada matéria"], [2, "Intermediário", "O conteúdo que mais cai, com mais profundidade"], [3, "Avançado", "Os temas mais difíceis e as questões complexas"], [4, "Resoluções", "Provas do ENEM resolvidas e revisões"], [5, "Mentorias", "Como estudar, foco e motivação"]];
+const hkP = () => (S.hkp && typeof S.hkp === "object" ? S.hkp : (S.hkp = {}));
+const hkN = () => (S.hkn && typeof S.hkn === "object" ? S.hkn : (S.hkn = {}));
+const hkVou = (tag, n) => (hkP()[tag] || []).includes(n);
+function hkSetVou(tag, n, on) { const p = hkP(), s = new Set(p[tag] || []); on ? s.add(n) : s.delete(n); if (s.size) p[tag] = [...s].sort((a, b) => a - b); else delete p[tag]; }
+const hkEst = (tag, n) => hkVista(tag, n) ? 2 : hkVou(tag, n) ? 1 : 0;
+const HK_EST = [["Não estudei", ""], ["Vou estudar", "vou"], ["Estudei", "ok"]];
+function hkNoCrono() { const s = new Set(); if (S.crono) for (const d of S.crono.semana) for (const b of d.blocos) if (!b.feito && b.item && b.item.hk) for (const n of b.item.hk.nums) s.add(b.item.hk.tag + "|" + n); return s; }
+function hkMediaCap(c) { const N = hkN(); const v = c.aulas.map(a => (N[c.tag + "|" + a[0]] || {}).n).filter(x => typeof x === "number"); return v.length ? Math.round(v.reduce((s, x) => s + x, 0) / v.length * 10) / 10 : null; }
 function hkSelo(c) {
-  return c.p === 3 ? `<span class="hk-s hk-s3">🔥 Cai muito</span>` : c.p === "o" ? `<span class="hk-s">Opcional</span>` : c.p === "r" ? `<span class="hk-s hk-sr">Resolução de prova</span>` : c.p === "m" ? `<span class="hk-s">Mentoria</span>` : c.p === 1 ? `<span class="hk-s hk-s1">Cai pouco</span>` : "";
+  return c.p === 3 ? `<span class="hk-s hk-s3">🔥 Cai muito</span>` : c.p === "o" ? `<span class="hk-s">Opcional</span>` : c.p === 1 ? `<span class="hk-s hk-s1">Cai pouco</span>` : "";
+}
+function hkAulaHTML(c, a, noCr) {
+  const e = hkEst(c.tag, a[0]), nt = hkN()[c.tag + "|" + a[0]], cr = noCr.has(c.tag + "|" + a[0]);
+  return `<li class="hk-row e${e}"><button class="hk-st" data-act="hkEst" data-t="${esc(c.tag)}" data-n="${a[0]}" aria-label="${esc(a[1])}: ${HK_EST[e][0]}. Toque pra mudar">${e === 2 ? I("check") : e === 1 ? "" : ""}</button>
+    <button class="hk-tx" data-act="hkNota" data-t="${esc(c.tag)}" data-n="${a[0]}"><span class="hk-n">${a[0]}</span><span class="hk-tt">${esc(a[1])}<span class="hk-meta"><span class="hk-pill ${HK_EST[e][1]}">${HK_EST[e][0]}</span>${cr ? `<span class="hk-pill cr">No cronograma desta semana</span>` : ""}${nt && typeof nt.n === "number" ? `<span class="hk-pill nt">Nota ${String(nt.n).replace(".", ",")}</span>` : ""}${nt && nt.t ? `<span class="hk-pill an">✎ Anotação</span>` : ""}</span>${nt && nt.t ? `<span class="hk-an">${esc(nt.t.length > 120 ? nt.t.slice(0, 120) + "…" : nt.t)}</span>` : ""}</span></button></li>`;
 }
 function vAssaad() {
-  const head = `<div class="top"><div><h1>Aulas do Assaad</h1><p>As aulas gratuitas que o Pedro Assaad publica no canal do Telegram, na ordem dele. Pra achar um capítulo no canal, pesquise a tag (ex.: #B66).</p></div></div>`;
+  const head = `<div class="top"><div><h1>Aulas do Assaad</h1><p>As aulas gratuitas do canal do Pedro Assaad no Telegram, organizadas por ciclo. Pra achar um capítulo no canal, pesquise a tag (ex.: #B66).</p></div></div>`;
   if (!HK) { hkCarregar().then(render).catch(() => { U.hkErr = 1; render(); }); return head + (U.hkErr ? `<p class="err">Não consegui carregar a lista agora.</p><button class="btn" onclick="location.reload()">Tentar de novo</button>` : `<p class="small mute"><span class="spin"></span> Carregando as aulas...</p>`); }
-  const v = hkV(), q = sem(U.hkQ || ""), ar = U.hkA || "";
-  const areas = HK_ORD.filter(a => HK.caps.some(c => c.area === a));
-  let tot = 0, vis = 0; for (const c of HK.caps) if (!HK_FORA(c.p)) { tot += c.aulas.length; vis += (v[c.tag] || []).length; }
-  const caps = HK.caps.filter(c => (!ar || c.area === ar) && (!q || sem(c.cap + " " + c.tag).includes(q) || c.aulas.some(a => sem(a[1]).includes(q))));
+  const v = hkV(), q = sem(U.hkQ || ""), ar = U.hkA || "", ci = U.hkC || 1, noCr = hkNoCrono();
+  const prog = HK_CIC.map(([k, t]) => { let n = 0, f = 0; for (const c of HK.caps) if (c.ciclo === k) { n += c.aulas.length; f += (v[c.tag] || []).length; } return { k, t, n, f }; });
+  const daCic = HK.caps.filter(c => q ? true : c.ciclo === ci);
+  const areas = HK_ORD.filter(a => daCic.some(c => c.area === a));
+  const caps = daCic.filter(c => (!ar || c.area === ar) && (!q || sem(c.cap + " " + c.tag).includes(q) || c.aulas.some(a => sem(a[1]).includes(q))));
   const capHTML = c => {
-    const feitas = (v[c.tag] || []).length, n = c.aulas.length, aberto = U.hkOpen === c.tag || (q && caps.length <= 6);
-    const lista = aberto ? `<ol class="hk-aulas">${c.aulas.filter(a => !q || sem(c.cap + " " + c.tag).includes(q) || sem(a[1]).includes(q)).map(a => `<li><button class="hk-a ${hkVista(c.tag, a[0]) ? "on" : ""}" data-act="hkAula" data-t="${esc(c.tag)}" data-n="${a[0]}" aria-pressed="${hkVista(c.tag, a[0])}"><span class="hk-ck">${hkVista(c.tag, a[0]) ? I("check") : ""}</span><span class="hk-n">${a[0]}</span><span>${esc(a[1])}</span></button></li>`).join("")}</ol>
-      <div class="row" style="gap:6px;margin-top:8px"><button class="btn ghost sm" data-act="hkCopiar" data-t="${esc(c.tag)}">Copiar ${esc(c.tag)}</button><button class="btn ghost sm" data-act="hkTodas" data-t="${esc(c.tag)}">${feitas === n ? "Desmarcar todas" : "Já estudei todas"}</button>${c.ass ? `<button class="btn ghost sm" data-act="treinarAss" data-m="${esc(c.mat)}" data-a="${esc(c.ass)}">Questões</button>` : ""}</div>` : "";
-    return `<div class="hk-cap ${aberto ? "open" : ""}"><button class="hk-h" data-act="hkAbrir" data-t="${esc(c.tag)}" aria-expanded="${aberto}"><span class="hk-tag">${esc(c.tag)}</span><span class="hk-t"><b>${esc(c.cap)}</b><span class="small mute">${n} ${n > 1 ? "aulas" : "aula"}${c.pdf ? ` · ${c.pdf} PDF de apoio` : ""}</span></span>${hkSelo(c)}<span class="hk-pr num">${feitas}/${n}</span></button>
+    const feitas = (v[c.tag] || []).length, vou = (hkP()[c.tag] || []).length, n = c.aulas.length, aberto = U.hkOpen === c.tag || (q && caps.length <= 6), md = hkMediaCap(c);
+    const lista = aberto ? `<ol class="hk-aulas">${c.aulas.filter(a => !q || sem(c.cap + " " + c.tag).includes(q) || sem(a[1]).includes(q)).map(a => hkAulaHTML(c, a, noCr)).join("")}</ol>
+      <div class="row" style="gap:6px;margin-top:8px"><button class="btn ghost sm" data-act="hkCopiar" data-t="${esc(c.tag)}">Copiar ${esc(c.tag)}</button><button class="btn ghost sm" data-act="hkTodas" data-t="${esc(c.tag)}">${feitas === n ? "Desmarcar todas" : "Estudei todas"}</button>${c.ass ? `<button class="btn ghost sm" data-act="treinarAss" data-m="${esc(c.mat)}" data-a="${esc(c.ass)}">Questões</button>` : ""}</div>` : "";
+    return `<div class="hk-cap ${aberto ? "open" : ""}"><button class="hk-h" data-act="hkAbrir" data-t="${esc(c.tag)}" aria-expanded="${aberto}"><span class="hk-tag">${esc(c.tag)}</span><span class="hk-t"><b>${esc(c.cap)}</b><span class="small mute">${n} ${n > 1 ? "aulas" : "aula"}${vou ? ` · ${vou} pra estudar` : ""}${md != null ? ` · nota média ${String(md).replace(".", ",")}` : ""}${c.pdf ? ` · ${c.pdf} PDF` : ""}</span>${hkSelo(c) ? `<span class="hk-sl">${hkSelo(c)}</span>` : ""}</span><span class="hk-pr num">${feitas}/${n}</span></button>
       <span class="hk-bar"><i style="width:${pct(feitas, n)}%"></i></span>${lista}</div>`;
   };
-  const porArea = areas.filter(a => !ar || a === ar).map(a => { const cs = caps.filter(c => c.area === a); if (!cs.length) return ""; const na = cs.reduce((s, c) => s + c.aulas.length, 0);
-    return `<section class="card hk-area"><div class="row between" style="margin-bottom:8px"><h2>${esc(a)}</h2><span class="small mute">${na} aulas</span></div>${cs.map(capHTML).join("")}</section>`; }).join("");
+  const porArea = areas.filter(a => !ar || a === ar).map(a => { const cs = caps.filter(c => c.area === a); if (!cs.length) return ""; const na = cs.reduce((s, c) => s + c.aulas.length, 0), fa = cs.reduce((s, c) => s + (v[c.tag] || []).length, 0);
+    return `<section class="card hk-area"><div class="row between" style="margin-bottom:8px"><h2>${esc(a)}</h2><span class="small mute">${fa} de ${na} estudadas</span></div>${cs.map(capHTML).join("")}</section>`; }).join("");
   return `${head}
-  <section class="card hk-res"><div class="row between"><b>Você já estudou ${vis} de ${tot} aulas</b><b class="num">${pct(vis, tot)}%</b></div><span class="bar" style="display:block;margin-top:8px"><i style="width:${pct(vis, tot)}%"></i></span>
-    <p class="small mute" style="margin-top:8px">Toque numa aula pra marcar que já estudou. O que você conclui no cronograma é marcado aqui, e o que você marca aqui sai do cronograma.</p></section>
+  <div class="hk-cics" role="tablist">${prog.map(x => `<button role="tab" class="hk-cic ${!q && ci === x.k ? "on" : ""}" data-act="hkCiclo" data-c="${x.k}" aria-selected="${!q && ci === x.k}"><b>${x.t}</b><span class="num">${x.f}/${x.n}</span><span class="hk-bar"><i style="width:${pct(x.f, x.n)}%"></i></span></button>`).join("")}</div>
+  <p class="small mute hk-cdesc">${q ? "Buscando em todos os ciclos." : esc((HK_CIC.find(x => x[0] === ci) || [])[2] || "")}. Toque no círculo pra mudar entre <b>não estudei</b>, <b>vou estudar</b> e <b>estudei</b>. Toque no título pra dar uma nota e anotar.</p>
   <div class="hk-fil"><input type="text" enterkeyhint="search" placeholder="Buscar aula ou capítulo" value="${esc(U.hkQ || "")}" data-hkq aria-label="Buscar aula ou capítulo">
-    <div class="seg hk-seg"><button data-act="hkArea" data-a="" aria-pressed="${!ar}">Tudo</button>${areas.map(a => `<button data-act="hkArea" data-a="${esc(a)}" aria-pressed="${ar === a}">${esc(a)}</button>`).join("")}</div></div>
+    <div class="seg hk-seg"><button data-act="hkArea" data-a="" aria-pressed="${!ar}">Todas as matérias</button>${areas.map(a => `<button data-act="hkArea" data-a="${esc(a)}" aria-pressed="${ar === a}">${esc(a)}</button>`).join("")}</div></div>
   ${porArea || `<p class="mute" style="padding:20px 0">Nenhuma aula encontrada.</p>`}
-  <p class="small mute" style="margin:14px 0 4px">Aulas gratuitas do canal do Pedro Assaad no Telegram. A Gabarita só organiza a lista; as aulas ficam no canal.</p>`;
+  <p class="small mute" style="margin:14px 0 4px">Aulas gratuitas do canal do Pedro Assaad no Telegram. A Gabarita só organiza a lista; as aulas ficam no canal. O que você conclui no cronograma vira "estudei" aqui, e o que você marca como estudei sai do cronograma.</p>`;
 }
 VIEWS.assaad = vAssaad; ROTAS.push(["assaad"]);
+function hkNotaModal(tag, n) {
+  const c = hkCap(tag), a = c && c.aulas.find(x => x[0] === n); if (!a) return;
+  const nt = hkN()[tag + "|" + n] || {}, e = hkEst(tag, n);
+  U.hkNt = { tag, n, nota: typeof nt.n === "number" ? nt.n : null, e };
+  modal(`<div class="hk-md"><span class="small mute">${esc(c.mat)} · ${esc(tag)} · aula ${n}</span><h2 style="margin:4px 0 12px">${esc(a[1])}</h2>
+    <p class="hk-ml">Situação</p><div class="seg hk-mseg">${HK_EST.map((x, i) => `<button data-act="hkMEst" data-e="${i}" aria-pressed="${e === i}">${x[0]}</button>`).join("")}</div>
+    <p class="hk-ml">Sua nota pra essa aula <span class="small mute">(o quanto você entendeu, de 0 a 10)</span></p><div class="hk-notas">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(x => `<button data-act="hkMNota" data-v="${x}" aria-pressed="${U.hkNt.nota === x}">${x}</button>`).join("")}</div>
+    <p class="hk-ml">Anotações</p><textarea class="hk-mtx" data-hkmt rows="5" maxlength="1500" placeholder="O que você aprendeu, fórmulas, dúvidas pra tirar...">${esc(nt.t || "")}</textarea>
+    <div class="row" style="justify-content:flex-end;margin-top:14px;gap:8px"><button class="btn ghost" data-act="fecharModal">Cancelar</button><button class="btn" data-act="hkMSalvar">Salvar</button></div></div>`);
+}
 Object.assign(ACT, {
   hkAbrir: b => { U.hkOpen = U.hkOpen === b.dataset.t ? "" : b.dataset.t; render(); },
   hkArea: b => { U.hkA = b.dataset.a; U.hkOpen = ""; render(); },
+  hkCiclo: b => { U.hkC = +b.dataset.c; U.hkA = ""; U.hkOpen = ""; U.hkQ = ""; render(); },
+  hkEst: b => { const t = b.dataset.t, n = +b.dataset.n, e = (hkEst(t, n) + 1) % 3; hkSetVou(t, n, e === 1); hkMarcar(t, [n], e === 2); save(); render(); },
+  hkNota: b => hkNotaModal(b.dataset.t, +b.dataset.n),
+  hkMEst: b => { if (!U.hkNt) return; U.hkNt.e = +b.dataset.e; document.querySelectorAll("[data-act=hkMEst]").forEach(x => x.setAttribute("aria-pressed", x === b)); },
+  hkMNota: b => { if (!U.hkNt) return; const v = +b.dataset.v; U.hkNt.nota = U.hkNt.nota === v ? null : v; document.querySelectorAll("[data-act=hkMNota]").forEach(x => x.setAttribute("aria-pressed", +x.dataset.v === U.hkNt.nota)); },
+  hkMSalvar: () => { const x = U.hkNt; if (!x) return; const t = (document.querySelector("[data-hkmt]") || {}).value || "", k = x.tag + "|" + x.n, N = hkN();
+    if (x.nota == null && !t.trim()) delete N[k]; else N[k] = { ...(x.nota != null ? { n: x.nota } : {}), ...(t.trim() ? { t: t.trim().slice(0, 1500) } : {}), d: hoje() };
+    hkSetVou(x.tag, x.n, x.e === 1); hkMarcar(x.tag, [x.n], x.e === 2); U.hkNt = null; save(); $("#modal").classList.remove("on"); toast("Salvo", 0); render(); },
   hkAula: b => { const t = b.dataset.t, n = +b.dataset.n; hkMarcar(t, [n], !hkVista(t, n)); save(); render(); },
-  hkTodas: b => { const c = hkCap(b.dataset.t); if (!c) return; const todas = (hkV()[c.tag] || []).length === c.aulas.length; hkMarcar(c.tag, c.aulas.map(a => a[0]), !todas); save(); render(); },
+  hkTodas: b => { const c = hkCap(b.dataset.t); if (!c) return; const todas = (hkV()[c.tag] || []).length === c.aulas.length; hkMarcar(c.tag, c.aulas.map(a => a[0]), !todas); if (!todas) delete hkP()[c.tag]; save(); render(); },
   hkCopiar: b => { const t = b.dataset.t; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(`${t} copiado. Cole na busca do canal no Telegram.`, 0)).catch(() => toast(`No Telegram, pesquise ${t}`, 0)); },
   ytVisto: b => { const k = b.dataset.k; if (S.vistos[k]) delete S.vistos[k]; else { S.vistos[k] = hoje(); ganhar(10, "Aula estudada"); } save(); render(); },
 });
@@ -8649,12 +8723,13 @@ function hkItens(c, ctx) {
   const comEx = c.ass && c.p !== "r" && !c.aulas.every(a => HK_TREINO.test(a[1]));
   const nQ = Math.min(metodo === "questoes" ? 15 : 10, Math.floor(cfg.blocoMax / 2.5));
   const prio = base * (pr === 3 ? 1.7 : pr === 2 ? 1.2 : pr === 1 ? .8 : .6) * (1.25 - (v == null ? .55 : v)) * (difM.has(c.mat) ? 1.4 : 1);
-  const comum = { id: ckId || "hk-" + c.mat, m: c.mat, a: area === "RED" ? "LC" : area, ass: c.ass || "", f: c.p === 3 ? 1 : 0, v, pr, area5: area, pri: prio };
+  const comum = { ciclo: c.ciclo || 2, id: ckId || "hk-" + c.mat, m: c.mat, a: area === "RED" ? "LC" : area, ass: c.ass || "", f: c.p === 3 ? 1 : 0, v, pr, area5: area, pri: prio };
   let o = 0;
   const exItem = n => ({ ...comum, k: `hk|${c.tag}|ex${n}`, t: `${c.cap} · exercícios`, ord: ord + (o++) / 1000, min: Math.max(15, Math.round(nQ * 2.5 / 5) * 5),
     hk: { tag: c.tag, cap: c.cap, aulas: [], nums: [], tipo: "exe", nq: nQ, fim: 0, pdf: c.pdf || 0 } });
   ses.forEach((ss, i) => {
-    const nums = ss.map(a => a[0]), faixa = nums.length > 1 ? `aulas ${nums[0]} a ${nums[nums.length - 1]}` : `aula ${nums[0]}`, am = Math.round(ss.reduce((s, a) => s + a[2], 0) * mult);
+    const nums = ss.map(a => a[0]), seguidas = nums.every((x, k) => !k || x === nums[k - 1] + 1);
+    const faixa = nums.length === 1 ? `aula ${nums[0]}` : seguidas ? `aulas ${nums[0]} a ${nums[nums.length - 1]}` : `aulas ${nums.slice(0, -1).join(", ")} e ${nums[nums.length - 1]}`, am = Math.round(ss.reduce((s, a) => s + a[2], 0) * mult);
     const pratica = ss.every(a => HK_TREINO.test(a[1]));
     itens.push({ ...comum, k: `hk|${c.tag}|${nums[0]}-${nums[nums.length - 1]}`, t: `${c.cap} · ${faixa}`, ord: ord + (o++) / 1000, min: Math.max(15, Math.round(am / 5) * 5),
       hk: { tag: c.tag, cap: c.cap, aulas: ss.map(a => [a[0], a[1]]), nums, tipo: pratica ? "pra" : "teo", faixa, fim: 0, pdf: c.pdf || 0, anotar: metodo === "aula" || metodo === "resumo" } });
@@ -8697,7 +8772,7 @@ async function planGerarHack() {
         if ((ckSt()[k] || 0) >= 3) { dom0++; return; }
         const ass = ckAssunto(m, t), v = dominioDe(mat, ass);
         const pr = t.f ? 3 : (m.id === "portugues" || m.id === "ingles" || m.id === "espanhol") && fi <= 2 ? 1 : 2;
-        it.push({ k, id: m.id, t: t.t, m: mat, a: area, area5: area, ass, f: t.f ? 1 : 0, ord: fi * 100 + ti + (pr === 1 ? 50000 : 0), v, pr,
+        it.push({ ciclo: Math.min(3, 1 + Math.floor(fi * 3 / m.fases.length)), k, id: m.id, t: t.t, m: mat, a: area, area5: area, ass, f: t.f ? 1 : 0, ord: fi * 100 + ti + (pr === 1 ? 50000 : 0), v, pr,
           pri: (pw[area] || 1) * (pr === 3 ? 1.7 : pr === 2 ? 1.2 : .8) * (1.25 - (v == null ? .55 : v)) * (difM.has(mat) ? 1.4 : 1),
           min: Math.round(minutosTopico(mat, t, v) * (metodo === "aula" ? 1.15 : 1) / 5) * 5 });
       }));
@@ -8745,7 +8820,8 @@ async function planGerarHack() {
       }
       return out;
     };
-    const filaOut = intercalar(lista.filter(x => x.pr !== 0)).concat(intercalar(lista.filter(x => x.pr === 0)));
+    /* ciclos: primeiro a base de todas as matérias, depois o intermediário, depois o avançado; resoluções no fim */
+    const filaOut = [1, 2, 3].flatMap(k => intercalar(lista.filter(x => x.pr !== 0 && (x.ciclo || 2) === k))).concat(intercalar(lista.filter(x => x.pr === 0)));
     /* as fases saem da conta: a teoria dura o que o seu tempo precisa, e o resto do ano vira prática */
     const total = lista.reduce((s, x) => s + x.min, 0);
     const semT = Math.min(maxTeoW, Math.max(1, Math.ceil(total / contSem))), ini0 = F.base[0];
@@ -8821,8 +8897,14 @@ FASE_NOME.base = "Teoria"; FASE_NOME.apr = "Prática"; FASE_NOME.reta = "Reta fi
     for (const k in P.feitos) if (k.startsWith("hk|")) ks.add(k.split("|")[1]);
     for (const t of ks) { const c = hkCap(t); if (c) { noPlano += c.aulas.length; vistas += (hkV()[t] || []).length; } }
     const st = P.stats, ar = st.area || {};
+    /* por ciclo: aulas que ainda estão na fila + as que você já estudou nos capítulos do plano */
+    const cic = [1, 2, 3].map(k => { let n = 0, f = 0; for (const x of P.fila) if (x.hk && x.ciclo === k) n += x.hk.nums.length;
+      for (const t of ks) { const c = hkCap(t); if (c && c.ciclo === k) { const vv = (hkV()[t] || []).length; f += vv; n += vv; } } return { k, n, f }; });
+    const atual = (P.fila.find(x => x.hk) || {}).ciclo || 3;
+    const cicHTML = `<div class="hk-pcic">${cic.map(x => `<div class="${x.k === atual ? "on" : ""}"><b>${HK_CIC[x.k - 1][1]}</b><span class="hk-bar"><i style="width:${pct(x.f, x.n)}%"></i></span><span class="small mute num">${x.f}/${x.n} aulas</span></div>`).join("")}</div>`;
     const h2 = h.replace(/<span class="num">\d+\/\d+<\/span><span>conteúdos estudados<\/span>/, `<span class="num">${vistas}/${noPlano}</span><span>aulas do Assaad estudadas</span>`);
     const card = `<section class="card hk-pl" style="margin-bottom:14px"><div class="row between"><b>Como o seu ano fica</b><a class="btn ghost sm" href="#assaad">Ver aulas</a></div>
+      <p class="small" style="margin-top:6px">Você está no ciclo <b>${HK_CIC[atual - 1][1]}</b>: primeiro a base de todas as matérias, depois o intermediário, depois o avançado.</p>${cicHTML}
       <ol class="hk-fases"><li><b>Teoria até ${fmtD(st.teoriaFim || P.fases.base[1])}</b><span class="small mute">Aulas teóricas e práticas, exercícios depois de cada capítulo e revisão.</span></li>
         <li><b>Prática até ${fmtD(P.fases.apr[1])}</b><span class="small mute">Questões dos assuntos que mais caem, revisão${P.cfg.simul ? " e simulados" : ""}.</span></li>
         <li><b>Reta final até a prova</b><span class="small mute">Revisão geral e simulado no formato real.</span></li></ol>
@@ -8850,7 +8932,7 @@ FASE_NOME.base = "Teoria"; FASE_NOME.apr = "Prática"; FASE_NOME.reta = "Reta fi
       if (hk.tipo === "exe") return blocoBase(b, di, bi, cor, "Exercícios", hk.cap, `<p class="small mute" style="margin-top:4px">${(b.passos || []).map(esc).join(" → ")}</p>`,
         `${b.ass ? `<button class="btn sm" data-act="treinarAss" data-m="${esc(b.mat)}" data-a="${esc(b.ass)}">Fazer as questões</button>` : ""}<span class="hk-tag">${esc(hk.tag)}</span>`);
       return blocoBase(b, di, bi, cor, (HK_TIPO[hk.tipo] || "Aula") + (b.parcial || /Parte/.test(b.k || "") ? " · " + b.k : ""), hk.cap,
-        `<ol class="hk-bl">${hk.aulas.map(a => `<li><span class="hk-n">${a[0]}</span>${esc(a[1])}</li>`).join("")}</ol>${hk.anotar ? `<p class="small mute" style="margin-top:4px">Pause e anote o principal de cada aula.</p>` : ""}`,
+        `<ol class="hk-bl">${hk.aulas.map(a => { const nt = hkN()[hk.tag + "|" + a[0]]; return `<li><button class="hk-blb" data-act="hkNota" data-t="${esc(hk.tag)}" data-n="${a[0]}"><span class="hk-n">${a[0]}</span><span>${esc(a[1])}${nt && typeof nt.n === "number" ? ` <span class="hk-pill nt">Nota ${String(nt.n).replace(".", ",")}</span>` : ""}${nt && nt.t ? ` <span class="hk-pill an">✎</span>` : ""}</span></button></li>`; }).join("")}</ol><p class="small mute" style="margin-top:2px">Toque numa aula pra dar nota e anotar.</p>${hk.anotar ? `<p class="small mute" style="margin-top:4px">Pause e anote o principal de cada aula.</p>` : ""}`,
         `<span class="hk-tag">${esc(hk.tag)}</span><button class="btn ghost sm" data-act="hkCopiar" data-t="${esc(hk.tag)}">Copiar tag</button>`);
     }
     if (x && b.tipo === "est" && !String(b.qk || "").startsWith("apr|")) {
