@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logado() { return request.auth != null; }
+    function dono(uid) { return logado() && request.auth.uid == uid; }
+    function texto(v, max) { return v is string && v.size() <= max; }
+    function numero(v, max) { return (v is int || v is float) && v >= 0 && v <= max; }
+
+    // Progresso de cada pessoa: só ela lê e escreve
+    match /data/users/{uid}/{doc} {
+      allow read, write: if dono(uid);
+    }
+
+    // Limite de pedidos à IA por dia (conta no servidor, não dá pra zerar pelo navegador).
+    // Só aceita +1 por vez, com o horário do servidor. Zera quando muda o dia em Brasília (UTC-3).
+    // O número 150 precisa ser o mesmo de LIMITE_IA_DIA no fb-src.js.
+    match /uso/{uid} {
+      function diaBR(t) { return (t - duration.value(3, 'h')).date(); }
+      allow read: if dono(uid);
+      allow create: if dono(uid)
+        && request.resource.data.keys().hasOnly(['n', 't'])
+        && request.resource.data.n == 1 && request.resource.data.t == request.time;
+      allow update: if dono(uid)
+        && request.resource.data.keys().hasOnly(['n', 't'])
+        && request.resource.data.t == request.time
+        && ((diaBR(request.time) > diaBR(resource.data.t) && request.resource.data.n == 1)
+          || (diaBR(request.time) == diaBR(resource.data.t) && request.resource.data.n == resource.data.n + 1 && request.resource.data.n <= 150));
+    }
+
+    // Ranking semanal: quem está logado vê; cada um só mexe no próprio lugar, com campos conferidos
+    match /liga/{uid} {
+      allow read: if logado();
+      allow create, update: if dono(uid)
+        && request.resource.data.keys().hasOnly(['nome', 'ld', 'tit', 'mold', 'xp', 'sem', 'nivel', 'div', 'seq', 'ant', 'upd'])
+        && texto(request.resource.data.nome, 30)
+        && numero(request.resource.data.xp, 200000)
+        && (!('tit' in request.resource.data) || texto(request.resource.data.tit, 60))
+        && (!('mold' in request.resource.data) || texto(request.resource.data.mold, 40))
+        && (!('div' in request.resource.data) || texto(request.resource.data.div, 40))
+        && (!('sem' in request.resource.data) || texto(request.resource.data.sem, 12));
+      allow delete: if dono(uid);
+    }
+
+    // Duelos: quem está logado vê; só quem criou pode criar com o próprio uid; ninguém muda depois
+    match /duelos/{cod} {
+      allow read: if logado();
+      allow create: if logado() && request.resource.data.uid == request.auth.uid
+        && texto(cod, 20) && request.resource.data.ids is list && request.resource.data.ids.size() <= 60
+        && texto(request.resource.data.cria, 40);
+    }
+    match /duelres/{id} {
+      allow read: if logado();
+      allow write: if logado() && id.matches('.*_' + request.auth.uid)
+        && texto(request.resource.data.nome, 40) && numero(request.resource.data.ac, 100) && numero(request.resource.data.n, 100);
+    }
+
+    // Dicas e explicações geradas pela IA: uma vez pra todo mundo.
+    // Quem está logado pode criar ou completar o que falta, mas ninguém troca o que já está salvo.
+    // (Pra corrigir uma explicação errada, apague o documento pelo console do Firebase.)
+    match /cache/{id} {
+      allow read: if logado();
+      allow create, update: if logado()
+        && request.resource.data.keys().hasOnly(['dica', 'exp', 't'])
+        && (!('dica' in request.resource.data) || texto(request.resource.data.dica, 800))
+        && (!('exp' in request.resource.data) || texto(request.resource.data.exp, 6000))
+        && (resource == null || !('dica' in resource.data) || request.resource.data.dica == resource.data.dica)
+        && (resource == null || !('exp' in resource.data) || request.resource.data.exp == resource.data.exp);
+    }
+
+    // Relatórios de erro: cada um escreve o seu, ninguém lê pelo site
+    match /erros/{uid} {
+      allow write: if dono(uid)
+        && texto(request.resource.data.msg, 500) && texto(request.resource.data.stack, 3000)
+        && (!('estado' in request.resource.data) || texto(request.resource.data.estado, 3200));
+    }
+  }
+}

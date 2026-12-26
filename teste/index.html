@@ -12,6 +12,10 @@
 <meta property="og:url" content="https://ryanlucas8831-design.github.io/plataforma-gabarita/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gabarita">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>window.gbAuth={ready:false,user:null};window.__fbP=new Promise(function(r){window.__fbR=r});window.claude={use:function(n){return window.__fbP.then(function(c){return c.use(n)})}};window.gbLogin=function(){return window.__fbP.then(function(){return window.gbLogin()})};window.gbEmail={entrar:function(a,b){return window.__fbP.then(function(){return window.gbEmail.entrar(a,b)})},criar:function(a,b,c){return window.__fbP.then(function(){return window.gbEmail.criar(a,b,c)})},reset:function(a){return window.__fbP.then(function(){return window.gbEmail.reset(a)})}};</script>
@@ -6491,7 +6495,7 @@ function planSemana(manter) {
   const s0 = antigo && antigo.semana[hi].blocos.some(b => b.feito) ? hi + 1 : hi;
   if (antigo) for (let i = 6; i >= s0; i--) planDevolver(antigo.semana[i].blocos);
   const maxJan = js => Math.max(0, ...js.map(j => hm(j.f) - hm(j.i)));
-  const redDias = (() => { const ord = c.jan.map((js, i) => [i, maxJan(js)]).filter(x => x[1] >= 80).sort((a, b) => b[1] - a[1]).map(x => x[0]); const out = []; for (let n = 0; n < c.redSem && n < ord.length; n++) out.push(ord[n]); return out; })();
+  const redDias = (() => { let ord = c.jan.map((js, i) => [i, maxJan(js)]).filter(x => x[1] >= 80).sort((a, b) => b[1] - a[1]).map(x => x[0]); if (c.redDom !== false && ord.includes(6)) ord = [6].concat(ord.filter(i => i !== 6)); const out = []; for (let n = 0; n < c.redSem && n < ord.length; n++) out.push(ord[n]); return out; })();
   const simDia = (() => { let bi = -1, bv = 0; c.jan.forEach((js, i) => { if (redDias.includes(i) && c.jan.filter(x => maxJan(x) >= 120).length > 1) return; const v = maxJan(js); if (v > bv) { bv = v; bi = i; } }); return bv >= 120 ? bi : -1; })();
   const nSem = Math.floor((parseD(ini) - parseD(P.fases.base[0])) / (7 * 864e5));
   let aprI = (P.aprI || 0);
@@ -9673,6 +9677,368 @@ window.addEventListener("offline", () => { syncUI(!!NUVEM); toast("Sem internet.
 /* ---------- abre na tela Hoje e pergunta do dia perdido ---------- */
 { const r9 = render; render = function () { const r = r9.apply(this, arguments); try { if (!perdChecado && rota() === "hoje") perdChecar(); } catch (e) { console.error(e); } return r; }; }
 setInterval(() => { try { if (!perdChecado && rota() === "hoje") perdChecar(); } catch {} }, 1500);
+
+/* ================= ENTREGA 10: segurança, cronograma depois do diagnóstico, meta da teoria, Hoje com pouco tempo, redação no domingo, professores, Letras, evolução, app no celular e offline ================= */
+
+/* ---------- IA: aviso quando bate o limite do dia (contado no servidor) ---------- */
+{ const ie0 = iaErro; iaErro = function (e) { if (e && e.code === "limite_dia") return e.message || "Você usou todos os pedidos de IA de hoje. Amanhã libera de novo."; return ie0.apply(this, arguments); }; }
+
+/* ---------- política de privacidade: link no login e no Perfil ---------- */
+{ const lh0 = loginHTML; loginHTML = function () { return lh0.apply(this, arguments).replace(/<\/form>/, `<p class="gbL-priv"><a href="privacidade.html" target="_blank" rel="noopener">Como a Gabarita cuida dos seus dados</a></p></form>`); }; }
+
+/* ---------- cronograma: só depois do diagnóstico ---------- */
+const TEO_METAS = [["2027-04-30", "Abril"], ["2027-05-31", "Maio"], ["2027-06-30", "Junho"], ["", "Sem meta"]];
+{ const cd0 = cqDados; cqDados = function () { const d = cd0.apply(this, arguments), c = pcfg(), x = c.cq || {}; d.metaTeo = x.metaTeo != null ? x.metaTeo : "2027-05-31"; d.redDom = c.redDom !== false; return d; }; }
+{ const cv0 = cqValido; cqValido = function () { if (CQ_PASSOS[CQ.passo] === "diag" && !S.diag) return false; return cv0.apply(this, arguments); }; }
+{ const cs0 = cqSalvar; cqSalvar = function () {
+  cs0.apply(this, arguments);
+  const d = CQ.d, c = pcfg(); if (!d) return;
+  c.cq.metaTeo = d.metaTeo || ""; c.redDom = d.redDom !== false;
+  /* domingo de redação: se domingo não é dia de estudo, abre uma janela só pra redação (1h30) */
+  if (c.redDom && c.redSem > 0 && !d.dias.includes(6)) { const a = Math.min(hm(d.ini), 21 * 60); c.jan[6] = [{ i: mh(a), f: mh(a + 90) }]; c.redDomJan = 1; }
+  else if (c.redDomJan && !d.dias.includes(6)) { c.jan[6] = []; c.redDomJan = 0; }
+  save();
+}; }
+{ const ca0 = cqAbrir; cqAbrir = function () {
+  ca0.apply(this, arguments);
+  if (S.cqPend && S.diag) { S.cqPend = 0; save(); CQ.passo = CQ_PASSOS.indexOf("fim"); cqMostrar(1); }
+}; }
+document.addEventListener("click", ev => {
+  const b = ev.target.closest && ev.target.closest('#gbE [data-cq="set"][data-k="diagIr"]');
+  if (b && b.dataset.v) { S.cqPend = 1; save(); }
+  const r = ev.target.closest && ev.target.closest("#gbE [data-cqx]"); if (!r || !CQ.d) return;
+  const k = r.dataset.cqx, v = r.dataset.v;
+  if (k === "metaTeo") CQ.d.metaTeo = v;
+  if (k === "redDom") CQ.d.redDom = v === "1";
+  if (k === "usarMin") { CQ.d.min = +v; CQ.d.difer = false; }
+  toque(); cqAtualizar();
+}, true);
+
+/* quanto tempo de teoria o plano tem (mesma conta da montagem, sem montar) */
+const TEO = { k: "", v: null, busy: false };
+async function teoTotalMin(d) {
+  const [ck] = await Promise.all([ckPromessa(), hkCarregar()]);
+  const c = { ...pcfg(), blocoMax: d.pausa === 25 ? 30 : d.pausa === 90 ? 60 : 50 }, metodo = d.metodo || "misto", pw = pesoCurso(c), subst = new Set(), ckOrd = {}, difM = new Set();
+  for (const t of d.dific || []) for (const m of CQ_DIF[t] || []) difM.add(m);
+  for (const h of HK.caps) if (!HK_FORA(h.p)) for (const k of h.subst || []) subst.add(k);
+  for (const m of ck) m.fases.forEach((f, fi) => f.topicos.forEach((t, ti) => { ckOrd[m.id + "|" + t.t] = fi * 100 + ti; }));
+  let tot = 0; const ctx = { cfg: c, metodo, ckOrd, pw, difM };
+  for (const h of HK.caps) { if (HK_FORA(h.p)) continue; for (const x of hkItens(h, ctx).itens) tot += x.min; }
+  for (const m of ck) {
+    const mat = CK_MAT[m.id] || m.nome;
+    if (["matematica", "fisica", "quimica", "biologia", "redacao"].includes(m.id)) continue;
+    if ((m.id === "ingles" && S.lingua === "Espanhol") || (m.id === "espanhol" && S.lingua !== "Espanhol")) continue;
+    m.fases.forEach(f => f.topicos.forEach(t => { const k = m.id + "|" + t.t; if (subst.has(k) || (ckSt()[k] || 0) >= 3) return; const v = dominioDe(mat, ckAssunto(m, t)); tot += Math.round(minutosTopico(mat, t, v) * (metodo === "aula" ? 1.15 : 1) / 5) * 5; }));
+  }
+  return tot;
+}
+function teoConta(d, total) {
+  const domExtra = d.redDom && d.red > 0 && !d.dias.includes(6) ? 90 : 0, fixo = d.red * 80 + 70;
+  const cont = semMin => Math.max(30, (semMin - fixo) * .82);
+  const ini = segunda(hoje()), sem = Math.max(1, Math.ceil(total / cont(cqSemana(d) + domExtra)));
+  const fim = addD(ini, sem * 7 - 1);
+  const out = { total, fim, sem };
+  if (d.metaTeo) {
+    const semDisp = Math.max(1, Math.floor((Math.round((parseD(d.metaTeo) - parseD(ini)) / 864e5) + 1) / 7));
+    const precisaCont = total / semDisp, precisaSem = precisaCont / .82 + fixo - domExtra, nd = Math.max(1, d.dias.length);
+    out.semDisp = semDisp; out.precisaSem = Math.ceil(precisaSem / 30) * 30; out.porDia = Math.max(30, Math.ceil(precisaSem / nd / 30) * 30); out.ok = fim <= d.metaTeo;
+  }
+  return out;
+}
+function metaTeoHTML() {
+  const d = CQ.d; if (!d) return "";
+  const k = JSON.stringify([d.metodo, d.pausa, d.dific, S.lingua, Object.keys(S.dias || {}).length, (S.diag || {}).d]);
+  if (TEO.k !== k && !TEO.busy) { TEO.busy = true; teoTotalMin(d).then(v => { TEO.v = v; TEO.k = k; }).catch(() => { TEO.v = null; TEO.k = k; }).finally(() => { TEO.busy = false; if (CQ.d) cqAtualizar(); }); }
+  const chips = TEO_METAS.map(([v, t]) => `<button type="button" class="gbO-chip ${d.metaTeo === v ? "sel" : ""}" data-cqx="metaTeo" data-v="${v}">${t}</button>`).join("");
+  let corpo = `<p class="gbO-nota">Calculando quanto tempo de teoria você tem…</p>`;
+  if (TEO.k === k && TEO.v) {
+    const r = teoConta(d, TEO.v), hT = Math.round(TEO.v / 60);
+    corpo = `<p class="gbO-nota">São cerca de <b>${hT} horas de aula</b> no seu plano. Com o tempo que você escolheu, a teoria termina perto de <b>${esc(dataLonga(r.fim))}</b>.</p>`;
+    if (d.metaTeo) corpo += r.ok ? `<p class="gbO-nota ok10">✅ Dá pra fechar a teoria antes do fim de ${esc((TEO_METAS.find(x => x[0] === d.metaTeo) || [])[1].toLowerCase())}.</p>`
+      : r.porDia > 720 ? `<p class="gbO-nota warn10">Mesmo com 12 horas por dia não fecha até lá. Vale escolher mais dias na semana ou uma meta mais tarde.</p>`
+      : `<p class="gbO-nota warn10">Pra fechar até ${esc(fmtD(d.metaTeo))}, você precisa de uns <b>${fmtHoras(r.precisaSem)} por semana</b>, ou seja, <b>${cqDur(r.porDia)} por dia</b> nos seus ${d.dias.length} dias.</p>
+        <button type="button" class="cq-lnk" data-cqx="usarMin" data-v="${r.porDia}">Usar ${cqDur(r.porDia)} por dia</button>`;
+  } else if (TEO.k === k) corpo = `<p class="gbO-nota">Não consegui calcular agora (sem internet?). O plano mostra a data quando for montado.</p>`;
+  return `<div class="cq-meta"><p class="gbO-rot">Terminar as aulas teóricas até</p><div class="gbO-chips">${chips}</div>${corpo}</div>`;
+}
+{ const cr0 = cqResp; cqResp = function () {
+  let h = cr0.apply(this, arguments); const p = CQ_PASSOS[CQ.passo], d = CQ.d;
+  if (p === "diag" && !S.diag) h = h.replace(/<button[^>]*data-k="diagIr" data-v=""[\s\S]*?<\/button>/, "") + `<p class="gbO-nota">O cronograma só é montado depois do diagnóstico. É ele que mostra o que você já sabe, pra não gastar tempo com o que já domina. Quando terminar, eu te trago de volta pra cá.</p>`;
+  if (p === "redacao" && d) h += `<p class="gbO-rot">Redação no domingo</p><div class="gbO-lista">
+    <button type="button" class="gbO-op ${d.redDom ? "sel" : ""}" data-cqx="redDom" data-v="1"><b>Sim, domingo é dia de redação</b><small>${d.dias.includes(6) ? "Uma das redações da semana fica sempre no domingo" : "Separo 1h30 no domingo só pra redação, mesmo não sendo dia de estudo"}</small></button>
+    <button type="button" class="gbO-op ${d.redDom ? "" : "sel"}" data-cqx="redDom" data-v="0"><b>Tanto faz o dia</b><small>A redação vai pros dias com mais tempo</small></button></div>`;
+  if (p === "fim") { if (d && d.redDom && d.red > 0) h = h.replace(/(redaç(?:ão|ões) por semana)/, "$1, uma no domingo"); h += metaTeoHTML(); }
+  return h;
+}; }
+/* plano: meta da teoria do lado da data */
+{ const pv0 = planView; planView = function () {
+  const h = pv0.apply(this, arguments), P = S.plan; if (!P || !P.cfg || !P.cfg.cq) return h;
+  const meta = P.cfg.cq.metaTeo, fim = (P.stats && P.stats.teoriaFim) || P.fases.base[1]; if (!meta) return h;
+  const tag = fim <= meta ? `<span class="chip ok10">dentro da meta (${fmtD(meta)})</span>` : `<span class="chip warn10">${Math.ceil((parseD(fim) - parseD(meta)) / (7 * 864e5))} semanas depois da meta (${fmtD(meta)})</span>`;
+  return h.replace(/(<li><b>Teoria até [^<]*<\/b>)/, `$1${tag}`);
+}; }
+/* não monta sem diagnóstico, nem por outro caminho */
+{ const pg0 = planGerar; planGerar = function () {
+  if (!S.diag) { S.cqPend = 1; save(); U.pgen = null; toast("Primeiro o diagnóstico. Depois eu monto o cronograma.", 0); location.hash = "diagnostico"; return; }
+  return pg0.apply(this, arguments);
+}; }
+/* fim do diagnóstico: chama de volta pro cronograma */
+{ const dr0 = dResultadoHTML; dResultadoHTML = function () {
+  const h = dr0.apply(this, arguments); if (!S.cqPend) return h;
+  return `<section class="card e10-volta"><div><b>Diagnóstico pronto. Agora o cronograma.</b><p class="small mute">Suas respostas ficaram salvas. É só conferir o resumo e montar.</p></div><button class="btn" data-act="cqAbrir">${I("calendar")} Montar meu cronograma</button></section>` + h;
+}; }
+
+/* ---------- redação no domingo: planos antigos ganham a janela de domingo ---------- */
+try {
+  const P = S.plan;
+  if (P && P.cfg && P.cfg.redDom === undefined) {
+    P.cfg.redDom = true; const c0 = pcfg(); c0.redDom = true;
+    if (P.cfg.redSem > 0 && !(P.cfg.jan[6] || []).length) { const a = Math.min(hm((P.cfg.cq && P.cfg.cq.ini) || "09:00"), 21 * 60), j = [{ i: mh(a), f: mh(a + 90) }]; P.cfg.jan[6] = j; P.cfg.redDomJan = 1; if (c0.jan) { c0.jan[6] = j.map(x => ({ ...x })); c0.redDomJan = 1; } }
+    if (S.crono && S.crono.plan && S.crono.inicio === segunda(hoje())) planSemana(true);
+    save();
+  }
+} catch (e) { console.error(e); }
+
+/* concordância quando sobra 1 bloco */
+for (const m in PERD_FALA) { const f0 = PERD_FALA[m]; PERD_FALA[m] = (n, x, d) => f0(n, x, d).replace(/ficaram 1 bloco/, "ficou 1 bloco").replace(/Ficaram 1 bloco/, "Ficou 1 bloco"); }
+
+/* ---------- meta de questões: 15 por dia (ajustável) ---------- */
+MODOS.leve.q = 10; MODOS.equilibrado.q = 15; MODOS.ousado.q = 30;
+if (!S.metaQEdit && S.metas && ({ 20: 10, 40: 15, 60: 30 })[S.metas.q]) { S.metas.q = ({ 20: 10, 40: 15, 60: 30 })[S.metas.q]; save(); }
+ACT.metaQ = b => { S.metas.q = Math.min(100, Math.max(5, (S.metas.q || 15) + +b.dataset.v)); S.metaQEdit = 1; save(); render(); };
+
+/* ---------- Hoje: contagem, 🔥 cai muito, revisar erros, domingo de redação, pouco tempo ---------- */
+function provaData() { return (S.plan && S.plan.cfg && S.plan.cfg.prova) || S.prova || (S.pcfg && S.pcfg.prova) || ""; }
+function hjIncTop(mat, ass) { const I0 = incid(); if (!I0 || !mat || !ass) return false; const r = I0.rank[mat + "|" + ass]; return r != null && r < 25; }
+{ const hl0 = hjLinha; hjLinha = function (b) {
+  const h = hl0.apply(this, arguments);
+  if (b && b.tipo === "est" && !/cai muito/.test(h) && hjIncTop(b.mat, b.ass)) return h.replace(/(<span class="hj-tp">[^<]*)(<\/span>)/, `$1 · <span class="hj-fogo">🔥 cai muito</span>$2`);
+  return h;
+}; }
+function ptBlocos() { const hi = (parseD(hoje()).getDay() + 6) % 7, d = S.crono && S.crono.semana[hi]; if (!d || d.data !== hoje()) return []; return d.blocos.map((b, j) => ({ b, j, hi })).filter(x => !x.b.feito && !x.b.mov && !x.b.pul); }
+function ptPeso(b) {
+  if (b.tipo === "rev") return 100;
+  if (b.tipo === "red") return (parseD(hoje()).getDay() === 0) ? 90 : 25;
+  if (b.tipo === "flash") return 40;
+  if (b.tipo === "sim") return 5;
+  return 50 + Math.round(incN(b.mat || "", b.ass || "") * 40) + (b.item && b.item.f ? 10 : 0);
+}
+function ptEscolher(min) {
+  const L = ptBlocos().map(x => ({ ...x, p: ptPeso(x.b) })).sort((a, b) => b.p - a.p || hm(a.b.ini || "0:0") - hm(b.b.ini || "0:0"));
+  const fica = [], vai = []; let t = 0;
+  for (const x of L) { if (t + (x.b.min || 0) <= min || (!fica.length && x.b.min <= min + 15)) { fica.push(x); t += x.b.min || 0; } else vai.push(x); }
+  return { fica, vai, t };
+}
+function ptModal(min) {
+  U.ptMin = min || U.ptMin || 60;
+  const r = ptEscolher(U.ptMin), m = mentorAtual() || "bia", x = MENTORES[m];
+  const lin = x2 => `<li><span class="small mute num">${esc(x2.b.ini || "")}</span><b>${esc(x2.b.mat || "")}</b><span>${esc(hjTipo(x2.b))}${x2.b.assunto && sem(x2.b.assunto) !== sem(x2.b.mat || "") ? " · " + esc(x2.b.assunto) : ""}</span><span class="small mute num">${hjDur(x2.b.min || 0)}</span></li>`;
+  modal(`<div class="pd" style="--mc:${x.cor}">
+    <div class="pd-top"><img src="${mImg(m, "pensativo")}" alt="${esc(x.nome)}"><div class="pd-bal"><b>${esc(x.nome)}</b><p>Quanto tempo você tem hoje? Eu deixo o que mais importa e o resto vai pros próximos dias.</p></div></div>
+    <div class="gbO-chips pt-chips">${[30, 45, 60, 90, 120].map(v => `<button class="gbO-chip ${U.ptMin === v ? "sel" : ""}" data-act="ptMin" data-v="${v}">${hjDur(v)}</button>`).join("")}</div>
+    ${r.fica.length ? `<p class="pt-h">Fica pra hoje <span>(${hjDur(r.t)})</span></p><ul class="pd-lista">${r.fica.map(lin).join("")}</ul>` : `<p class="small mute">Nada cabe nesse tempo. Faça só umas questões de revisão.</p>`}
+    ${r.vai.length ? `<p class="pt-h">Vai pra depois <span>(${r.vai.length} ${r.vai.length === 1 ? "bloco" : "blocos"})</span></p><ul class="pd-lista vai">${r.vai.slice().sort((a, b) => hm(a.b.ini || "0:0") - hm(b.b.ini || "0:0")).slice(0, 4).map(lin).join("")}${r.vai.length > 4 ? `<li class="pt-mais">e mais ${r.vai.length - 4}</li>` : ""}</ul><p class="pt-nota">As aulas voltam pra fila, as revisões entram no próximo dia de estudo e a redação ou simulado de hoje fica pulado.</p>` : `<p class="small mute" style="margin:8px 2px">Tudo de hoje cabe nesse tempo.</p>`}
+    <div class="row between"><button class="btn ghost sm" data-act="fecharM">Cancelar</button><button class="btn" data-act="ptOk" ${r.vai.length ? "" : "disabled"}>Ajustar meu dia</button></div>
+  </div>`);
+}
+function ptAplicar() {
+  const P = S.plan, r = ptEscolher(U.ptMin || 60); if (!P || !r.vai.length) return;
+  const est = r.vai.filter(x => x.b.tipo === "est").map(x => x.b); planDevolver(est);
+  const revs = [];
+  for (const x of r.vai) { const b = x.b; if (b.tipo === "est") b.mov = 1; else if (b.tipo === "rev") { b.mov = 1; revs.push({ k: b.qk, t: b.assunto, m: b.mat, a: b.area, ass: b.ass, n: +((String(b.k || "").match(/\d+/) || [1])[0]) }); } else b.pul = 1; }
+  if (revs.length) { const A = (Array.isArray(P.revAtras) ? P.revAtras : []).filter(q => !revs.some(n => n.k === q.k)); P.revAtras = A.concat(revs).slice(-10); const hi = (parseD(hoje()).getDay() + 6) % 7; let dd = addD(segunda(hoje()), 7); for (let i = hi + 1; i < 7; i++) if (P.cfg.jan[i] && P.cfg.jan[i].length) { dd = addD(segunda(hoje()), i); break; } P.revAtrasDia = dd; }
+  dia().pouco = U.ptMin; save(); fecharModal(); render(); toast(`Dia ajustado pra ${hjDur(U.ptMin)}. O resto entra nos próximos dias.`, 0);
+}
+Object.assign(ACT, { ptAbrir: () => ptModal(), ptMin: b => ptModal(+b.dataset.v), ptOk: () => ptAplicar(), fecharM: () => { VOZ.para(); fecharModal(); } });
+{ const vh0 = vHoje; vHoje = function () {
+  /* blocos que foram pra depois saem da lista de hoje (os botões continuam apontando pro bloco certo) */
+  const hi0 = (parseD(hoje()).getDay() + 6) % 7, dS = S.crono && S.crono.semana[hi0], orig = dS && dS.data === hoje() ? dS.blocos : null;
+  let h, foram = 0;
+  if (orig && orig.some(b => (b.mov || b.pul) && !b.feito)) {
+    const mapa = [], fil = []; orig.forEach((b, j) => { if ((b.mov || b.pul) && !b.feito) { foram++; return; } mapa.push(j); fil.push(b); });
+    dS.blocos = fil;
+    try { h = vh0.apply(this, arguments); } finally { dS.blocos = orig; }
+    h = h.replace(new RegExp(`data-d="${hi0}" data-b="(\\d+)"`, "g"), (m, j) => `data-d="${hi0}" data-b="${mapa[+j]}"`);
+  } else h = vh0.apply(this, arguments);
+  h = h.replace(/Hoje são 1 bloco\b/, "Hoje é 1 bloco").replace(/\b1 hoje\. Bora/, "1 bloco hoje. Bora");
+  const pd = provaData(), dias = pd ? Math.ceil((parseD(pd) - parseD(hoje())) / 864e5) : null;
+  if (dias != null && dias >= 0) h = h.replace(/(<span class="hj-data">[^<]*<\/span>)/, `$1<span class="hj-cont num">${dias === 0 ? "É hoje: ENEM!" : `Faltam <b>${dias}</b> ${dias === 1 ? "dia" : "dias"} pro ENEM`}</span>`);
+  /* revisar erros: abre o caderno de erros, não o treino */
+  h = h.replace(/<a class="btn ghost sm" href="#questoes" data-act="qtab" data-k="treino">(\d+ erros? pra revisar)<\/a>/, `<button class="btn ghost sm" data-act="errIni">$1</button>`);
+  /* meta de questões ajustável */
+  h = h.replace(/(<h2>Questões de hoje<\/h2><span class="small mute num">)([^<]*)(<\/span>)/, `$1$2$3<span class="hj-metaq"><button class="hj-pm" data-act="metaQ" data-v="-5" aria-label="Menos 5 questões">−</button><span class="small mute">meta</span><button class="hj-pm" data-act="metaQ" data-v="5" aria-label="Mais 5 questões">+</button></span>`);
+  /* pouco tempo hoje */
+  const pend = ptBlocos(), d = dia();
+  if ((pend.length > 1 || foram) && S.plan) h = h.replace(/(<ol class="hj-lista">)/, `<div class="hj-pouco">${d.pouco || foram ? `<span class="small mute">${d.pouco ? `Dia ajustado pra ${hjDur(d.pouco)}. ` : ""}${foram ? `${foram} ${foram === 1 ? "bloco foi" : "blocos foram"} pros próximos dias.` : ""}</span>` : ""}<button class="btn ghost sm" data-act="ptAbrir">${I("clock")} Hoje tenho pouco tempo</button></div>$1`);
+  /* domingo é dia de redação */
+  const dom = parseD(hoje()).getDay() === 0, temRed = (blocosHoje() || []).some(b => b.tipo === "red"), fezRed = (S.red || []).some(r => r.d === hoje() || (r.t && new Date(r.t).toDateString() === new Date().toDateString()));
+  if (dom && !temRed && !fezRed) h = h.replace(/(<div class="hj-lado">)/, `<section class="card hj-dom"><div><b>Domingo é dia de redação</b><p class="small mute">Uma redação completa no tempo da prova e a correção na Oficina.</p></div><a class="btn sm" href="#redacao">${I("play")} Abrir a Oficina</a></section>$1`);
+  return h;
+}; }
+VIEWS.hoje = vHoje;
+
+/* ---------- professores: segundo canal de Espanhol, Artes e Educação Física ---------- */
+Object.assign(PROFS, {
+  aulalivre: { n: "Aulalivre", canal: "https://www.youtube.com/@aulalivre", q: "Aulalivre espanhol" },
+  pirilampo: { n: "Pirilampo (Artes no ENEM)", canal: "https://www.youtube.com/@PirilampoCanal", q: "Pirilampo Canal artes no ENEM" },
+  portal: { n: "Rodrigo Retka (Portal do Enem)", canal: "https://www.youtube.com/@oportaldoenem", q: "Portal do Enem história da arte Rodrigo Retka" },
+  resolve: { n: "Alan Fossaluza (Instituto Resolve)", q: "Instituto Resolve educação física Alan Fossaluza" },
+  kultivi: { n: "Prof. Carlos Eduardo (Kultivi)", q: "Kultivi educação física ENEM" },
+});
+Object.assign(EQUIPE, { "Espanhol": ["ceg", "aulalivre"], "Artes": ["pirilampo", "portal"], "Educação Física": ["resolve", "kultivi"] });
+Object.assign(AULAS_P, {
+  "Espanhol|Leitura e compreensão": [["ceg", "sxzZphiJkug", "5 dicas pra interpretar textos em espanhol no ENEM", "aula"], ["aulalivre", "b4bAuswvMWg", "Espanhol: interpretação de texto", "aula"], ["ceg", "3fkGbcjBLbA", "Gramática e vocabulário que caem na interpretação", "aula"]],
+  "Artes|Arte contemporânea e performance": [["pirilampo", "fDp6gXqoWCc", "Artes no ENEM: arte contemporânea", "aula"], ["portal", "UBDOa7cz4eA", "História da arte: arte contemporânea", "aula"], ["pirilampo", "5URNGe1lMPM", "Artes no ENEM: arte conceitual e ready-made", "aula"]],
+  "Artes|Arte moderna brasileira": [["pirilampo", "-GuOcRDWLnY", "Artes no ENEM: modernismo no Brasil e antropofagia", "aula"], ["portal", "RFSEGTYMXA0", "História da arte: arte moderna", "aula"]],
+  "Artes|Vanguardas europeias": [["pirilampo", "rqQpqildL9s", "Artes no ENEM: modernismo, cubismo e abstracionismo", "aula"], ["portal", "RFSEGTYMXA0", "História da arte: arte moderna e as vanguardas", "aula"]],
+  "Artes|Música e cultura popular": [["pirilampo", "tGgiLXJEUsY", "Artes no ENEM: patrimônio cultural", "aula"], ["brasilescola", "X4Bmkn6eEKI", "Cultura popular", "aula"]],
+  "Educação Física|Esporte e corpo": [["resolve", "ueA1eFFGv3o", "Educação Física: cultura corporal de movimento", "aula"], ["kultivi", "9MhYxGc-Ybo", "Educação Física no ENEM: exercício físico e saúde", "aula"], ["kultivi", "MZ9vaoQfrZ0", "Educação Física no ENEM: padrão estético contemporâneo", "aula"]],
+});
+try { PF_CACHE.clear(); } catch {}
+
+/* ---------- Letras na nota de corte ---------- */
+{ const i = METAS.findIndex(x => x.id === "custom");
+  const letras = [
+    { id: "let-usp", t: "Letras · USP (FFLCH, matutino)", via: "Enem-USP", corte: 767.75, ref: "Nota de corte AC na 1ª chamada do Enem-USP 2025 (Letras matutino; o noturno foi 756,30)", p: { RED: 1, LC: 1, CH: 1, MT: 1, CN: 1 }, pref: "Pesos simples aqui: confira os pesos oficiais no edital do Enem-USP e ajuste em “Personalizar”." },
+    { id: "let-ufmg", t: "Letras · UFMG (bacharelado, matutino)", via: "Sisu", corte: 660.08, ref: "Menor nota AC chamada no Sisu/UFMG 2026, até a convocação de 24/07/2026", p: { RED: 1, LC: 1, CH: 1, MT: 1, CN: 1 }, pref: "Pesos simples aqui: confira os pesos da UFMG no Sisu e ajuste em “Personalizar”." },
+  ];
+  letras.slice().reverse().forEach(l => { if (!METAS.some(x => x.id === l.id)) METAS.splice(i >= 0 ? i : METAS.length, 0, l); });
+  const cu = METAS.find(x => x.id === "custom"); if (cu) cu.t = "Personalizado (outro curso)";
+}
+
+/* ---------- evolução semana a semana: por área, matéria e assunto ---------- */
+const evo = () => (S.evo && typeof S.evo === "object" ? S.evo : (S.evo = {}));
+function evoSomar(sk, k, ok) { const E = evo(), w = (E[sk] ||= {}); const v = (w[k] ||= [0, 0]); v[0]++; if (ok) v[1]++; }
+{ const rs0 = responder; responder = function (q) {
+  const ok = rs0.apply(this, arguments);
+  try { if (q && q.mat) { evoSomar(segunda(hoje()), q.mat + "|" + (q.assunto || ""), ok); const ks = Object.keys(evo()).sort(); if (ks.length > 40) for (const k of ks.slice(0, ks.length - 40)) delete S.evo[k]; } } catch {}
+  return ok;
+}; }
+/* histórico de antes: a última resposta de cada questão entra na semana em que foi feita */
+{ const evoBack = () => { try { if (S.evoIni) return true; if (!ENEM_OK || !ENEM.length) return false; for (const id in S.resp) { const r = S.resp[id], q = qById(id); if (!q || !r || !r.d) continue; evoSomar(segunda(r.d), q.mat + "|" + (q.assunto || ""), r.ok); } S.evoIni = hoje(); save(); return true; } catch { return true; } };
+  if (!evoBack()) { const t = setInterval(() => { if (evoBack()) clearInterval(t); }, 1500); } }
+function evoSemanas(n) { const out = [], s0 = segunda(hoje()); for (let i = n - 1; i >= 0; i--) out.push(addD(s0, -7 * i)); return out; }
+function evoSerieLog(sems, f) { return sems.map(s => { let n = 0, ac = 0; for (const l of S.log) { if (l.d < s || l.d > addD(s, 6) || !f(l)) continue; n += l.n; ac += l.ac; } return { n, v: n ? ac / n : null }; }); }
+function evoSVG(sems, series) {
+  const W = 420, H = 230, L = 38, R = 12, T = 12, B = 30, x = i => L + (sems.length < 2 ? 0 : i * (W - L - R) / (sems.length - 1)), y = v => T + (1 - v) * (H - T - B);
+  const grade = [0, .25, .5, .75, 1].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="evo-g"/><text x="${L - 6}" y="${y(v) + 4}" class="evo-t" text-anchor="end">${Math.round(v * 100)}%</text>`).join("");
+  const passo = Math.max(1, Math.ceil(sems.length / 5)); const rot = sems.map((s, i) => ((sems.length - 1 - i) % passo === 0) ? `<text x="${x(i)}" y="${H - 8}" class="evo-t" text-anchor="middle">${fmtD(s)}</text>` : "").join("");
+  const lin = series.map(sr => { const pts = sr.d.map((p, i) => p.v == null ? null : [x(i), y(p.v), p.n]).filter(Boolean); if (!pts.length) return "";
+    return `<polyline points="${pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}" fill="none" style="stroke:${sr.cor}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${p[2] >= 10 ? 4 : 3}" style="fill:${sr.cor}"><title>${sr.nome}: ${Math.round((H - B - p[1]) / (H - T - B) * 100)}% em ${p[2]} questões</title></circle>`).join("")}`; }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" class="evo-svg" role="img" aria-label="Acertos por semana">${grade}${rot}${lin}</svg>`;
+}
+function evoAssuntos(mat) {
+  const E = evo(), s0 = segunda(hoje()), rec = addD(s0, -21), out = {};
+  for (const sk in E) for (const k in E[sk]) { if (mat && !k.startsWith(mat + "|")) continue; const o = (out[k] ||= { a: [0, 0], b: [0, 0] }), v = E[sk][k], alvo = sk >= rec ? o.a : o.b; alvo[0] += v[0]; alvo[1] += v[1]; }
+  return Object.entries(out).map(([k, o]) => { const [m, a] = k.split("|"), na = o.a[0], nb = o.b[0], va = na ? o.a[1] / na : null, vb = nb ? o.b[1] / nb : null; return { m, a, na, nb, va, vb, dif: va != null && vb != null ? va - vb : null, tot: na + nb }; }).filter(x => x.a && x.tot >= 3);
+}
+function vEvolucao() {
+  const sems = evoSemanas(U.evoN || 10), modo = U.evoM || "area", mats = [...new Set(S.log.map(l => l.mat).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  let series = [];
+  if (modo === "area") series = Object.keys(AREAS).map(a => ({ nome: AREAS[a].curta, cor: AREAS[a].cor, d: evoSerieLog(sems, l => l.area === a) }));
+  else { const m = U.evoMat && mats.includes(U.evoMat) ? U.evoMat : mats[0]; U.evoMat = m; if (m) series = [{ nome: m, cor: (AREAS[AREA_MAT[m] || HK_AREA[m] || "LC"] || {}).cor || "var(--blue)", d: evoSerieLog(sems, l => l.mat === m) }]; }
+  const tem = series.some(s => s.d.some(p => p.n));
+  const legenda = series.map(s => { const ult = s.d.filter(p => p.n).slice(-1)[0], tot = s.d.reduce((t, p) => t + p.n, 0); return `<span class="evo-l"><i style="background:${s.cor}"></i>${esc(s.nome)}${ult ? ` <b class="num">${Math.round(ult.v * 100)}%</b>` : ""}<span class="small mute"> · ${tot} questões</span></span>`; }).join("");
+  const ass = evoAssuntos(modo === "mat" ? U.evoMat : ""), subiu = ass.filter(x => x.dif != null && x.dif > 0.04 && x.na >= 3 && x.nb >= 3).sort((a, b) => b.dif - a.dif).slice(0, 5), atencao = ass.filter(x => x.va != null && x.na >= 3).sort((a, b) => a.va - b.va).slice(0, 5);
+  const linA = (x, k) => `<div class="evo-a"><span><b>${esc(x.a)}</b><span class="small mute"> · ${esc(x.m)}</span></span><span class="num">${k === "sub" ? `${Math.round(x.vb * 100)}% → <b>${Math.round(x.va * 100)}%</b>` : `<b>${Math.round(x.va * 100)}%</b> <span class="small mute">em ${x.na}</span>`}</span></div>`;
+  return `<div class="top"><div><h1>Evolução</h1><p>Seus acertos semana a semana, por área, matéria e assunto.</p></div></div>
+  <section class="card"><div class="row between evo-h"><div class="gbO-chips"><button class="gbO-chip ${modo === "area" ? "sel" : ""}" data-act="evoM" data-v="area">Por área</button><button class="gbO-chip ${modo === "mat" ? "sel" : ""}" data-act="evoM" data-v="mat">Por matéria</button></div>
+    <div class="row">${modo === "mat" && mats.length ? `<select data-evomat aria-label="Matéria">${mats.map(m => `<option ${m === U.evoMat ? "selected" : ""}>${esc(m)}</option>`).join("")}</select>` : ""}<select data-evon aria-label="Período">${[6, 10, 16, 26].map(n => `<option value="${n}" ${n === (U.evoN || 10) ? "selected" : ""}>${n} semanas</option>`).join("")}</select></div></div>
+    ${tem ? `${evoSVG(sems, series)}<div class="evo-ls">${legenda}</div><p class="small mute" style="margin-top:6px">Cada ponto é uma semana (começando na segunda). Semana sem questões fica sem ponto. Bolinha maior = 10 questões ou mais.</p>` : `<div class="empty">Ainda não tem questões ${modo === "mat" ? "dessa matéria " : ""}nessas semanas. Resolva umas questões e o gráfico aparece aqui.</div>`}</section>
+  <div class="grid g2" style="margin-top:16px">
+    <section class="card"><h2 style="margin-bottom:4px">Assuntos que mais melhoraram</h2><p class="small mute" style="margin-bottom:8px">Últimas 3 semanas comparadas com antes.</p>${subiu.length ? subiu.map(x => linA(x, "sub")).join("") : `<p class="small mute">Aparece quando um assunto tiver questões antes e depois.</p>`}</section>
+    <section class="card"><h2 style="margin-bottom:4px">Assuntos pra dar atenção</h2><p class="small mute" style="margin-bottom:8px">Menor acerto nas últimas 3 semanas.</p>${atencao.length ? atencao.map(x => linA(x, "at")).join("") + `<button class="btn ghost sm" style="margin-top:10px" data-act="treinarAss" data-m="${esc(atencao[0].m)}" data-a="${esc(atencao[0].a)}">Treinar ${esc(atencao[0].a)}</button>` : `<p class="small mute">Aparece quando você tiver 3 questões de um assunto nas últimas semanas.</p>`}</section></div>`;
+}
+VIEWS.evolucao = vEvolucao; if (!ROTAS.some(r => r[0] === "evolucao")) ROTAS.push(["evolucao"]);
+{ const iM = NAV.findIndex(x => x[0] === "meta"); if (!NAV.some(x => x[0] === "evolucao")) NAV.splice(iM >= 0 ? iM + 1 : NAV.length, 0, ["evolucao", "Evolução", "chart"]); }
+if (!ICON.chart) ICON.chart = '<path d="M4 19h16"/><path d="m5 15 4-4 3 3 6-7"/>';
+Object.assign(ACT, { evoM: b => { U.evoM = b.dataset.v; render(); } });
+document.addEventListener("change", e => { const a = e.target.closest && e.target.closest("[data-evomat]"), n = e.target.closest && e.target.closest("[data-evon]"); if (a) { U.evoMat = a.value; render(); } if (n) { U.evoN = +n.value; render(); } });
+{ const qd0 = qDesempenho; qDesempenho = function () { const h = qd0.apply(this, arguments); return `<a class="card e10-evo" href="#evolucao"><span><b>Evolução semana a semana</b><span class="small mute">Gráfico por área, matéria e assunto</span></span>${I("seta")}</a>` + h; }; }
+
+/* ---------- app no celular, lembrete diário e offline ---------- */
+let PWA_EV = null;
+const ehStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const ehIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); PWA_EV = e; if (rota() === "perfil") render(); });
+window.addEventListener("appinstalled", () => { PWA_EV = null; toast("Gabarita instalada no seu celular", 0); if (rota() === "perfil") render(); });
+if ("serviceWorker" in navigator && location.protocol !== "file:") window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").then(r => { window.__gbSW = r; lembAtualizarSW(); }).catch(e => console.warn("sw", e)); });
+const lemb = () => (S.lemb && typeof S.lemb === "object" ? S.lemb : (S.lemb = { hora: (pcfg().cq && pcfg().cq.ini) || "19:00", notif: false }));
+function estudouHoje() { const d = S.dias[hoje()]; return !!(d && (d.q || d.blocos || d.red || d.foco)); }
+function lembAtualizarSW() {
+  try { const c = navigator.serviceWorker && navigator.serviceWorker.controller; const msg = { tipo: "lemb", hora: lemb().hora, on: !!lemb().notif, estudou: estudouHoje() ? hoje() : "", nome: (S.nome || "").split(" ")[0] }; if (c) c.postMessage(msg); else if (window.__gbSW && window.__gbSW.active) window.__gbSW.active.postMessage(msg); } catch {}
+}
+{ let lembUlt = ""; setInterval(() => { const k = JSON.stringify([lemb().hora, lemb().notif, estudouHoje()]); if (k !== lembUlt) { lembUlt = k; lembAtualizarSW(); } }, 5000); }
+function icsLembrete() {
+  const [h, m] = lemb().hora.split(":").map(Number), d = new Date(), p2 = n => String(n).padStart(2, "0");
+  const data = `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}`, ini = `${data}T${p2(h)}${p2(m)}00`, fimM = h * 60 + m + 30, fim = `${data}T${p2(Math.floor(fimM / 60) % 24)}${p2(fimM % 60)}00`;
+  const url = location.href.split("#")[0];
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Gabarita//Lembrete//PT", "CALSCALE:GREGORIAN", "BEGIN:VEVENT", `UID:gabarita-lembrete-${Date.now()}@gabarita`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
+    `DTSTART;TZID=America/Sao_Paulo:${ini}`, `DTEND;TZID=America/Sao_Paulo:${fim}`, "RRULE:FREQ=DAILY", "SUMMARY:Hora de estudar na Gabarita", `DESCRIPTION:Abra a tela Hoje: ${url}`, `URL:${url}`,
+    "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Hora de estudar na Gabarita", "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "gabarita-lembrete.ics"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+async function lembNotif(on) {
+  const L = lemb();
+  if (on) {
+    if (!("Notification" in window)) { toast("Este navegador não mostra avisos. Use o calendário.", 0); return; }
+    const p = await Notification.requestPermission(); if (p !== "granted") { toast("Sem permissão pra avisar. Dá pra usar o calendário.", 0); L.notif = false; save(); render(); return; }
+    L.notif = true;
+    try { const r = await navigator.serviceWorker.ready; if (r.periodicSync) await r.periodicSync.register("gb-lembrete", { minInterval: 60 * 60 * 1000 }); } catch {}
+  } else L.notif = false;
+  save(); lembAtualizarSW(); render();
+}
+function appHTML() {
+  const inst = ehStandalone(), L = lemb(), temPS = "periodicSync" in (window.ServiceWorkerRegistration ? ServiceWorkerRegistration.prototype : {});
+  const instTxt = inst ? `<p class="small"><b>✅ A Gabarita já está instalada.</b> Ela abre como app e as questões funcionam sem internet.</p>`
+    : PWA_EV ? `<p class="small mute">Fica com ícone na tela inicial, abre em tela cheia e as questões funcionam sem internet.</p><button class="btn sm" data-act="pwaInst">${I("plus")} Instalar no celular</button>`
+    : ehIOS() ? `<p class="small mute">No iPhone: abra no <b>Safari</b>, toque em <b>Compartilhar</b> (o quadrado com a seta) e depois em <b>Adicionar à Tela de Início</b>.</p>`
+    : `<p class="small mute">No Android: abra no <b>Chrome</b>, toque nos <b>três pontinhos</b> e em <b>Instalar app</b> (ou Adicionar à tela inicial).</p>`;
+  return `<section class="card stack e10-app"><h2>App no celular</h2>${instTxt}
+    <h3 style="margin-top:6px">Lembrete diário</h3>
+    <label class="f">Horário<input type="time" data-lembh value="${esc(L.hora)}" step="300"></label>
+    <div class="row"><button class="btn ghost sm" data-act="lembIcs">${I("calendar")} Pôr no calendário do celular</button></div>
+    <p class="small mute">O calendário é o jeito mais certeiro: o celular toca todo dia nesse horário, mesmo com a Gabarita fechada.</p>
+    ${temPS && inst ? `<label class="row e10-tg"><input type="checkbox" data-lembn ${L.notif ? "checked" : ""}> <span class="small">Aviso da própria Gabarita se você ainda não estudou no dia <span class="mute">(o Android decide a hora exata e pode atrasar)</span></span></label>` : ""}
+    <p class="small mute">Questões, aulas do Assaad e resumos ficam guardados no aparelho depois da primeira visita. Sem internet, a IA e o ranking esperam a conexão voltar.</p></section>`;
+}
+function privHTML() { return `<section class="card stack"><h2>Seus dados</h2><p class="small mute">O que a Gabarita guarda, pra quê, e como apagar.</p><a class="btn ghost sm" href="privacidade.html" target="_blank" rel="noopener">Ler a política de privacidade</a></section>`; }
+Object.assign(ACT, {
+  pwaInst: async () => { if (!PWA_EV) return; PWA_EV.prompt(); try { await PWA_EV.userChoice; } catch {} PWA_EV = null; render(); },
+  lembIcs: () => icsLembrete(),
+});
+document.addEventListener("change", e => {
+  const h = e.target.closest && e.target.closest("[data-lembh]"); if (h && /^\d\d:\d\d$/.test(h.value)) { lemb().hora = h.value; save(); lembAtualizarSW(); toast("Horário do lembrete salvo. Se já pôs no calendário, ponha de novo com o horário novo.", 0); }
+  const n = e.target.closest && e.target.closest("[data-lembn]"); if (n) lembNotif(n.checked);
+});
+{ const vp4 = VIEWS.perfil; VIEWS.perfil = () => { const h = vp4(); return h.replace(/(<div class="grid g2">)/, `$1${appHTML()}${privHTML()}`); }; }
+/* aviso enquanto o app está aberto: no horário, se ainda não estudou hoje */
+setInterval(() => { try { const L = lemb(); if (!L.notif || estudouHoje() || S.lembDia === hoje()) return; const t = new Date(), [h, m] = L.hora.split(":").map(Number); if (t.getHours() * 60 + t.getMinutes() < h * 60 + m) return; S.lembDia = hoje(); save(); toast("Hora de estudar! Seu dia está na tela Hoje.", 0); } catch {} }, 60000);
+
+/* ---------- estilos ---------- */
+document.head.insertAdjacentHTML("beforeend", `<style id="e10css">
+.gbL-priv{margin:14px 0 0;text-align:center;font-size:13px}.gbL-priv a{color:var(--mute)}
+.cq-meta{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.gbO-nota.ok10,.chip.ok10{color:#0E7A3F}.gbO-nota.warn10,.chip.warn10{color:#9A5B00}
+.chip.ok10{background:var(--greenS);margin-left:8px;font-size:12px}.chip.warn10{background:var(--amberS);margin-left:8px;font-size:12px}
+.e10-volta{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px;border:2px solid var(--blue)}
+.e10-volta p{margin-top:2px}
+.hj-cont{display:block;font-size:13px;color:var(--mute);margin-top:2px}.hj-cont b{color:var(--ink)}
+.hj-fogo{color:#B45309;font-weight:700}
+.hj-pouco{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:4px 0 10px;flex-wrap:wrap}
+.hj-metaq{display:inline-flex;align-items:center;gap:4px;margin-left:8px}
+.hj-pm{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);background:var(--card);font-weight:700;color:var(--ink);cursor:pointer;line-height:1}
+.hj-pm:hover{background:var(--soft)}
+.hj-dom{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:4px solid #C2410C}
+.pt-chips{margin-top:12px}.pt-h{margin:14px 2px 4px;font-weight:700;font-size:14px;color:var(--ink)}.pt-h span{font-weight:400;color:var(--mute)}.pd-lista li.pt-mais{display:block;color:var(--mute);border:0}.pt-nota{margin:0 2px 12px;font-size:13px;color:var(--mute)}.pd-lista.vai{opacity:.6}
+.evo-h{flex-wrap:wrap;gap:10px;margin-bottom:10px}.evo-h select{padding:7px 10px;border-radius:10px;border:1px solid var(--line2);background:var(--card);font:inherit;font-size:14px}
+.evo-svg{width:100%;height:auto;display:block}.evo-g{stroke:var(--line);stroke-width:1}.evo-t{font-size:12px;fill:var(--mute)}
+.evo-ls{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px}.evo-l{display:inline-flex;align-items:center;gap:6px;font-size:14px}.evo-l i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.evo-a{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.e10-evo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;text-decoration:none;color:inherit}.e10-evo span{display:flex;flex-direction:column}
+.e10-tg{gap:8px;align-items:flex-start}.e10-tg input{margin-top:3px}
+</style>`);
+/* ===== FIM ENTREGA 10 ===== */
 
 try { if (S.crono && S.crono.inicio !== segunda(hoje())) { planVirada(); arquivarSemana(); if (S.plan) planSemana(); else gerarSemana(); save(); } } catch (e) { console.error(e); reportarErro(e, "virada"); }
 try { conquistasCheck(); } catch (e) { console.error(e); }
