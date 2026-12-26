@@ -1617,18 +1617,123 @@ body.ts-cheia .tsala .ts-voz{flex:none}
 .tdark .btn.gbtn{background:#fff;color:#1f1f1f}
 .sync{cursor:pointer}
 
+/* ===== Entrega 9: vozes, Hoje, dia perdido, progresso salvo ===== */
+.vz-ctl{display:flex;gap:6px;margin-top:8px}
+.vz-b{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--line2);background:#fff;color:var(--mc,var(--blue));padding:0;cursor:pointer}
+.vz-b svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vz-b.off{color:var(--dim)}
+.vz-b.on{background:var(--mc,var(--blue));border-color:var(--mc,var(--blue));color:#fff;animation:vzPulso 1.1s ease-in-out infinite}
+.btn.vz-b{width:auto;height:auto;display:inline-flex;border-radius:10px;color:var(--ink2)}
+.btn.vz-b.on{color:#fff;background:var(--mc,var(--blue))}
+@keyframes vzPulso{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--mc,#2148C0) 22%,transparent)}}
+@media (prefers-reduced-motion:reduce){.vz-b.on{animation:none}}
+.vz-sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;flex:none}
+.vz-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.vz-sw span{width:44px;height:26px;border-radius:99px;background:var(--line2);position:relative;transition:background .2s}
+.vz-sw span::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.vz-sw input:checked+span{background:var(--green)}
+.vz-sw input:checked+span::after{transform:translateX(18px)}
+.vz-sw input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.vz-lista{display:grid;gap:10px}
+.vz-m{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;border-left:4px solid var(--mc)}
+.vz-m img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top;background:var(--soft2)}
+.vz-mi{display:grid;gap:4px}
+.vz-mi select{width:100%;min-height:36px;border:1px solid var(--line2);border-radius:9px;padding:0 8px;background:#fff;font-size:13.5px}
+.vz-m .btn{--mc:inherit}
+.sv-st{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.sv-st i{width:10px;height:10px;border-radius:50%;background:var(--dim);margin-top:6px;flex:none}
+.sv-st.ok i{background:var(--green)} .sv-st.alerta i{background:var(--amber)}
+.sv-st div{display:grid}
+.sv-arq{position:relative;cursor:pointer}
+.sv-mais summary{cursor:pointer;color:var(--mute)}
+/* Hoje */
+.hj{max-width:760px;margin:0 auto}
+.hj-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.hj-data{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.hj-m{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh);margin-bottom:12px;border-left:4px solid var(--mc)}
+.hj-m img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;background:color-mix(in srgb,var(--mc) 12%,#fff)}
+.hj-mb b{display:block;font-size:13px;color:var(--mc)}
+.hj-mb p{font-size:15px;line-height:1.4}
+.hj-ouvir{--mc:inherit}
+.hj-perd{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--amberS);border:1px solid #F3D48A;border-radius:14px;padding:12px 14px;margin-bottom:12px;color:var(--ink)}
+.hj-perd>span{display:grid;gap:2px}
+.hj-perd .small{color:var(--ink2)}
+.hj-prog{padding:14px 16px;margin-bottom:12px}
+.hj .bar{display:block;height:8px;border-radius:99px;background:var(--soft2);overflow:hidden}
+.hj-prog .bar{margin-top:10px}
+.hj-prog .bar i{background:var(--green);display:block;height:100%;border-radius:inherit;transition:width .4s}
+.hj-extra .bar i{display:block;height:100%;border-radius:inherit}
+.hj-lista{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.hj-b{display:grid;grid-template-columns:48px 1fr;gap:10px}
+.hj-hora{font-size:14px;line-height:1.25;color:var(--ink2);padding-top:14px;text-align:right}
+.hj-hora span{display:block;font-weight:600;color:var(--dim);font-size:12.5px}
+.hj-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--bc);border-radius:14px;box-shadow:var(--sh);overflow:hidden}
+.hj-b.prox .hj-card{border-color:color-mix(in srgb,var(--bc) 45%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,var(--bc) 14%,transparent),var(--sh)}
+.hj-cab{display:grid;gap:3px;width:100%;text-align:left;background:none;border:0;padding:12px 14px 6px}
+.hj-tp{font-size:12.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.hj-tt{font-size:16px;line-height:1.35}
+.hj-tt b{font-weight:800}
+.hj-sub{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mute)}
+.hj-st{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:12.5px;padding:2px 8px;border-radius:99px}
+.hj-st svg{width:14px;height:14px}
+.hj-st.ok{background:var(--greenS);color:var(--green)}
+.hj-st.and{background:var(--blueS);color:var(--blue)}
+.hj-st.prox{background:color-mix(in srgb,var(--bc) 12%,#fff);color:var(--bc)}
+.hj-pe{display:flex;gap:8px;justify-content:flex-end;padding:6px 12px 12px}
+.hj-b.feito .hj-card{background:var(--soft);box-shadow:none}
+.hj-b.feito .hj-cab{padding-bottom:12px}
+.hj-desm{background:none;border:0;padding:4px 2px;color:var(--mute);font-size:12.5px;text-decoration:underline;cursor:pointer}
+.hj-pe[hidden]{display:none}
+.hj-b.feito .hj-tt{color:var(--mute)}
+.hj-b.feito .hj-hora{color:var(--dim)}
+.hj-corpo{padding:4px 14px 6px;display:grid;gap:10px;border-top:1px dashed var(--line);margin-top:6px;padding-top:12px}
+.hj-aulas{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hj-aula{width:100%;display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+.hj-aula .hk-n{font-weight:800;color:var(--mute);font-variant-numeric:tabular-nums}
+.hj-aula.ok{background:var(--greenS);border-color:#CDEFD9}
+.hj-nt{font-size:13px;font-weight:800;padding:2px 8px;border-radius:8px;background:#fff;border:1px solid var(--line2)}
+.hj-nt.vazio{font-weight:600;color:var(--dim)}
+.hj-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hj-notas{display:grid;gap:4px;background:var(--soft);border-radius:10px;padding:10px 12px}
+.hj-notas p{font-size:14px}
+.hj-lado{display:grid;gap:12px}
+.hj-rev{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.hj-rev:first-of-type{border-top:0}
+.hj-vazio h2{margin-bottom:6px}
+.hj-rod{text-align:center;margin-top:18px}
+@media (min-width:980px){.hj{max-width:1080px;display:grid;grid-template-columns:minmax(0,1fr) 330px;column-gap:24px;align-items:start}.hj>*{grid-column:1}.hj-lado{grid-column:2;grid-row:2/span 5;position:sticky;top:84px}.hj-rod{grid-column:1/-1}}
+/* dia perdido */
+#modal .card:has(.pd){text-align:left;max-width:480px;max-height:calc(100dvh - 32px);overflow:auto}
+.pd{width:100%;text-align:left;display:block}
+.pd-top{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;margin-bottom:12px}
+.pd-top img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;background:color-mix(in srgb,var(--mc) 12%,#fff);border:2px solid var(--mc)}
+.pd-bal{background:var(--soft);border-radius:4px 16px 16px 16px;padding:10px 12px}
+.pd-bal b{display:block;font-size:13px;color:var(--mc)}
+.pd-bal p{font-size:15.5px;line-height:1.4}
+.pd-bal .vz-b{--mc:inherit}
+.pd-lista{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:4px}
+.pd-lista li>.small{color:var(--mute)!important}
+.pd-lista li{display:grid;grid-template-columns:34px auto 1fr auto;gap:8px;align-items:baseline;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.pd-lista li>span:nth-child(3){color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd-lista li.mais{display:block;border:0}
+.pd-op{display:grid;gap:3px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line2);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.pd-op b{font-size:15.5px}
+.pd-op span{font-size:13.5px;color:var(--ink2)}
+.pd-op:hover,.pd-op:focus-visible{border-color:var(--mc)}
+.pl-mov{opacity:.5;position:relative}
+.pl-mov::after{content:attr(data-mov);position:absolute;right:0;top:12px;font-size:11.5px;font-weight:700;color:var(--mute);background:var(--soft2);padding:1px 7px;border-radius:99px}
 </style>
 </head>
 <body>
 <header class="topbar">
   <button class="ibtn" data-act="menu" aria-label="Abrir menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <a class="logo" href="#inicio"><span class="dot"><i></i></span>Gabarita</a>
+  <a class="logo" href="#hoje"><span class="dot"><i></i></span>Gabarita</a>
   <nav class="tnav" id="tnav" aria-label="Principais"></nav>
   <div class="tright" id="tright"></div>
 </header>
 <main><div id="view"></div></main>
 <nav class="tabbar" aria-label="Atalhos">
-  <a href="#inicio"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Início</a>
+  <a href="#hoje"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Hoje</a>
   <a href="#plano"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>Cronograma</a>
   <a href="#questoes"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Questões</a>
   <a href="#disciplinas"><svg class="i" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Disciplinas</a>
@@ -1637,7 +1742,7 @@ body.ts-cheia .tsala .ts-voz{flex:none}
 <a class="fab" id="fab" href="#tutor" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span>Tutor IA</span></a>
 <div class="scrim" id="scrim" data-act="menuFechar"></div>
 <aside class="drawer" id="drawer" aria-label="Menu">
-  <div class="dh"><a class="logo" href="#inicio"><span class="dot"><i></i></span>Gabarita</a><button class="ibtn" data-act="menuFechar" aria-label="Fechar menu"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dh"><a class="logo" href="#hoje"><span class="dot"><i></i></span>Gabarita</a><button class="ibtn" data-act="menuFechar" aria-label="Fechar menu"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <nav class="nav" id="nav" aria-label="Seções"></nav>
   <div class="tools" id="tools"></div>
   <div class="foot"><span class="sync"><i></i><span>Salvo neste aparelho</span></span></div>
@@ -3363,18 +3468,74 @@ const save = () => {
 };
 
 /* ================= nuvem (db) ================= */
-let NUVEM = null, gravando = false, pendente = false;
-const syncUI = on => { document.querySelectorAll(".sync").forEach(el => { el.classList.toggle("on", on); el.querySelector("span").textContent = on ? "Salvo na sua conta" : "Salvo neste aparelho"; }); };
+let NUVEM = null, gravando = false, pendente = false, ultEnviado = 0;
+const syncUI = on => { const off = typeof navigator !== "undefined" && navigator.onLine === false; document.querySelectorAll(".sync").forEach(el => { el.classList.toggle("on", on && !off); el.querySelector("span").textContent = off ? "Sem internet: salvo no aparelho" : on ? "Salvo na sua conta" : "Salvo neste aparelho"; }); };
+/* "sinc" = a última versão que este aparelho sabe que está na conta. Serve pra saber se os dois lados mudaram. */
+const SINC_K = "gabarita-sinc";
+const sincLer = () => { try { return +(localStorage.getItem(SINC_K) || 0) || 0; } catch { return 0; } };
+const sincMarcar = u => { try { localStorage.setItem(SINC_K, String(u || 0)); localStorage.setItem(SINC_K + "-t", String(Date.now())); } catch {} };
 async function nuvemSalvar() {
   if (!NUVEM) return;
   if (gravando) { pendente = true; return; }
   gravando = true;
-  try { await NUVEM.set({ json: JSON.stringify(S), upd: S.upd }); syncUI(true); }
+  const u = S.upd || Date.now(); ultEnviado = u;
+  try { await NUVEM.set({ json: JSON.stringify(S), upd: u }); sincMarcar(u); syncUI(true); }
   catch (e) { if (e && e.code === "invalid_argument") NUVEM = null; syncUI(false); }
   gravando = false;
   if (pendente) { pendente = false; nuvemSalvar(); }
 }
-(async () => {
+/* junta o progresso de dois aparelhos: a base é a versão mais nova, e o que foi estudado nos dois lados fica */
+function mesclar(A, B) {
+  const ob = v => v && typeof v === "object" && !Array.isArray(v);
+  if ((A.reset || 0) > (B.upd || 0)) return A;
+  if ((B.reset || 0) > (A.upd || 0)) return B;
+  const R = JSON.parse(JSON.stringify(A));
+  const uniao = (a, b) => { const o = ob(a) ? { ...a } : {}; if (ob(b)) for (const k in b) { const s = new Set([...(Array.isArray(o[k]) ? o[k] : []), ...(Array.isArray(b[k]) ? b[k] : [])]); o[k] = [...s].sort((x, y) => x - y); } return o; };
+  R.hkv = uniao(A.hkv, B.hkv);
+  R.hkp = uniao(A.hkp, B.hkp); for (const t in R.hkp) { R.hkp[t] = R.hkp[t].filter(n => !(R.hkv[t] || []).includes(n)); if (!R.hkp[t].length) delete R.hkp[t]; }
+  R.hkn = ob(A.hkn) ? { ...A.hkn } : {}; if (ob(B.hkn)) for (const k in B.hkn) { const a = R.hkn[k], b = B.hkn[k]; if (!a || ((b.ts || 0) > (a.ts || 0)) || (!a.ts && !b.ts && (b.d || "") > (a.d || ""))) R.hkn[k] = b; }
+  for (const c of ["vistos", "resp", "chk", "chkQ", "conq"]) if (ob(B[c])) { R[c] = ob(R[c]) ? R[c] : {}; for (const k in B[c]) if (R[c][k] === undefined) R[c][k] = B[c][k]; }
+  if (ob(B.rev)) { R.rev = ob(R.rev) ? R.rev : {}; for (const k in B.rev) { const a = R.rev[k], b = B.rev[k]; if (!a || (b.n || 0) > (a.n || 0)) R.rev[k] = b; } }
+  if (ob(B.dias)) { R.dias = ob(R.dias) ? R.dias : {}; for (const k in B.dias) { const a = R.dias[k], b = B.dias[k]; if (!a) { R.dias[k] = b; continue; } for (const f in b) { if (typeof b[f] === "number") a[f] = Math.max(a[f] || 0, b[f]); else if (ob(b[f])) a[f] = { ...b[f], ...(ob(a[f]) ? a[f] : {}) }; } } }
+  R.xp = Math.max(A.xp || 0, B.xp || 0);
+  if (A.crono && B.crono && A.crono.inicio === B.crono.inicio && Array.isArray(A.crono.semana) && Array.isArray(B.crono.semana)) {
+    R.crono.semana.forEach((d, i) => { const o = B.crono.semana[i]; if (!o || !Array.isArray(o.blocos)) return; d.blocos.forEach(b => { const c = o.blocos.find(x => (x.qk || "") === (b.qk || "") && x.ini === b.ini && x.mat === b.mat); if (c) { if (c.feito) b.feito = true; if (c.mov) b.mov = 1; if (c.pul) b.pul = 1; } }); });
+  } else if (B.crono && (!A.crono || (B.crono.inicio || "") > (A.crono.inicio || ""))) { R.crono = B.crono; if (B.plan) R.plan = B.plan; }
+  if (R.plan && B.plan && ob(B.plan.feitos) && (R.plan.criado || "") === (B.plan.criado || "")) R.plan.feitos = { ...B.plan.feitos, ...(R.plan.feitos || {}) };
+  return R;
+}
+function nuvemReceber(r) {
+  const ru = r.upd || 0, lu = S.upd || 0, sinc = sincLer();
+  if (ru === lu) { sincMarcar(ru); return false; }
+  let R; try { R = reparar(JSON.parse(r.json)); } catch { return false; }
+  if (ru > lu) {
+    if (lu > sinc && lu) { S = reparar(mesclar(R, S)); sincMarcar(ru); save(); }
+    else { S = R; try { localStorage.setItem(KEY, r.json); } catch {} sincMarcar(ru); }
+    return true;
+  }
+  if (ru > sinc) { S = reparar(mesclar(S, R)); sincMarcar(ru); save(); return true; }
+  nuvemSalvar(); return false;
+}
+let nuvemLigando = false, nuvemTent = 0, nuvemRenderT = null;
+function nuvemRender() {
+  clearTimeout(nuvemRenderT);
+  const ocupado = document.getElementById("gbE") || document.querySelector("#modal.on") || (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
+  if (ocupado) { nuvemRenderT = setTimeout(nuvemRender, 1500); return; }
+  try { render(); } catch {}
+}
+function nuvemOuvir(ref) {
+  if (!ref.onSnapshot) return;
+  ref.onSnapshot(s => {
+    if (!s || !s.exists || (s.metadata && s.metadata.hasPendingWrites)) return;
+    const r = s.data() || {};
+    if ((r.upd || 0) === ultEnviado) { sincMarcar(r.upd); return; }
+    if ((r.upd || 0) <= sincLer()) return;
+    if (nuvemReceber(r)) nuvemRender();
+  }, () => {});
+}
+async function nuvemIniciar() {
+  if (NUVEM || nuvemLigando) return;
+  nuvemLigando = true; let ligou = false;
   try {
     if (!window.claude || !claude.use) return;
     const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
@@ -3383,14 +3544,10 @@ async function nuvemSalvar() {
     if (!id) return;
     const ref = db.doc("data/users/" + id + "/estado");
     const snap = await ref.get();
-    NUVEM = ref;
-    if (snap.exists) {
-      const r = snap.data();
-      if ((r.upd || 0) > (S.upd || 0)) {
-        try { S = reparar(JSON.parse(r.json)); localStorage.setItem(KEY, r.json); } catch {} render();
-      } else if ((S.upd || 0) > (r.upd || 0)) nuvemSalvar();
-    } else if (S.upd) nuvemSalvar();
+    NUVEM = ref; ligou = true;
+    if (snap.exists) { if (nuvemReceber(snap.data())) render(); } else if (S.upd) nuvemSalvar();
     syncUI(true);
+    try { nuvemOuvir(ref); } catch {}
     try {
       const rq = db.doc("data/users/" + id + "/questoes"), sq = await rq.get();
       NUVEMQ = rq;
@@ -3404,7 +3561,12 @@ async function nuvemSalvar() {
       } else if (QIA.length) saveQIA();
     } catch {}
   } catch { syncUI(false); }
-})();
+  finally {
+    nuvemLigando = false;
+    if (!ligou && window.gbAuth && window.gbAuth.user) setTimeout(nuvemIniciar, Math.min(60000, 5000 * ++nuvemTent));
+  }
+}
+nuvemIniciar();
 
 /* ================= IA ================= */
 let IA = null, IAimg = false;
@@ -3640,7 +3802,7 @@ let FOCO = { preset: "25", dur: 25, pausa: 5, fase: "foco", restante: 25 * 60, r
 
 /* ================= rotas ================= */
 const ROTAS = ["inicio", "plano", "questoes", "disciplinas", "diagnostico", "simulado", "materiais", "flashcards", "redacao", "foco", "jogos", "conquistas", "perfil", "tutor", "ranking"].map(r => [r]);
-const rota = () => { const h = location.hash.slice(1); return ROTAS.some(r => r[0] === h) ? h : "inicio"; };
+const rota = () => { const h = location.hash.slice(1); return ROTAS.some(r => r[0] === h) ? h : ROTAS.some(r => r[0] === "hoje") ? "hoje" : "inicio"; };
 const navHTML = () => NAV.map(r => `<a href="#${r[0]}" ${rota() === r[0] ? 'aria-current="page"' : ""}>${I(r[2])}${r[1]}${r[0] === "diagnostico" && !S.diag ? '<span class="tag">Novo</span>' : ""}</a>`).join("");
 
 /* ================= INÍCIO ================= */
@@ -7006,10 +7168,11 @@ function onbHTML() {
       : `<button type="button" class="gbL-btn" data-ge="prox" ${passoValido() ? "" : "disabled"}>Continuar</button>`}</footer>
   </div>`;
 }
-function falar(txt, exp) {
+function falarOnb(txt, exp) {
   const el = document.querySelector("#gbE .gbO-txt"); if (!el) return;
   clearInterval(E.typing);
   if (exp) trocarExp(exp);
+  try { if (window.VOZ) VOZ.fixa(txt, E.d && E.d.mentor, el.closest(".gbO-fala")); } catch {}
   if (reduzMov()) { el.textContent = txt; return; }
   let i = 0; el.textContent = ""; el.classList.add("dig");
   E.typing = setInterval(() => { i += 2; el.textContent = txt.slice(0, i); if (i >= txt.length) { clearInterval(E.typing); el.classList.remove("dig"); } }, 24);
@@ -7030,7 +7193,7 @@ function mostrarOnb(dir) {
   if (dir && !reduzMov()) raiz.classList.add(dir > 0 ? "vem" : "volta");
   if (p !== "mentor") {
     raiz.querySelector(".gbO-mentor").classList.add("entra");
-    setTimeout(() => falar(fala(p, E.d.mentor)), reduzMov() ? 0 : 260);
+    setTimeout(() => falarOnb(fala(p, E.d.mentor)), reduzMov() ? 0 : 260);
     const inp = raiz.querySelector(".gbO-resp input:not([type=date])"); if (inp && matchMedia("(min-width: 700px)").matches) setTimeout(() => inp.focus(), 350);
   }
 }
@@ -7053,7 +7216,7 @@ function concluirOnb(ir) {
   save();
   try { if (S.plan) planSemana(); } catch {}
   try { fx("bloco"); } catch {}
-  location.hash = ir === "diagnostico" ? "diagnostico" : "inicio";
+  location.hash = ir === "diagnostico" ? "diagnostico" : "hoje";
   gbEFechar();
 }
 function abrirTrocaMentor() { E.trocar = true; E.d = onbDados(); E.passo = 0; mostrarOnb(); }
@@ -7074,7 +7237,7 @@ document.addEventListener("click", ev => {
   if (a === "prox") {
     if (!passoValido()) return; toque();
     if (E.trocar && PASSOS[E.passo] === "mentor") { S.mentor = E.d.mentor; save(); E.trocar = false; toast(`${MENTORES[S.mentor].nome} agora é seu mentor`, 0); gbEFechar(); return; }
-    if (PASSOS[E.passo] === "mentor") { E.passo++; mostrarOnb(1); setTimeout(() => falar(fala("escolheu", E.d.mentor) + " " + fala("nome", E.d.mentor), "feliz"), reduzMov() ? 0 : 280); setTimeout(() => trocarExp("normal"), 2600); return; }
+    if (PASSOS[E.passo] === "mentor") { E.passo++; mostrarOnb(1); setTimeout(() => falarOnb(fala("escolheu", E.d.mentor) + " " + fala("nome", E.d.mentor), "feliz"), reduzMov() ? 0 : 280); setTimeout(() => trocarExp("normal"), 2600); return; }
     E.passo = Math.min(PASSOS.length - 1, E.passo + 1); mostrarOnb(1); return;
   }
   if (a === "volta") { E.passo = Math.max(0, E.passo - 1); mostrarOnb(-1); toque(); return; }
@@ -7082,7 +7245,7 @@ document.addEventListener("click", ev => {
   if (a === "set") {
     const k = b.dataset.k; let v = b.dataset.v; if (k === "min") v = Number(v);
     E.d[k] = v; toque(); atualizarResp();
-    if (k === "curso" && v !== "custom" && v !== "igual") { const mt = METAS.find(x => x.id === v); if (mt) { const n = E.d.mentor; falar(n === "bia" ? `${fmtNota(mt.corte)} pontos. Parece muito, mas a gente chega lá juntos!` : n === "rafa" ? `Meta: ${fmtNota(mt.corte)} pontos. Anotado.` : `${fmtNota(mt.corte)} pontos. É alto. Por isso começamos hoje.`, "orgulhoso"); } }
+    if (k === "curso" && v !== "custom" && v !== "igual") { const mt = METAS.find(x => x.id === v); if (mt) { const n = E.d.mentor; falarOnb(n === "bia" ? `${fmtNota(mt.corte)} pontos. Parece muito, mas a gente chega lá juntos!` : n === "rafa" ? `Meta: ${fmtNota(mt.corte)} pontos. Anotado.` : `${fmtNota(mt.corte)} pontos. É alto. Por isso começamos hoje.`, "orgulhoso"); } }
     return;
   }
   if (a === "dia") { const i = Number(b.dataset.i), L = E.d.dias; E.d.dias = L.includes(i) ? L.filter(x => x !== i) : L.concat(i).sort(); toque(); atualizarResp(); return; }
@@ -8578,7 +8741,7 @@ Object.assign(ACT, {
   hkMEst: b => { if (!U.hkNt) return; U.hkNt.e = +b.dataset.e; document.querySelectorAll("[data-act=hkMEst]").forEach(x => x.setAttribute("aria-pressed", x === b)); },
   hkMNota: b => { if (!U.hkNt) return; const v = b.dataset.v === "" ? null : +b.dataset.v; U.hkNt.nota = v; hkNotaUI(); },
   hkMSalvar: () => { const x = U.hkNt; if (!x) return; const t = (document.querySelector("[data-hkmt]") || {}).value || "", k = x.tag + "|" + x.n, N = hkN();
-    if (x.nota == null && !t.trim()) delete N[k]; else N[k] = { ...(x.nota != null ? { n: x.nota } : {}), ...(t.trim() ? { t: t.trim().slice(0, 1500) } : {}), d: hoje() };
+    if (x.nota == null && !t.trim()) delete N[k]; else N[k] = { ...(x.nota != null ? { n: x.nota } : {}), ...(t.trim() ? { t: t.trim().slice(0, 1500) } : {}), d: hoje(), ts: Date.now() };
     hkSetVou(x.tag, x.n, x.e === 1); hkMarcar(x.tag, [x.n], x.e === 2); U.hkNt = null; save(); $("#modal").classList.remove("on"); toast("Salvo", 0); render(); },
   hkAula: b => { const t = b.dataset.t, n = +b.dataset.n; hkMarcar(t, [n], !hkVista(t, n)); save(); render(); },
   hkTodas: b => { const c = hkCap(b.dataset.t); if (!c) return; const todas = (hkV()[c.tag] || []).length === c.aulas.length; hkMarcar(c.tag, c.aulas.map(a => a[0]), !todas); if (!todas) delete hkP()[c.tag]; save(); render(); },
@@ -9048,6 +9211,468 @@ FASE_NOME.base = "Teoria"; FASE_NOME.apr = "Prática"; FASE_NOME.reta = "Reta fi
   };
   ACT.pAbrirCfg = () => { U.pcfgOpen = true; render(); cqAbrir(); };
 }
+
+/* ================= ENTREGA 9: vozes dos mentores, tela Hoje, dia perdido e progresso salvo ================= */
+
+/* ---------- vozes: leitura em voz alta do próprio aparelho (Google/sistema), sem custo e sem internet quando a voz é local ---------- */
+const VOZ = (() => {
+  const ok = typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+  const PERFIL = { bia: { sexo: "f", pitch: 1.12, rate: 1.02 }, rafa: { sexo: "m", pitch: 1, rate: 1.08 }, marta: { sexo: "f", pitch: .86, rate: .9 } };
+  const FEM = /luciana|francisca|thalita|maria|vit[oó]ria|raquel|fernanda|leila|yara|manuela|brenda|elza|giovanna|let[ií]cia|camila|joana|helo[ií]sa|female|feminin|mulher|google portugu/i;
+  const MASC = /ant[oô]nio|daniel|felipe|donato|f[aá]bio|humberto|j[uú]lio|nicolau|val[eé]rio|ricardo|thiago|paulo|marcos|\bmale\b|masculin|homem/i;
+  const NAT = /natural|neural|online|enhanced|premium|aprimorad|google/i;
+  let vozes = [], seq = 0, ult = null, desbloq = false;
+  const cfg = () => { if (!S.voz || typeof S.voz !== "object" || Array.isArray(S.voz)) S.voz = { on: true, sel: {} }; if (!S.voz.sel || typeof S.voz.sel !== "object") S.voz.sel = {}; if (typeof S.voz.on !== "boolean") S.voz.on = true; return S.voz; };
+  const carregar = () => { try { vozes = (speechSynthesis.getVoices() || []).slice(); } catch { vozes = []; } return vozes; };
+  if (ok) { carregar(); try { speechSynthesis.addEventListener("voiceschanged", () => { const n = vozes.length; carregar(); if (!n && vozes.length && rota() === "perfil" && !document.querySelector("#modal.on")) render(); }); } catch { try { speechSynthesis.onvoiceschanged = carregar; } catch {} } }
+  const esperar = () => vozes.length ? Promise.resolve() : new Promise(r => { let n = 0; const t = setInterval(() => { if (carregar().length || ++n > 15) { clearInterval(t); r(); } }, 100); });
+  const pt = () => { const a = vozes.filter(v => /^pt[-_]BR/i.test(v.lang)); return a.length ? a : vozes.filter(v => /^pt/i.test(v.lang)); };
+  const sexoDe = v => FEM.test(v.name) ? "f" : MASC.test(v.name) ? "m" : "";
+  const idDe = v => v.voiceURI || v.name;
+  function escolher(m, soLocal) {
+    const P = PERFIL[m] || PERFIL.bia; let L = pt(); if (soLocal) L = L.filter(v => v.localService);
+    if (!L.length) return { v: null, sexoOk: P.sexo === "f" };
+    const s = !soLocal && cfg().sel[m];
+    if (s) { const v = L.find(x => idDe(x) === s); if (v) return { v, sexoOk: (sexoDe(v) || "f") === P.sexo, manual: true }; }
+    const nota = v => { const sx = sexoDe(v); return (sx === P.sexo ? 10 : !sx ? (P.sexo === "f" ? 4 : 2) : 0) + (NAT.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 1 : 0) + (v.localService ? .5 : 0); };
+    const v = L.slice().sort((a, b) => nota(b) - nota(a))[0];
+    return { v, sexoOk: (sexoDe(v) || "f") === P.sexo };
+  }
+  const limpar = t => String(t || "")
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, "")
+    .replace(/Prof\.ª/g, "Professora").replace(/\bProf\.(?=\s)/g, "Professor")
+    .replace(/(\d+)h(\d{2})\b/g, "$1 hora e $2").replace(/(\d+)\s?h\b/g, "$1 horas").replace(/(\d+)\s?min\b/g, "$1 minutos")
+    .replace(/[*#_>`~|]/g, "").replace(/\s+/g, " ").trim();
+  const pedacos = t => { const fr = t.split(/(?<=[.!?…:])\s+/), out = []; let cur = ""; for (const f of fr) { if ((cur + " " + f).trim().length > 190 && cur) { out.push(cur.trim()); cur = f; } else cur = (cur + " " + f).trim(); } if (cur) out.push(cur.trim()); return out; };
+  function marcar(btn, on) { if (!btn) return; btn.classList.toggle("on", on); if (on) btn.dataset.tocando = 1; else delete btn.dataset.tocando; }
+  function para() {
+    seq++; if (!ok) return;
+    try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch {}
+    document.querySelectorAll(".ts-ouvir.on,.vz-b.on").forEach(b => marcar(b, false));
+  }
+  async function diz(txt, m, o = {}) {
+    if (!ok) { if (!o.auto) toast("Seu navegador não tem leitura em voz alta.", 0); return false; }
+    if (o.auto && !cfg().on) return false;
+    const limpo = limpar(txt); if (!limpo) return false;
+    para(); const id = seq; m = PERFIL[m] ? m : "bia"; ult = { txt, m };
+    await esperar(); if (id !== seq) return false;
+    const tocar = soLocal => {
+      const P = PERFIL[m], e = escolher(m, soLocal), partes = pedacos(limpo);
+      marcar(o.btn, true);
+      partes.forEach((p, i) => {
+        const u = new SpeechSynthesisUtterance(p);
+        u.lang = (e.v && e.v.lang) || "pt-BR"; if (e.v) u.voice = e.v;
+        u.pitch = Math.max(.1, Math.min(2, P.pitch * (m === "rafa" && !e.sexoOk ? .72 : 1))); u.rate = P.rate;
+        if (i === partes.length - 1) u.onend = () => { if (id !== seq) return; marcar(o.btn, false); if (o.fim) o.fim(); };
+        u.onerror = ev => {
+          if (id !== seq) return;
+          const er = ev && ev.error;
+          if (er === "interrupted" || er === "canceled") return;
+          if (!soLocal && e.v && !e.v.localService && i === 0) { try { speechSynthesis.cancel(); } catch {} tocar(true); return; }
+          marcar(o.btn, false); if (o.fim) o.fim();
+        };
+        try { speechSynthesis.speak(u); } catch {}
+      });
+    };
+    tocar(false);
+    return true;
+  }
+  /* controles pequenos dentro do balão do mentor: repetir e ligar/desligar */
+  const ICO_REP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 3.5v5h5"/></svg>';
+  const ICO_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+  const ICO_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>';
+  function controles(box, txt, m) {
+    if (!ok || !box) return;
+    let c = box.querySelector(".vz-ctl");
+    if (!c) { box.insertAdjacentHTML("beforeend", `<div class="vz-ctl"><button type="button" class="vz-b vz-rep" aria-label="Ouvir de novo">${ICO_REP}</button><button type="button" class="vz-b vz-tg" aria-pressed="true"></button></div>`); c = box.querySelector(".vz-ctl"); }
+    c.dataset.txt = txt; c.dataset.m = m || "";
+    const tg = c.querySelector(".vz-tg"), on = cfg().on;
+    tg.innerHTML = on ? ICO_ON : ICO_OFF; tg.setAttribute("aria-pressed", on); tg.setAttribute("aria-label", on ? "Voz ligada. Toque pra desligar" : "Voz desligada. Toque pra ligar"); tg.classList.toggle("off", !on);
+  }
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest && ev.target.closest(".vz-ctl .vz-b"); if (!b) return;
+    ev.stopPropagation(); const c = b.closest(".vz-ctl"), txt = c.dataset.txt, m = c.dataset.m;
+    if (b.classList.contains("vz-rep")) { diz(txt, m, { btn: b }); return; }
+    const v = cfg(); v.on = !v.on; save();
+    document.querySelectorAll(".vz-ctl").forEach(x => controles(x.parentElement, x.dataset.txt, x.dataset.m));
+    if (v.on) diz(txt, m); else para();
+    toast(v.on ? "Voz dos mentores ligada" : "Voz desligada. Eles só falam quando você toca no alto-falante.", 0);
+  }, true);
+  /* iPhone e alguns Android só liberam a voz depois do primeiro toque na tela */
+  const liberar = () => { if (desbloq || !ok) return; desbloq = true; try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } catch {} };
+  document.addEventListener("pointerdown", liberar, { once: true, capture: true });
+  window.addEventListener("hashchange", para);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) para(); });
+  return { ok, cfg, diz, para, controles, escolher, pt, sexoDe, idDe, limpar, PERFIL, carregar, fixa: (txt, m, box) => { if (box) controles(box, txt, m); return diz(txt, m, { auto: true }); }, ultima: () => ult };
+})();
+window.VOZ = VOZ;
+
+/* fala do cronograma: digita e lê */
+{ const cf0 = cqFalar; cqFalar = function () { cf0.apply(this, arguments); const el = document.querySelector("#gbE .cq-fala"); if (!el) return; const txt = (CQ_FALA[CQ_PASSOS[CQ.passo]] || {})[cqMentor()] || ""; VOZ.fixa(txt, cqMentor(), el.closest(".gbO-fala")); }; }
+{ const gf0 = gbEFechar; gbEFechar = function () { VOZ.para(); return gf0.apply(this, arguments); }; }
+/* o 🔊 do tutor passa a usar a voz escolhida de cada mentor */
+falar = function (txt, btn, fim) {
+  if (btn && btn.dataset.tocando) { VOZ.para(); return; }
+  VOZ.diz(txt, mentorAtual() || "rafa", { btn, fim });
+};
+
+/* ---------- datas e textos ---------- */
+const hjDataLonga = k => { try { const s = parseD(k).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }); return s.charAt(0).toUpperCase() + s.slice(1); } catch { return k; } };
+const hjDiaCurto = k => { try { const s = parseD(k).toLocaleDateString("pt-BR", { weekday: "long" }).replace("-feira", ""); return s; } catch { return k; } };
+const hjDur = m => m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, "0") : ""}` : `${m} min`;
+const hjListaDias = ds => { const u = [...new Set(ds)].sort().map(hjDiaCurto); return u.length <= 1 ? (u[0] || "") : u.slice(0, -1).join(", ") + " e " + u[u.length - 1]; };
+
+/* ---------- dia perdido: o que ficou pra trás ---------- */
+function perdidos() {
+  if (!S.plan || !S.crono || !S.crono.plan || S.crono.inicio !== segunda(hoje())) return [];
+  const out = [];
+  S.crono.semana.forEach((d, i) => { if (!d || d.data >= hoje()) return; d.blocos.forEach((b, j) => { if (b.feito || b.pul || b.mov || b.tipo === "flash") return; out.push({ i, j, b, data: d.data }); }); });
+  return out;
+}
+const perdV = () => (S.perdV && Array.isArray(S.perdV.itens) && S.perdV.itens.length ? S.perdV : null);
+function perdTudo() {
+  const a = perdidos().map(x => ({ tipo: x.b.tipo, mat: x.b.mat, t: x.b.item && x.b.item.hk ? x.b.item.hk.cap : x.b.assunto, min: x.b.min, data: x.data, rot: hjTipo(x.b), cur: x })), v = perdV();
+  return a.concat(v ? v.itens.map(x => ({ ...x, vir: 1 })) : []);
+}
+/* na virada da semana, guarda o que ficou sem fazer antes de devolver as aulas pra fila */
+{ const pv0 = planVirada; planVirada = function () {
+  try {
+    if (S.plan && S.crono && S.crono.plan && S.crono.inicio < segunda(hoje())) {
+      const it = [];
+      for (const d of S.crono.semana) for (const b of d.blocos) { if (b.feito || b.pul || b.mov || b.tipo === "flash" || d.data >= hoje()) continue;
+        it.push({ tipo: b.tipo, mat: b.mat, t: b.item && b.item.hk ? b.item.hk.cap : b.assunto, min: b.min, data: d.data, rot: hjTipo(b), k: b.item ? b.item.k : "", qk: b.qk || "", hk: b.item && b.item.hk ? { tag: b.item.hk.tag, nums: b.item.hk.nums || [] } : null,
+          rev: b.tipo === "rev" ? { k: b.qk, t: b.assunto, m: b.mat, a: b.area, ass: b.ass, n: +((String(b.k || "").match(/\d+/) || [1])[0]) } : null }); }
+      if (it.length) S.perdV = { de: S.crono.inicio, itens: it.slice(0, 30), t: Date.now() };
+    }
+  } catch (e) { console.error(e); }
+  return pv0.apply(this, arguments);
+}; }
+/* revisões atrasadas entram no primeiro dia de estudo que for montado de novo */
+{ const rd0 = revDoDia; revDoDia = function (P, d) {
+  const out = rd0.apply(this, arguments), A = Array.isArray(P.revAtras) ? P.revAtras : [];
+  if (A.length && d >= hoje() && d === (P.revAtrasDia || hoje())) for (const r of A) if (out.length < 5 && !out.some(o => o.k === r.k)) out.push(r);
+  return out;
+}; }
+/* tempo extra do encaixe: estica o fim da última janela do dia (no máximo 30 min). O que não coube nesta semana fica guardado e entra na próxima. */
+function encaixeHojeCabe(P) {
+  const hi = (parseD(hoje()).getDay() + 6) % 7, js = P.cfg.jan[hi] || []; if (!js.length) return false;
+  const t = new Date(), agora = t.getHours() * 60 + t.getMinutes();
+  return agora < hm(js[js.length - 1].f) - 30;
+}
+function encaixeDias(P, minutos, base) {
+  const out = []; let falta = minutos; const hi = (parseD(hoje()).getDay() + 6) % 7, hojeFeito = (blocosHoje() || []).some(b => b.feito);
+  for (let k = 0; k < 120 && falta > 0; k++) {
+    const data = addD(hoje(), k), i = (hi + k) % 7; if (data > P.cfg.prova) break;
+    if (!P.cfg.jan[i] || !P.cfg.jan[i].length) continue;
+    if (k === 0 && (hojeFeito || !encaixeHojeCabe(P))) continue;
+    const ja = base && data < addD(segunda(hoje()), 7) ? (+base[i] || 0) : 0, pode = Math.max(0, 30 - ja); if (!pode) continue;
+    const e = Math.min(pode, Math.ceil(falta / 5) * 5); out.push([data, e]); falta -= e;
+  }
+  return out;
+}
+{ const ps0 = planSemana; planSemana = function (manter) {
+  const P = S.plan, ini = segunda(hoje()), mesma = S.crono && S.crono.inicio === ini;
+  let ex = manter && mesma && S.crono.extra ? S.crono.extra : null, gastou = 0;
+  if (P && !mesma && (+P.encaixe || 0) > 0) {
+    ex = {}; for (const [d, e] of encaixeDias(P, +P.encaixe, null)) { if (d >= addD(ini, 7)) break; ex[(parseD(d).getDay() + 6) % 7] = e; gastou += e; }
+    if (!gastou) ex = null;
+  }
+  let jan0 = null;
+  if (P && ex) {
+    jan0 = P.cfg.jan;
+    P.cfg.jan = jan0.map((js, i) => { const e = +ex[i] || 0; if (!e || !js.length) return js; const c = js.map(j => ({ ...j })), L = c[c.length - 1], lim = 23 * 60 + 30; let f = hm(L.f) + e;
+      if (f > lim) { const sobra = f - lim; f = lim; c[0].i = mh(Math.max(5 * 60, hm(c[0].i) - sobra)); } L.f = mh(f); return c; });
+  }
+  try { return ps0.apply(this, arguments); }
+  finally {
+    if (jan0) P.cfg.jan = jan0;
+    if (ex && S.crono && S.crono.inicio === ini) S.crono.extra = ex;
+    if (gastou && P) P.encaixe = Math.max(0, (+P.encaixe || 0) - gastou);
+  }
+}; }
+function perdDiaRevs(P) {
+  const hi = (parseD(hoje()).getDay() + 6) % 7, hojeFeito = (blocosHoje() || []).some(b => b.feito);
+  for (let i = hojeFeito ? hi + 1 : hi; i < 7; i++) if (P.cfg.jan[i] && P.cfg.jan[i].length) return addD(segunda(hoje()), i);
+  return addD(segunda(hoje()), 7);
+}
+function perdSimular() {
+  const P = S.plan; if (!P) return null;
+  const it = perdTudo(), totEst = it.filter(x => x.tipo === "est").reduce((s, x) => s + (x.min || 0), 0);
+  const minEst = totEst - it.filter(x => x.tipo === "est" && x.vir).reduce((s, x) => s + (x.min || 0), 0);
+  const base = (S.crono && S.crono.inicio === segunda(hoje()) && S.crono.extra) || {};
+  const dias = encaixeDias(P, totEst + (+P.encaixe || 0), base).filter((x, k, a) => { let soma = 0; for (let n = 0; n <= k; n++) soma += a[n][1]; return soma - a[k][1] < totEst + (+P.encaixe || 0); });
+  const pj = planProjecao(P), contSem = Math.max(30, (P.cfg.jan.reduce((s, js) => s + janMin(js), 0) - P.cfg.redSem * 80 - 70) * .82);
+  const fimCom = m => addD(segunda(hoje()), Math.max(0, Math.ceil((pj.rest + m) / contSem * 7) - 1));
+  const fimSem = addD(segunda(hoje()), 6), ex = { ...base }, desta = dias.filter(([d]) => d <= fimSem);
+  for (const [d, e] of desta) { const i = (parseD(d).getDay() + 6) % 7; ex[i] = (+ex[i] || 0) + e; }
+  const tot = dias.reduce((s, x) => s + x[1], 0), destaTot = desta.reduce((s, x) => s + x[1], 0);
+  return { it, totEst, minEst, ex, dias, desta, extraTot: tot, resto: Math.max(0, totEst + (+P.encaixe || 0) - destaTot), ate: dias.length ? dias[dias.length - 1][0] : "",
+    fimPular: fimCom(minEst), fimEncaixar: fimCom(Math.max(0, minEst - Math.min(minEst, tot))) };
+}
+function perdResolver(modo) {
+  const P = S.plan, sim = perdSimular(); if (!P || !sim) return;
+  const cur = perdidos(), V = perdV();
+  if (modo === "fiz") {
+    for (const x of cur.slice().reverse()) { if (!x.b.feito) try { ACT.bloco({ dataset: { d: x.i, b: x.j } }); } catch (e) { console.error(e); } }
+    if (V) for (const x of V.itens) { if (x.tipo !== "est") continue; if (x.hk && x.hk.nums.length) hkMarcar(x.hk.tag, x.hk.nums, true); else if (x.k) { P.fila = P.fila.filter(y => y.k !== x.k); P.feitos[x.k] = P.feitos[x.k] || { d: hoje(), t: x.t, m: x.mat }; } }
+    S.perdV = null; planSemana(true); save(); fecharModal(); render(); toast("Marquei como feito", 0); return;
+  }
+  const est = cur.filter(x => x.b.tipo === "est").map(x => x.b), revs = [];
+  planDevolver(est);
+  for (const x of cur) { const b = x.b; if (b.tipo === "est") b.mov = 1; else if (b.tipo === "rev" && modo === "encaixar") { b.mov = 1; revs.push({ k: b.qk, t: b.assunto, m: b.mat, a: b.area, ass: b.ass, n: +((String(b.k || "").match(/\d+/) || [1])[0]) }); } else b.pul = 1; }
+  if (V && modo === "encaixar") for (const x of V.itens) if (x.rev) revs.push(x.rev);
+  if (modo === "encaixar") {
+    if (revs.length) { const A = (Array.isArray(P.revAtras) ? P.revAtras : []).filter(r => !revs.some(n => n.k === r.k)); P.revAtras = A.concat(revs).slice(-10); P.revAtrasDia = perdDiaRevs(P); }
+    if (S.crono) S.crono.extra = sim.ex;
+    P.encaixe = sim.resto;
+  }
+  S.perdV = null; S.perdAdiado = "";
+  planSemana(true); save(); fecharModal(); render();
+  if (modo === "encaixar") toast(sim.dias.length ? `Encaixei +30 min por dia até ${fmtD(sim.ate)}` : "Não achei espaço antes da prova. O que ficou volta pra fila.", 0);
+  else toast("Seguindo o plano. O que ficou entra nos próximos dias.", 0);
+}
+const PERD_FALA = {
+  bia: (n, x, d) => `Ei, ${n}, ficaram ${x} pra trás de ${d}. Sem drama: quer que eu encaixe nos próximos dias ou a gente pula e segue?`,
+  rafa: (n, x, d) => `Fala, ${n}! Ficaram ${x} de ${d} pendentes. Encaixo nos próximos dias ou pula e bola pra frente?`,
+  marta: (n, x, d) => `${n}, ficaram ${x} de ${d} sem fazer. Vamos decidir agora: encaixar nos próximos dias ou pular.`,
+};
+function perdModal() {
+  const sim = perdSimular(); if (!sim || !sim.it.length) return;
+  const m = mentorAtual() || "bia", x = MENTORES[m], n = (S.nome || "estudante").split(" ")[0], N = sim.it.length;
+  const qt = `${N} ${N === 1 ? "bloco" : "blocos"}`, quando = hjListaDias(sim.it.map(i => i.data)), txt = PERD_FALA[m](n, qt, quando);
+  const rotulo = i => i.tipo === "rev" ? "Revisão" : i.tipo === "red" ? "Redação" : i.tipo === "sim" ? "Simulado" : i.rot || "Aula";
+  const lista = sim.it.slice(0, 4).map(i => `<li><span class="small mute">${esc(hjDiaCurto(i.data).slice(0, 3))}</span><b>${esc(i.mat || "")}</b><span>${esc(rotulo(i))}${i.t && sem(i.t) !== sem(i.mat || "") ? ` · ${esc(i.t)}` : ""}</span><span class="small mute num">${hjDur(i.min || 0)}</span></li>`).join("") + (N > 4 ? `<li class="mais small mute">e mais ${N - 4}</li>` : "");
+  const nd = sim.dias.length, enc = nd ? `Coloco até 30 min a mais em ${nd === 1 ? "1 dia de estudo" : `${nd} dias de estudo`}, ${nd === 1 ? `${hjDiaCurto(sim.dias[0][0])}` : `de ${hjDiaCurto(sim.dias[0][0])} até ${fmtD(sim.ate)}`}. A teoria segue terminando perto de ${fmtD(sim.fimEncaixar)}.` : `Não sobra espaço antes da prova (o limite é 30 min a mais por dia). O que ficou volta pra fila.`;
+  const temRed = sim.it.some(i => i.tipo === "red" || i.tipo === "sim");
+  modal(`<div class="pd" style="--mc:${x.cor}">
+    <div class="pd-top"><img src="${mImg(m, "pensativo")}" alt="${esc(x.nome)}"><div class="pd-bal gbO-fala-mini"><b>${esc(x.nome)}</b><p>${esc(txt)}</p></div></div>
+    <ul class="pd-lista">${lista}</ul>
+    <button class="pd-op" data-act="perdOk" data-m="encaixar"><b>Encaixar nos próximos dias</b><span>${esc(enc)}</span></button>
+    <button class="pd-op" data-act="perdOk" data-m="pular"><b>Pular e seguir o plano</b><span>Nada de tempo extra. As aulas voltam pra fila e a teoria passa a terminar perto de ${esc(fmtD(sim.fimPular))}.${sim.it.some(i => i.tipo === "rev") ? " As revisões atrasadas ficam de fora." : ""}</span></button>
+    ${temRed ? `<p class="small mute" style="margin:2px 2px 10px">Redação e simulado não entram no encaixe. Dá pra fazer quando quiser na Oficina e na página de simulados.</p>` : ""}
+    <div class="row between" style="margin-top:4px"><button class="btn ghost sm" data-act="perdOk" data-m="fiz">Já fiz, esqueci de marcar</button><button class="btn ghost sm" data-act="perdDepois">Decidir depois</button></div>
+  </div>`);
+  const bal = document.querySelector("#modal .pd-bal"); if (bal) VOZ.fixa(txt, m, bal);
+}
+Object.assign(ACT, {
+  perdOk: b => perdResolver(b.dataset.m),
+  perdDepois: () => { S.perdAdiado = hoje(); save(); VOZ.para(); fecharModal(); render(); },
+  perdAbrir: () => perdModal(),
+});
+/* ao abrir: pergunta uma vez por dia, depois que a tela de entrada fechou */
+let perdChecado = false;
+function perdChecar() {
+  if (perdChecado || document.getElementById("gbE") || document.querySelector("#modal.on")) return;
+  if (!(window.gbAuth && window.gbAuth.ready)) return;
+  perdChecado = true;
+  if (S.perdAdiado === hoje()) return;
+  if (perdTudo().length) setTimeout(() => { if (!document.getElementById("gbE") && !document.querySelector("#modal.on")) perdModal(); }, 450);
+}
+
+/* ---------- tela Hoje ---------- */
+ICON.sol = '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>';
+ICON.som = '<path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>';
+ICON.seta = '<path d="m9 6 6 6-6 6"/>';
+if (!NAV.some(x => x[0] === "hoje")) NAV.unshift(["hoje", "Hoje", "sol"]);
+{ const i = NAV.findIndex(x => x[0] === "inicio"); if (i >= 0) NAV[i] = ["inicio", "Painel", "home"]; }
+if (!TNAV.includes("hoje")) TNAV.unshift("hoje");
+{ const i = TNAV.indexOf("inicio"); if (i >= 0) TNAV.splice(i, 1); }
+const HJ_FALA = {
+  bia: { tem: (sd, n, x) => `${sd}, ${n}! Hoje são ${x}. Bora começar pelo primeiro?`, meio: (n, f, t) => `Isso, ${n}! ${f} de ${t} feitos. Falta pouco.`, fim: n => `Dia fechado, ${n}! Mandou muito bem.`, livre: n => `Hoje é descanso no seu plano, ${n}. Se quiser, faz umas questões leves.` },
+  rafa: { tem: (sd, n, x) => `${sd}, ${n}! ${x} hoje. Bora?`, meio: (n, f, t) => `Boa, ${n}! ${f} de ${t} já foram. Segue no ritmo.`, fim: n => `Fechou o dia, ${n}! Da hora.`, livre: n => `Hoje é folga no plano, ${n}. Se der vontade, umas questões pra manter o ritmo.` },
+  marta: { tem: (sd, n, x) => `${sd}, ${n}. Hoje são ${x}. Comece pelo primeiro, sem adiar.`, meio: (n, f, t) => `${f} de ${t}, ${n}. Continue, sem pausa longa.`, fim: n => `Muito bem, ${n}. Dia cumprido.`, livre: n => `Hoje é descanso no plano, ${n}. Descansar também é parte do estudo.` },
+};
+const hjKey = b => String(b.qk || "") + "|" + (b.ini || "") + "|" + (b.mat || "");
+function hjTipo(b) {
+  const hk = b.item && b.item.hk;
+  if (b.tipo === "est") return hk ? (HK_TIPO[hk.tipo] || "Aula") : String(b.qk || "").startsWith("apr|") ? "Aprofundar" : "Aula";
+  return { rev: "Revisão", red: "Redação", sim: "Simulado", flash: "Flashcards" }[b.tipo] || "Estudo";
+}
+function hjCor(b) { return b.tipo === "rev" ? "var(--teal2)" : b.tipo === "red" ? "#C2410C" : b.tipo === "sim" ? "var(--plum2)" : b.tipo === "flash" ? "#BE185D" : (AREAS[b.area] || {}).cor || "var(--blue)"; }
+function hjCorpo(b, di, bi) {
+  const hk = b.item && b.item.hk, pas = (b.passos || []).filter(Boolean);
+  if (hk && hk.tipo !== "exe") {
+    const aulas = (hk.aulas || []).map(a => { const nt = hkN()[hk.tag + "|" + a[0]], vis = hkVista(hk.tag, a[0]);
+      return `<li><button class="hj-aula ${vis ? "ok" : ""}" data-act="hkNota" data-t="${esc(hk.tag)}" data-n="${a[0]}"><span class="hk-n">${a[0]}</span><span class="hj-at">${esc(a[1])}</span>${nt && typeof nt.n === "number" ? `<span class="hj-nt num">${String(nt.n).replace(".", ",")}</span>` : `<span class="hj-nt vazio">nota</span>`}</button></li>`; }).join("");
+    return `<p class="small mute">No canal do Assaad no Telegram, pesquise <b>${esc(hk.tag)}</b>${hk.faixa ? ` (${esc(hk.faixa)})` : ""}. Toque numa aula pra dar nota e anotar.</p>
+      <ol class="hj-aulas">${aulas}</ol>
+      <div class="hj-acts"><button class="btn ghost sm" data-act="hkCopiar" data-t="${esc(hk.tag)}">Copiar ${esc(hk.tag)}</button>${pas.length > 1 ? `<span class="small mute">${pas.slice(1).map(esc).join(" · ")}</span>` : ""}</div>`;
+  }
+  const qbtn = b.ass ? `<button class="btn sm" data-act="treinarAss" data-m="${esc(b.mat)}" data-a="${esc(b.ass)}">${I("play")} Fazer as questões</button>` : `<a class="btn sm" href="#questoes" data-act="qtab" data-k="treino">${I("play")} Treinar questões</a>`;
+  if (b.tipo === "rev") {
+    const tag = String(b.qk || "").startsWith("hk|") ? String(b.qk).split("|")[1] : "", c = tag && hkCap(tag);
+    const notas = c ? c.aulas.map(a => ({ a, nt: hkN()[tag + "|" + a[0]] })).filter(x => x.nt && x.nt.t).slice(0, 4) : [];
+    return `${pas.length ? `<p class="small mute">${pas.map(esc).join(" → ")}</p>` : ""}
+      ${notas.length ? `<div class="hj-notas"><span class="small mute">Suas anotações</span>${notas.map(x => `<p><b class="num">${x.a[0]}</b> ${esc(x.nt.t.slice(0, 220))}${x.nt.t.length > 220 ? "…" : ""}</p>`).join("")}</div>` : tag ? `<p class="small mute">Você ainda não anotou nada nesse capítulo. Dá pra anotar em Aulas do Assaad.</p>` : ""}
+      <div class="hj-acts">${qbtn}</div>`;
+  }
+  if (b.tipo === "est") return `${pas.length ? `<p class="small mute">${pas.map(esc).join(" → ")}</p>` : ""}<div class="hj-acts">${qbtn}${!hk && b.ass ? `<button class="btn ghost sm" data-act="trAbrir" data-m="${esc(b.mat)}" data-a="${esc(b.ass)}">Trilha do assunto</button>` : ""}</div>`;
+  const ir = { red: ["redacao", "Abrir a Oficina de Redação"], sim: ["simulado", "Abrir os simulados"], flash: ["flashcards", "Abrir os flashcards"] }[b.tipo] || ["questoes", "Abrir"];
+  return `${pas.length ? `<p class="small mute">${pas.map(esc).join(" → ")}</p>` : ""}<div class="hj-acts"><a class="btn sm" href="#${ir[0]}">${I("play")} ${ir[1]}</a></div>`;
+}
+function hjLinha(b, di, bi, prox) {
+  const k = hjKey(b), aberto = U.hjAberto === k, hk = b.item && b.item.hk, ini = (dia().ini || {})[k];
+  const tit = hk ? hk.cap : b.assunto, sub = hk && hk.tipo !== "exe" ? `${(hk.aulas || []).length} ${(hk.aulas || []).length === 1 ? "aula" : "aulas"} · ${hk.tag}` : (b.k && !/^(Conteúdo novo|Oficina de Redação|Simulado|Flashcards)$/.test(b.k) ? b.k : "");
+  const estado = b.feito ? `<span class="hj-st ok">${I("check")} Feito</span><button class="hj-desm" data-act="bloco" data-d="${di}" data-b="${bi}" aria-pressed="true">desmarcar</button>` : ini ? `<span class="hj-st and">Começou ${esc(ini)}</span>` : prox ? `<span class="hj-st prox">Próximo</span>` : "";
+  return `<li class="hj-b ${b.feito ? "feito" : ""} ${aberto ? "aberto" : ""} ${prox && !b.feito ? "prox" : ""}" style="--bc:${hjCor(b)}">
+    <div class="hj-hora num">${esc(b.ini || "")}<span>${esc(b.fim || "")}</span></div>
+    <div class="hj-card">
+      <button class="hj-cab" data-act="hjAbrir" data-k="${esc(k)}" data-d="${di}" data-b="${bi}" aria-expanded="${aberto}">
+        <span class="hj-tp">${esc(hjTipo(b))} · ${b.min} min</span>
+        <span class="hj-tt">${tit && sem(tit) !== sem(b.mat || "") && !sem(tit).startsWith(sem(b.mat || "") + " ") ? `<b>${esc(b.mat || "")}</b> · ${esc(tit)}` : `<b>${esc(tit || b.mat || "")}</b>`}</span>
+        ${sub || estado ? `<span class="hj-sub">${sub ? `<span>${esc(sub)}</span>` : ""}${estado}</span>` : ""}
+      </button>
+      ${aberto ? `<div class="hj-corpo">${hjCorpo(b, di, bi)}</div>` : ""}
+      <div class="hj-pe" ${b.feito ? "hidden" : ""}>
+        ${b.feito ? ""
+          : `<button class="btn ${aberto ? "ghost" : ""} sm" data-act="hjComecar" data-k="${esc(k)}" data-d="${di}" data-b="${bi}">${aberto ? "Fechar" : `${I("play")} Começar`}</button><button class="btn green sm" data-act="bloco" data-d="${di}" data-b="${bi}" aria-pressed="false">${I("check")} Concluir</button>`}
+      </div>
+    </div></li>`;
+}
+function hjProxEstudo() {
+  if (!S.crono) return null;
+  const hi = (parseD(hoje()).getDay() + 6) % 7;
+  for (let i = hi + 1; i < 7; i++) { const d = S.crono.semana[i]; if (d && d.blocos.length) return { data: d.data, ini: d.blocos[0].ini }; }
+  return null;
+}
+function vHoje() {
+  const m = mentorAtual(), x = m && MENTORES[m], n = (S.nome || "estudante").split(" ")[0], h = new Date().getHours(), sd = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
+  const hi = (parseD(hoje()).getDay() + 6) % 7, bh = blocosHoje() || [], ord = bh.map((b, j) => ({ b, j })).sort((p, q) => hm(p.b.ini || "00:00") - hm(q.b.ini || "00:00"));
+  const feitos = bh.filter(b => b.feito).length, tot = bh.reduce((s, b) => s + (b.min || 0), 0), totF = bh.filter(b => b.feito).reduce((s, b) => s + (b.min || 0), 0);
+  const prox = ord.find(o => !o.b.feito), F = HJ_FALA[m || "bia"];
+  const fala = !S.crono ? (m === "marta" ? `${sd}, ${n}. Monte o seu cronograma e eu organizo o seu dia aqui.` : `${sd}, ${n}! Monte seu cronograma e eu organizo o seu dia aqui.`) : !bh.length ? F.livre(n) : feitos === bh.length ? F.fim(n) : feitos ? F.meio(n, feitos, bh.length) : F.tem(sd, n, `${bh.length} ${bh.length === 1 ? "bloco" : "blocos"}`);
+  const P = perdTudo().length, d = dia(), meta = S.metas.q, errs = errosHoje().length, revT = revisoesNoDia(hoje());
+  const topo = `<div class="hj-top"><div><span class="hj-data">${esc(hjDataLonga(hoje()))}</span><h1>Hoje</h1></div>${S.crono ? `<a class="btn ghost sm" href="#plano">${I("calendar")} Semana</a>` : ""}</div>`;
+  const mentor = x ? `<section class="hj-m" style="--mc:${x.cor}"><img src="${mImg(m, !bh.length ? "normal" : feitos === bh.length ? "orgulhoso" : feitos ? "feliz" : "normal")}" alt="${esc(x.nome)}"><div class="hj-mb"><b>${esc(x.nome)}</b><p>${esc(fala)}</p></div><button class="hj-ouvir vz-b" data-act="hjOuvir" aria-label="Ouvir ${esc(x.nome)}">${I("som")}</button></section>` : "";
+  const perd = P ? `<button class="hj-perd" data-act="perdAbrir"><span><b>${P} ${P === 1 ? "bloco ficou" : "blocos ficaram"} pra trás</b><span class="small">Escolha se encaixo nos próximos dias ou se pulamos.</span></span>${I("seta")}</button>` : "";
+  let corpo;
+  if (!S.crono) corpo = `<section class="card hj-vazio"><h2>Seu dia ainda está em branco</h2><p class="mute">Responda as perguntas do cronograma e a Gabarita monta cada dia com aulas, exercícios e revisões, no horário que você escolher.</p><a class="btn" href="#plano" style="margin-top:12px">${I("calendar")} Montar meu cronograma</a></section>`;
+  else if (!bh.length) { const pe = hjProxEstudo(); corpo = `<section class="card hj-vazio"><h2>Sem blocos hoje</h2><p class="mute">${pe ? `Seu próximo estudo é ${esc(hjDiaCurto(pe.data))}${pe.ini ? `, às ${esc(pe.ini)}` : ""}.` : "Os próximos blocos aparecem quando a semana virar."}</p></section>`; }
+  else corpo = `<section class="card hj-prog"><div class="row between"><b>${feitos === bh.length ? "Tudo feito hoje" : `${feitos} de ${bh.length} ${bh.length === 1 ? "bloco" : "blocos"}`}</b><span class="small mute num">${hjDur(totF)} de ${hjDur(tot)}</span></div><span class="bar"><i style="width:${pct(totF, tot)}%"></i></span></section>
+    <ol class="hj-lista">${ord.map(o => hjLinha(o.b, hi, o.j, prox && o.j === prox.j)).join("")}</ol>`;
+  const revs = revT.length ? `<section class="card hj-extra"><div class="sec-h"><h2>Revisões da trilha</h2><span class="small mute">${revT.length} pra hoje</span></div>${revT.map(r => `<div class="hj-rev"><span><b>${esc(r.m)}</b> ${esc(r.a)}</span><button class="btn ghost sm" data-act="treinarAss" data-m="${esc(r.m)}" data-a="${esc(r.a)}">Revisar</button></div>`).join("")}</section>` : "";
+  const qs = `<section class="card hj-extra"><div class="sec-h"><h2>Questões de hoje</h2><span class="small mute num">${d.q || 0} de ${meta}</span></div><span class="bar"><i style="width:${pct(d.q || 0, meta)}%;background:var(--green)"></i></span>
+    <div class="hj-acts" style="margin-top:12px"><a class="btn sm" href="#questoes" data-act="qtab" data-k="treino">${I("play")} Treino inteligente</a>${errs ? `<a class="btn ghost sm" href="#questoes" data-act="qtab" data-k="treino">${errs} ${errs === 1 ? "erro" : "erros"} pra revisar</a>` : ""}</div>
+    <p class="small mute" style="margin-top:8px">${d.q ? `${d.ac || 0} acertos até agora.` : "O treino escolhe pelo seu ponto fraco e pelas revisões que estão vencendo."}</p></section>`;
+  return `<div class="hj">${topo}${mentor}${perd}${corpo}<div class="hj-lado">${revs}${qs}</div>
+    <p class="small mute hj-rod"><a href="#inicio">Abrir o painel completo</a> com XP, missões e trilha.</p></div>`;
+}
+VIEWS.hoje = vHoje; if (!ROTAS.some(r => r[0] === "hoje")) ROTAS.push(["hoje"]);
+Object.assign(ACT, {
+  hjAbrir: b => { const k = b.dataset.k; U.hjAberto = U.hjAberto === k ? "" : k; render(); },
+  hjComecar: b => {
+    const k = b.dataset.k, blk = S.crono && S.crono.semana[+b.dataset.d] && S.crono.semana[+b.dataset.d].blocos[+b.dataset.b]; if (!blk) return;
+    if (U.hjAberto === k) { U.hjAberto = ""; render(); return; }
+    const dd = dia(); dd.ini = dd.ini && typeof dd.ini === "object" ? dd.ini : {};
+    if (!dd.ini[k]) { const t = new Date(); dd.ini[k] = String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0"); save(); }
+    const ir = { red: "redacao", sim: "simulado", flash: "flashcards" }[blk.tipo];
+    if (ir) { location.hash = ir; return; }
+    U.hjAberto = k; render();
+    setTimeout(() => { const el = document.querySelector(".hj-b.aberto"); if (el && el.getBoundingClientRect().top > innerHeight * .55) el.scrollIntoView({ behavior: reduzMov() ? "auto" : "smooth", block: "start" }); }, 30);
+  },
+  hjOuvir: b => { const m = mentorAtual(); if (!m) return; const p = b.closest(".hj-m").querySelector("p"); VOZ.diz(p.textContent, m, { btn: b }); },
+});
+/* ao concluir o último bloco do dia: comemora */
+{ const ab0 = ACT.bloco; ACT.bloco = b => {
+  const d = +b.dataset.d, blk = S.crono && S.crono.semana[d] && S.crono.semana[d].blocos[+b.dataset.b], antes = blk && blk.feito;
+  ab0(b);
+  if (!blk) return;
+  if (blk.feito && blk.tipo === "rev" && S.plan && Array.isArray(S.plan.revAtras)) { S.plan.revAtras = S.plan.revAtras.filter(r => r.k !== blk.qk); save(); }
+  if (blk.feito && !antes && rota() === "hoje" && S.crono.semana[d].data === hoje()) {
+    if (U.hjAberto === hjKey(blk)) { U.hjAberto = ""; render(); }
+    const bh = blocosHoje() || []; if (bh.length && bh.every(x => x.feito)) { try { confete(); fx("bloco"); } catch {} toast("Dia fechado! Todos os blocos de hoje feitos.", 0); }
+  }
+}; }
+/* blocos remarcados ou pulados aparecem apagados no cronograma da semana */
+{ const pb0 = planBloco; planBloco = function (b) { let h = pb0.apply(this, arguments); if (b && (b.mov || b.pul) && !b.feito) h = h.replace('<div style="display:grid', `<div class="pl-mov" data-mov="${b.mov ? "Remarcado" : "Pulado"}" style="display:grid`); return h; }; }
+
+/* ---------- progresso salvo: estado da sincronização e cópia de segurança ---------- */
+const sincT = () => +(localStorage.getItem("gabarita-sinc-t") || 0) || 0;
+function tamanhoKB() { try { return Math.round(JSON.stringify(S).length / 1024); } catch { return 0; } }
+function salvoHTML() {
+  const off = typeof navigator !== "undefined" && navigator.onLine === false, t = sincT(), kb = tamanhoKB(), conta = gbConta();
+  const quando = t ? new Date(t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).replace(",", " às") : "";
+  const estado = !conta ? ["Só neste aparelho", "Entre com sua conta pra salvar na nuvem."] : off ? ["Sem internet", "Tudo continua salvo neste aparelho e vai pra sua conta quando a internet voltar."] : NUVEM ? ["Salvo na sua conta", quando ? `Última vez: ${quando}.` : "Sincronizando."] : ["Conectando à sua conta", "Seu progresso está salvo neste aparelho."];
+  const hkTot = Object.values(S.hkv || {}).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0), notas = Object.keys(S.hkn || {}).length;
+  return `<section class="card stack sv"><h2>Seu progresso</h2>
+    <div class="sv-st ${!conta || off ? "alerta" : NUVEM ? "ok" : ""}"><i></i><div><b>${estado[0]}</b><span class="small">${estado[1]}</span></div></div>
+    <p class="small mute">Fica salvo: aulas estudadas (${hkTot}), notas e anotações (${notas}), cronograma, questões respondidas e redações. Se você estudar no celular e no computador, a Gabarita junta os dois.</p>
+    ${kb > 820 ? `<p class="small" style="color:var(--bad)">Seus dados estão com ${kb} KB, perto do limite de 1 MB da conta. Me avise pra eu enxugar o histórico antigo.</p>` : ""}
+    <div class="row" style="gap:8px"><button class="btn ghost sm" data-act="bkBaixar">Baixar cópia de segurança</button><label class="btn ghost sm sv-arq">Restaurar de um arquivo<input type="file" accept="application/json,.json" data-bk hidden></label></div>
+    <details class="sv-mais"><summary class="small">Copiar ou colar como texto</summary>
+      <div class="row" style="margin-top:8px"><button class="btn ghost sm" data-act="copiar">Copiar meus dados</button><span class="small" id="copMsg"></span></div>
+      <label class="f" style="margin-top:8px">Importar dados<textarea id="impTxt" placeholder="Cole aqui uma cópia de segurança"></textarea></label>
+      <div class="row" style="margin-top:8px"><button class="btn ghost sm" data-act="importar">Importar</button><button class="btn red sm" data-act="zerar">Apagar tudo</button></div>
+      <p class="small" id="impMsg"></p></details>
+  </section>`;
+}
+const vzCurto = v => { const n = String(v.name || ""); let m = n.match(/Microsoft\s+(\S+)/i); if (m) return m[1]; if (/google/i.test(n)) return "Google"; m = n.split(/\s[-(]/)[0].trim(); return m || n; };
+function vozHTML() {
+  const c = VOZ.cfg(), L = VOZ.ok ? (VOZ.carregar(), VOZ.pt()) : [];
+  const semVoz = VOZ.ok && !L.length, semMasc = L.length && !L.some(v => VOZ.sexoDe(v) === "m");
+  return `<section class="card stack vz-card"><div class="row between" style="flex-wrap:nowrap;gap:12px"><h2>Voz dos mentores</h2>
+      <label class="vz-sw"><input type="checkbox" data-vzon ${c.on ? "checked" : ""} ${VOZ.ok ? "" : "disabled"}><span aria-hidden="true"></span><b class="small">${c.on ? "Ligada" : "Desligada"}</b></label></div>
+    <p class="small mute">${VOZ.ok ? "Ligada: o seu mentor lê as falas das boas-vindas, das perguntas do cronograma e do aviso de dia perdido. As respostas do tutor só tocam quando você aperta o alto-falante." : "Este navegador não tem leitura em voz alta. No celular, use o Chrome ou o Safari atualizados."}</p>
+    ${semVoz ? `<p class="small" style="color:var(--bad)">Não achei voz em português neste aparelho. No Android: Configurações › Acessibilidade › Saída de texto para fala › Serviços de fala do Google › Português (Brasil).</p>` : ""}
+    ${VOZ.ok ? `<div class="vz-lista">${M_IDS.map(m => { const x = MENTORES[m], e = VOZ.escolher(m); return `<div class="vz-m" style="--mc:${x.cor}"><img src="${mImg(m, "normal")}" alt=""><div class="vz-mi"><b>${esc(x.nome)} <span class="small mute" style="font-weight:600">${e.v ? `· ${esc(vzCurto(e.v))}${m === "rafa" && !e.sexoOk ? ", mais grave" : ""}` : ""}</span></b>
+        <select data-vzsel="${m}" aria-label="Voz de ${esc(x.nome)}"><option value="">Automática</option>${L.map(v => `<option value="${esc(VOZ.idDe(v))}" ${c.sel[m] === VOZ.idDe(v) ? "selected" : ""}>${esc(vzCurto(v))}${v.localService ? "" : " · precisa de internet"}</option>`).join("")}</select></div>
+        <button class="btn ghost sm vz-b" data-act="vzTeste" data-m="${m}">${I("som")} Ouvir</button></div>`; }).join("")}</div>` : ""}
+    ${semMasc ? `<p class="small mute">Este aparelho não tem voz masculina em português, então o Rafa usa uma voz mais grave. No computador, o Edge tem a voz do Antonio.</p>` : ""}
+  </section>`;
+}
+const VZ_TESTE = { bia: "Oi! Eu sou a Bia. É com essa voz que eu falo com você nas boas-vindas e nas perguntas do cronograma.", rafa: "E aí! Sou o Rafa. Essa é a minha voz aqui na Gabarita. Bora estudar?", marta: "Boa tarde. Sou a Professora Marta. Esta é a voz que você vai ouvir nas minhas orientações." };
+Object.assign(ACT, {
+  vzTeste: b => VOZ.diz(VZ_TESTE[b.dataset.m], b.dataset.m, { btn: b }),
+  bkBaixar: () => { bkBaixar(""); toast("Cópia de segurança baixada", 0); },
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.matches && t.matches("[data-vzon]")) { VOZ.cfg().on = t.checked; save(); if (!t.checked) VOZ.para(); render(); toast(t.checked ? "Voz dos mentores ligada" : "Voz desligada. Eles só falam quando você toca no alto-falante.", 0); }
+  if (t.matches && t.matches("[data-vzsel]")) { const m = t.dataset.vzsel; if (t.value) VOZ.cfg().sel[m] = t.value; else delete VOZ.cfg().sel[m]; save(); VOZ.diz(VZ_TESTE[m], m); }
+  if (t.matches && t.matches("[data-bk]")) { const f = t.files && t.files[0]; t.value = ""; if (f) bkLer(f); }
+});
+function bkBaixar(sufixo) {
+  const dados = { app: "gabarita", v: 1, t: Date.now(), estado: S, exp: EXP, qia: QIA };
+  const blob = new Blob([JSON.stringify(dados)], { type: "application/json" }), u = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = u; a.download = `gabarita-backup-${hoje()}${sufixo ? "-" + sufixo : ""}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+}
+let BK = null;
+function bkLer(f) {
+  if (f.size > 6e6) { toast("Esse arquivo é grande demais pra ser uma cópia da Gabarita.", 0); return; }
+  const r = new FileReader();
+  r.onload = () => {
+    let d; try { d = JSON.parse(String(r.result)); } catch { d = null; }
+    const est = d && d.app === "gabarita" && d.estado && typeof d.estado === "object" ? d.estado : d && typeof d === "object" && "xp" in d && "dias" in d ? d : null;
+    if (!est) { toast("Esse arquivo não é uma cópia de segurança da Gabarita.", 0); return; }
+    BK = { est, exp: d.exp, qia: d.qia, t: d.t || est.upd || 0 };
+    const aulas = Object.values(est.hkv || {}).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0);
+    modal(`<h2 style="margin-bottom:8px">Restaurar esta cópia?</h2><p>Cópia de ${BK.t ? esc(new Date(BK.t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })) : "data desconhecida"}: ${fmt(est.xp || 0)} XP, ${aulas} aulas estudadas${est.plan ? ", com cronograma" : ""}.</p>
+      <p class="small mute" style="margin-top:8px">O progresso de agora é trocado pelo da cópia, aqui e na sua conta. Antes disso eu baixo uma cópia do progresso atual, por garantia.</p>
+      <div class="row" style="justify-content:flex-end;margin-top:16px;gap:8px"><button class="btn ghost" data-act="fecharModal">Cancelar</button><button class="btn" data-act="bkRestaurar">Restaurar</button></div>`);
+  };
+  r.readAsText(f);
+}
+ACT.bkRestaurar = () => {
+  if (!BK) return; bkBaixar("antes-de-restaurar");
+  S = reparar(JSON.parse(JSON.stringify(BK.est))); S.reset = Date.now();
+  if (BK.exp && typeof BK.exp === "object") { EXP = BK.exp; try { localStorage.setItem(KEYE, JSON.stringify(EXP)); } catch {} }
+  if (Array.isArray(BK.qia)) { QIA = BK.qia; saveQIA(); }
+  BK = null; save(); fecharModal(); render(); toast("Cópia restaurada", 0);
+};
+{ const im0 = ACT.importar; ACT.importar = () => { im0(); if (S && !S.reset) { S.reset = Date.now(); save(); } }; }
+{ const zs0 = ACT.zerarSim; ACT.zerarSim = () => { zs0(); S.reset = Date.now(); save(); }; }
+{ const vp3 = VIEWS.perfil; VIEWS.perfil = () => {
+  let h = vp3();
+  h = h.replace(/<section class="card stack"><h2>Cópia de segurança<\/h2>[\s\S]*?<\/section>/, "");
+  h = h.replace(/(<div class="grid g2">)/, `$1${salvoHTML()}`);
+  return h.replace(/(<div class="top">[\s\S]*?<\/div><\/div>)/, `$1${vozHTML()}`);
+}; }
+window.addEventListener("online", () => { syncUI(!!NUVEM); if (!NUVEM) nuvemIniciar(); else nuvemSalvar(); toast("Internet de volta. Seu progresso foi pra conta.", 0); if (rota() === "perfil") render(); });
+window.addEventListener("offline", () => { syncUI(!!NUVEM); toast("Sem internet. Pode continuar: fica salvo no aparelho e vai pra conta quando voltar.", 0); if (rota() === "perfil") render(); });
+
+/* ---------- abre na tela Hoje e pergunta do dia perdido ---------- */
+{ const r9 = render; render = function () { const r = r9.apply(this, arguments); try { if (!perdChecado && rota() === "hoje") perdChecar(); } catch (e) { console.error(e); } return r; }; }
+setInterval(() => { try { if (!perdChecado && rota() === "hoje") perdChecar(); } catch {} }, 1500);
 
 try { if (S.crono && S.crono.inicio !== segunda(hoje())) { planVirada(); arquivarSemana(); if (S.plan) planSemana(); else gerarSemana(); save(); } } catch (e) { console.error(e); reportarErro(e, "virada"); }
 try { conquistasCheck(); } catch (e) { console.error(e); }
