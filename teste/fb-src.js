@@ -1,7 +1,7 @@
 // Gabarita no site: imita a API claude.use("db" | "user" | "sample") usando o Firebase.
 // Monte com: npx esbuild fb-src.js --bundle --minify --format=iife --outfile=fb.js
 import { initializeApp } from "firebase/app";
-import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
+import { initializeAppCheck, ReCaptchaV3Provider, ReCaptchaEnterpriseProvider } from "firebase/app-check";
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, getRedirectResult,
   signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, updateProfile } from "firebase/auth";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc, updateDoc, deleteDoc,
@@ -19,13 +19,15 @@ const firebaseConfig = {
 /* Chave PÚBLICA do site no reCAPTCHA v3 (não é segredo). Vazia = App Check desligado.
    A chave secreta fica só no console do Firebase, nunca aqui. */
 const RECAPTCHA_SITE = "6Le-9lEuAAAAALcE4yEKASs3ZdD2bOsqBFpnx-JH";
+/* Chave do reCAPTCHA no Google Cloud (Fraud Defense). Quando preenchida, ela é usada no lugar da v3 clássica. */
+const RECAPTCHA_ENT = "";
 /* Limite de pedidos à IA por aluno por dia. Precisa bater com o número das regras do Firestore (coleção uso). */
 const LIMITE_IA_DIA = 150;
 
 const app = initializeApp(firebaseConfig);
 window.__gbAppCheck = false;
-if (RECAPTCHA_SITE) {
-  try { initializeAppCheck(app, { provider: new ReCaptchaV3Provider(RECAPTCHA_SITE), isTokenAutoRefreshEnabled: true }); window.__gbAppCheck = true; }
+if (RECAPTCHA_ENT || RECAPTCHA_SITE) {
+  try { initializeAppCheck(app, { provider: RECAPTCHA_ENT ? new ReCaptchaEnterpriseProvider(RECAPTCHA_ENT) : new ReCaptchaV3Provider(RECAPTCHA_SITE), isTokenAutoRefreshEnabled: true }); window.__gbAppCheck = RECAPTCHA_ENT ? "enterprise" : "v3"; }
   catch (e) { console.warn("App Check não ligou", e); }
 }
 const auth = getAuth(app);
