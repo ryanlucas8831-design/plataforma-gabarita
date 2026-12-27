@@ -1,7 +1,11 @@
 // Gabarita no site: imita a API claude.use("db" | "user" | "sample") usando o Firebase.
+// Monte com: npx esbuild fb-src.js --bundle --minify --format=iife --outfile=fb.js
 import { initializeApp } from "firebase/app";
-import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, getRedirectResult } from "firebase/auth";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot as fsnap, query, where as fwhere, orderBy as forder, limit as flimit } from "firebase/firestore";
+import { initializeAppCheck, ReCaptchaV3Provider, ReCaptchaEnterpriseProvider } from "firebase/app-check";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, getRedirectResult,
+  signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, updateProfile } from "firebase/auth";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc, updateDoc, deleteDoc,
+  onSnapshot as fsnap, query, where as fwhere, orderBy as forder, limit as flimit, increment, serverTimestamp } from "firebase/firestore";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "firebase/ai";
 
 const firebaseConfig = {
@@ -12,9 +16,22 @@ const firebaseConfig = {
   messagingSenderId: "741903058989",
   appId: "1:741903058989:web:9c59bc32f511eeb9d650a4",
 };
+/* Chave PÚBLICA do site no reCAPTCHA v3 (não é segredo). Vazia = App Check desligado.
+   A chave secreta fica só no console do Firebase, nunca aqui. */
+const RECAPTCHA_SITE = "6Le-9lEuAAAAALcE4yEKASs3ZdD2bOsqBFpnx-JH";
+/* Chave do reCAPTCHA no Google Cloud (Fraud Defense). Quando preenchida, ela é usada no lugar da v3 clássica. */
+const RECAPTCHA_ENT = "6Le-9lEuAAAAALcE4yEKASs3ZdD2bOsqBFpnx-JH";
+/* Limite de pedidos à IA por aluno por dia. Precisa bater com o número das regras do Firestore (coleção uso). */
+const LIMITE_IA_DIA = 150;
 
 const app = initializeApp(firebaseConfig);
+window.__gbAppCheck = false;
+if (RECAPTCHA_ENT || RECAPTCHA_SITE) {
+  try { initializeAppCheck(app, { provider: RECAPTCHA_ENT ? new ReCaptchaEnterpriseProvider(RECAPTCHA_ENT) : new ReCaptchaV3Provider(RECAPTCHA_SITE), isTokenAutoRefreshEnabled: true }); window.__gbAppCheck = RECAPTCHA_ENT ? "enterprise" : "v3"; }
+  catch (e) { console.warn("App Check não ligou", e); }
+}
 const auth = getAuth(app);
+try { auth.languageCode = "pt-BR"; } catch {}
 let fs;
 try { fs = initializeFirestore(app, { ignoreUndefinedProperties: true, localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
 catch { fs = initializeFirestore(app, { ignoreUndefinedProperties: true }); }
@@ -28,10 +45,24 @@ const pronto = new Promise(res => {
     G.user = u ? { uid: u.uid, nome: u.displayName || "", email: u.email || "", foto: u.photoURL || "" } : null;
     if (primeiro) { primeiro = false; uidInicial = u ? u.uid : null; clearTimeout(t); G.ready = true; res(); try { window.dispatchEvent(new Event("gbauth")); } catch {} return; }
     // entrou ou saiu: recarrega pra tudo (progresso, ranking, IA) ligar com a conta nova
-    if ((u ? u.uid : null) !== uidInicial) location.reload();
+    if (!window.__gbSegura && (u ? u.uid : null) !== uidInicial) location.reload();
   });
 });
 getRedirectResult(auth).catch(() => {});
+const ERR_AUTH = {
+  "auth/invalid-email": "Esse e-mail não parece certo. Confere se digitou direitinho.",
+  "auth/missing-email": "Coloca seu e-mail.",
+  "auth/invalid-credential": "E-mail ou senha não batem. Tenta de novo ou toque em “Esqueci minha senha”.",
+  "auth/wrong-password": "Senha incorreta. Tenta de novo ou toque em “Esqueci minha senha”.",
+  "auth/user-not-found": "Não achei conta com esse e-mail. Que tal criar uma?",
+  "auth/email-already-in-use": "Já existe conta com esse e-mail. Toque em “Entrar”.",
+  "auth/weak-password": "A senha precisa de pelo menos 6 caracteres.",
+  "auth/missing-password": "Coloca sua senha.",
+  "auth/too-many-requests": "Muitas tentativas seguidas. Espera um pouquinho e tenta de novo.",
+  "auth/network-request-failed": "Sem conexão. Confere sua internet e tenta de novo.",
+  "auth/operation-not-allowed": "Esse tipo de login ainda não está ativado.",
+};
+const msgAuth = e => ERR_AUTH[e && e.code] || "Não deu certo agora. Tenta de novo.";
 window.gbLogin = async () => {
   const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
   try { await signInWithPopup(auth, p); }
@@ -39,8 +70,17 @@ window.gbLogin = async () => {
     const c = e && e.code || "";
     if (c.includes("popup-blocked") || c.includes("operation-not-supported")) return signInWithRedirect(auth, p);
     if (c.includes("popup-closed") || c.includes("cancelled-popup")) return;
-    alert("Não deu pra entrar agora (" + c + "). Tenta de novo.");
+    return { ok: false, msg: msgAuth(e) };
   }
+};
+window.gbEmail = {
+  entrar: async (email, senha) => { try { await signInWithEmailAndPassword(auth, String(email).trim(), senha); return { ok: true }; } catch (e) { return { ok: false, msg: msgAuth(e), code: e && e.code }; } },
+  criar: async (nome, email, senha) => {
+    window.__gbSegura = true;
+    try { const r = await createUserWithEmailAndPassword(auth, String(email).trim(), senha); try { if (nome) await updateProfile(r.user, { displayName: String(nome).trim().slice(0, 40) }); } catch {} location.reload(); return { ok: true }; }
+    catch (e) { window.__gbSegura = false; return { ok: false, msg: msgAuth(e), code: e && e.code }; }
+  },
+  reset: async email => { try { await sendPasswordResetEmail(auth, String(email).trim()); return { ok: true }; } catch (e) { return { ok: false, msg: msgAuth(e), code: e && e.code }; } },
 };
 window.gbLogout = async () => { try { await signOut(auth); } catch {} };
 
@@ -74,22 +114,50 @@ const colRef = (path, cons = []) => {
 const db = { doc: docRef, collection: colRef };
 const user = { id: async () => (G.user ? G.user.uid : null), can: async () => !!G.user, nome: async () => (G.user ? G.user.nome : "") };
 
-/* ---------- IA (Gemini pelo Firebase AI Logic) ---------- */
+/* ---------- limite de IA por dia, contado no servidor ----------
+   Cada pedido soma 1 em uso/{uid}. As regras do Firestore só aceitam +1 por vez,
+   zeram no dia novo (horário de Brasília) e recusam passar de LIMITE_IA_DIA. */
+const espera = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r("demorou"), ms))]);
+async function contarIA() {
+  if (!G.user) return;
+  const ref = fdoc(fs, "uso/" + G.user.uid);
+  const somar = () => updateDoc(ref, { n: increment(1), t: serverTimestamp() });
+  const zerar = () => setDoc(ref, { n: 1, t: serverTimestamp() });
+  const OK = "gb-uso-ok-" + G.user.uid, marcar = () => { try { localStorage.setItem(OK, "1"); } catch {} };
+  try { if ((await espera(somar(), 8000)) === "demorou") return; marcar(); return; }
+  catch (e) {
+    if (!/permission|not-found|NOT_FOUND|No document/i.test(String(e && (e.code || e.message)))) return; // sem internet ou outro erro: não trava o aluno
+  }
+  try { if ((await espera(zerar(), 8000)) === "demorou") return; marcar(); return; }
+  catch (e) {
+    if (!/permission/i.test(String(e && (e.code || e.message)))) return;
+  }
+  /* regras novas ainda não coladas no console: nunca deu certo gravar o contador, então não bloqueia */
+  try { if (localStorage.getItem(OK) !== "1") return; } catch { return; }
+  const x = new Error(`Você usou os ${LIMITE_IA_DIA} pedidos de IA de hoje. Amanhã libera de novo.`); x.code = "limite_dia"; throw x;
+}
+
+/* ---------- IA (Gemini pelo Firebase AI Logic; a chave do Gemini fica no Google, não no site) ---------- */
 const ai = getAI(app, { backend: new GoogleAIBackend() });
 const MODELOS = {
-  default: ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-2.5-flash-lite", "gemini-2.5-flash"],
-  complex: ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-2.5-flash", "gemini-3.5-flash-lite"],
+  default: ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-2.5-flash", "gemini-3.8-flash", "gemini-2.0-flash"],
+  complex: ["gemini-flash-latest", "gemini-3.8-flash", "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-2.0-flash"],
 };
-const ruim = {}; // modelo que falhou nesta visita
-try { Object.assign(ruim, JSON.parse(sessionStorage.getItem("gb-ruim") || "{}")); } catch {}
-const marcarRuim = m => { ruim[m] = 1; try { sessionStorage.setItem("gb-ruim", JSON.stringify(ruim)); } catch {} };
-const trocaModelo = e => { const s = String(e && (e.message || e.code) || ""); return /404|not.?found|not supported|unsupported|invalid model|permission|403|is not found|no longer available/i.test(s); };
-const cota = e => /429|quota|rate|exhausted/i.test(String(e && (e.message || e.code) || ""));
+const ruim = {};
+try { const r = JSON.parse(localStorage.getItem("gb-ruim2") || "{}"); if (r.d === new Date().toDateString()) Object.assign(ruim, r.m || {}); } catch {}
+const marcarRuim = m => { ruim[m] = 1; try { localStorage.setItem("gb-ruim2", JSON.stringify({ d: new Date().toDateString(), m: ruim })); } catch {} };
+const bomDe = t => { try { return localStorage.getItem("gb-bom-" + t) || ""; } catch { return ""; } };
+const marcarBom = (t, m) => { try { localStorage.setItem("gb-bom-" + t, m); } catch {} };
+const txtErr = e => String(e && (e.message || e.code) || e || "").replace(/https?:\/\/\S+/g, "").replace(/\s+/g, " ").trim();
+const trocaModelo = e => /404|not.?found|not supported|unsupported|invalid model|is not found|no longer available|deprecated|limit:\s*0|free.?tier|billing|403|permission/i.test(txtErr(e));
+const cota = e => /\b429\b|quota|rate.?limit|resource.?exhausted|overloaded|\b503\b|unavailable|too many requests/i.test(txtErr(e));
+const prazo = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error("A IA demorou demais para responder."), { code: "timeout" })), ms))]);
+window.__gbIAerr = "";
 
 const blobB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(b); });
 async function partes(content) {
   if (typeof content === "string") return [{ text: content }];
-  if (!Array.isArray(content)) return [{ text: String(content == null ? "" : content) }];
+  if (!Array.isArray(content)) return [{ text: String(content ?? "") }];
   const out = [];
   for (const p of content) {
     if (typeof p === "string") out.push({ text: p });
@@ -100,8 +168,7 @@ async function partes(content) {
 }
 async function montar(input, images) {
   const msgs = typeof input === "string" ? [{ role: "user", content: input }] : Array.isArray(input) ? input : [{ role: "user", content: String(input) }];
-  const contents = [];
-  let system = "";
+  const contents = []; let system = "";
   for (const m of msgs) {
     if (m.role === "system") { system += (system ? "\n\n" : "") + (typeof m.content === "string" ? m.content : ""); continue; }
     contents.push({ role: m.role === "assistant" ? "model" : "user", parts: await partes(m.content) });
@@ -116,34 +183,37 @@ async function montar(input, images) {
   return { contents, system };
 }
 async function tentar(tier, fn) {
-  const lista = (MODELOS[tier] || MODELOS.default).filter(m => !ruim[m]);
-  let ult;
-  for (const nome of (lista.length ? lista : MODELOS[tier] || MODELOS.default)) {
-    try { return await fn(nome); }
+  const lista = MODELOS[tier] || MODELOS.default, bom = bomDe(tier);
+  let ordem = (bom ? [bom] : []).concat(lista.filter(m => m !== bom)).filter(m => !ruim[m]);
+  if (!ordem.length) ordem = lista.slice();
+  let ult, lotado = false;
+  for (const nome of ordem.slice(0, 6)) {
+    try { const r = await fn(nome); marcarBom(tier, nome); window.__gbIAerr = ""; return r; }
     catch (e) {
-      ult = e;
+      ult = e; window.__gbIAerr = nome + ": " + txtErr(e).slice(0, 220);
+      if (e && e.code === "timeout") break;
       if (trocaModelo(e)) { marcarRuim(nome); continue; }
-      if (cota(e)) continue;
+      if (cota(e)) { lotado = true; continue; }
       break;
     }
   }
-  const x = new Error(ult && ult.message || "erro"); x.code = cota(ult) ? "rate_limited" : "erro"; throw x;
+  const x = new Error(txtErr(ult) || "erro"); x.code = ult && ult.code === "timeout" ? "timeout" : lotado ? "rate_limited" : "erro"; throw x;
 }
 const exigeConta = () => { if (!G.user) { const x = new Error("Entre com sua conta Google para usar a IA."); x.code = "not_granted"; throw x; } };
 
 async function sample(input, opts = {}) {
-  exigeConta();
+  exigeConta(); await contarIA();
   const { contents, system } = await montar(input, opts.images);
   return tentar(opts.modelTier || "default", async nome => {
     const model = getGenerativeModel(ai, { model: nome, ...(system || opts.system ? { systemInstruction: system || opts.system } : {}) });
     if (opts.onText) {
-      const r = await model.generateContentStream({ contents });
+      const r = await prazo(model.generateContentStream({ contents }), 40000);
       let acc = "";
       for await (const ch of r.stream) { let d = ""; try { d = ch.text(); } catch {} if (!d) continue; acc += d; try { opts.onText({ text: acc, delta: d }); } catch {} }
       if (!acc) { try { acc = (await r.response).text(); } catch {} }
       return { text: acc, truncated: false };
     }
-    const r = await model.generateContent({ contents });
+    const r = await prazo(model.generateContent({ contents }), 45000);
     return { text: r.response.text(), truncated: false };
   });
 }
@@ -155,11 +225,11 @@ function extrairJSON(t) {
   const x = new Error("A IA respondeu num formato estranho. Tenta de novo."); x.code = "erro"; throw x;
 }
 sample.json = async (input, opts = {}) => {
-  exigeConta();
+  exigeConta(); await contarIA();
   const { contents, system } = await montar(input, opts.images);
   return tentar(opts.modelTier || "default", async nome => {
     const model = getGenerativeModel(ai, { model: nome, generationConfig: { responseMimeType: "application/json" }, ...(system ? { systemInstruction: system } : {}) });
-    const r = await model.generateContent({ contents });
+    const r = await prazo(model.generateContent({ contents }), 60000);
     return extrairJSON(r.response.text());
   });
 };
