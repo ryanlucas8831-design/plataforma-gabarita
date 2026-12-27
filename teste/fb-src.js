@@ -18,7 +18,7 @@ const firebaseConfig = {
 };
 /* Chave PÚBLICA do site no reCAPTCHA v3 (não é segredo). Vazia = App Check desligado.
    A chave secreta fica só no console do Firebase, nunca aqui. */
-const RECAPTCHA_SITE = "";
+const RECAPTCHA_SITE = "6Le-9lEuAAAAALcE4yEKASs3ZdD2bOsqBFpnx-JH";
 /* Limite de pedidos à IA por aluno por dia. Precisa bater com o número das regras do Firestore (coleção uso). */
 const LIMITE_IA_DIA = 150;
 
