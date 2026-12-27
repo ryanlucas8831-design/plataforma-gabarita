@@ -1,8 +1,8 @@
 /* Gabarita: funciona sem internet e lembrete diário.
    Guarda o app e as questões no aparelho. Firebase, IA e YouTube passam direto pela internet. */
-const VER = "gb-v10-3";
+const VER = "gb-v10-4";
 const CACHE = VER + "-" + self.registration.scope;
-const BASE = ["./", "index.html", "fb.js", "enem.json", "resumos.json", "aulas-assaad.json", "icon.svg", "icon-192.png", "icon-512.png", "manifest.webmanifest", "privacidade.html",
+const BASE = ["./", "index.html", "fb.js", "enem.json", "resumos.json", "aulas-assaad.json", "densos.json", "icon.svg", "icon-192.png", "icon-512.png", "manifest.webmanifest", "privacidade.html",
   "fonts/archivo.woff2", "fonts/atkinson-400.woff2", "fonts/atkinson-500.woff2", "fonts/atkinson-700.woff2", "fonts/atkinson-800.woff2", "fonts/baloo-500.woff2", "fonts/baloo-700.woff2", "fonts/bask-400.woff2", "fonts/bask-700.woff2", "fonts/grotesk-400.woff2", "fonts/grotesk-700.woff2", "fonts/kalam-700.woff2",
   ...["bia", "rafa", "marta"].flatMap(m => ["alerta", "feliz", "normal", "orgulhoso", "pensativo"].map(e => `mentores/${m}-${e}.webp`))];
 

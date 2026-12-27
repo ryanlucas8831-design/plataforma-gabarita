@@ -1726,6 +1726,47 @@ body.ts-cheia .tsala .ts-voz{flex:none}
 .pd-op:hover,.pd-op:focus-visible{border-color:var(--mc)}
 .pl-mov{opacity:.5;position:relative}
 .pl-mov::after{content:attr(data-mov);position:absolute;right:0;top:12px;font-size:11.5px;font-weight:700;color:var(--mute);background:var(--soft2);padding:1px 7px;border-radius:99px}
+/* Resumos completos */
+.rs-fil{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:10px}
+.rs-fil input{flex:1 1 260px;max-width:420px}
+.rs-sec{margin-bottom:14px}
+.rs-sec h2 .emo{font-size:20px;margin-right:2px}
+.rs-list{display:flex;flex-direction:column}
+.rs-row{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:11px 2px;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.rs-list .rs-row:first-child{border-top:0}
+.rs-row:hover .rs-rt b{color:var(--blue)}
+.rs-ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;color:#fff}
+.rs-ck .i{width:14px;height:14px}
+.rs-row.ok .rs-ck{background:var(--green);border-color:var(--green)}
+.rs-rt{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 0}
+.rs-rt b{font-size:15px;margin-right:2px}
+.rs-rt .small{flex-basis:100%}
+.rs-row.sm{padding:8px 0}.rs-row.sm .rs-rt b{font-size:14px;font-weight:600}
+.rs-go{flex:none;color:var(--dim);font-size:22px;line-height:1}
+.rs-doc{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:14px}.rs-doc>.crumbs{margin:0}
+.rs-doc h1{font-size:clamp(23px,3vw,32px);line-height:1.15;margin-top:2px}
+.rs-doc h2{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rs-int{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink2);border-left:4px solid var(--c);padding:2px 0 2px 14px}
+.rs-n{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;background:var(--c)}
+.rs-doc ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;line-height:1.55;color:var(--ink2)}
+.rs-doc li::marker{color:var(--c)}
+.rs-doc .rs-fl{list-style:none;margin-left:-20px}
+.rs-f{display:block;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;color:var(--ink);overflow-x:auto;white-space:pre-wrap}
+.rs-doc sup{font-size:.72em;line-height:0}
+.rs-mp{gap:14px;align-items:start}
+.rs-mc{background:#F0FDF4;border-color:#CDEFD9}.rs-mc h2{color:#15803D}.rs-mc li::marker{color:#16A34A}
+.rs-pg{background:#FFF7ED;border-color:#FBDDBF}.rs-pg h2{color:#C2410C}.rs-pg li::marker{color:#EA580C}
+.rs-cc p{line-height:1.6;color:var(--ink2);margin:0}
+.rs-cc .rs-sub{margin:12px 0 6px;font-weight:700;color:var(--ink)}
+.rs-q{border-top:1px solid var(--line);padding:12px 0}.rs-q:first-of-type{border-top:0;padding-top:4px}
+.rs-qp{margin:6px 0 8px;color:var(--mute);line-height:1.5}
+.rs-q details summary{cursor:pointer;font-weight:600;color:var(--blue);font-size:14px}
+.rs-q details p{margin:8px 0 0;padding:10px 12px;background:var(--soft);border-radius:10px;line-height:1.55;color:var(--ink2)}
+.rs-cap{display:flex;align-items:center;gap:10px;width:100%;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.rs-cap>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}
+.rs-fim .btn{white-space:normal}
+@media (max-width:640px){.rs-doc{gap:10px}.rs-doc .card{padding:16px}.rs-int{font-size:15.5px}.rs-fim .row>*{flex:1 1 100%}}
+@media print{.topbar,.tabbar,.drawer,.fab,.crumbs,.rs-fim,.rs-q .btn{display:none!important}.rs-q details>*{display:block}}
 </style>
 </head>
 <body>
@@ -4654,7 +4695,9 @@ function vTrilha(m, a) {
   ${rv ? `<section class="card iabox" style="margin-bottom:16px"><div class="row between"><span><b>Revisão espaçada:</b> <span class="mute">${rvTxt(rv)}</span></span>${revDue(rv) ? `<button class="btn sm" data-act="revFeita" data-k="${esc(k)}">${I("check")} Marcar revisão feita</button>` : ""}</div></section>` : ""}
   <div class="stack">
   ${etapa(1, "v", aulas.length ? "Aula" : "Vídeo curto", aulas.length ? "Aula do seu Drive" : cur.length ? "Escolhido pra ENEM, direto ao ponto" : "Busca pronta no YouTube", `<div class="vlist">${vids.slice(0, 2).map(vRow).join("")}</div><div class="row" style="margin-top:10px">${t.v ? `<span class="small" style="color:var(--green);font-weight:700">Assistido em ${fmtD(t.v)}</span>` : `<button class="btn ghost sm" data-act="trMarcar" data-m="${esc(m)}" data-a="${esc(a)}" data-k="v">${I("check")} Já assisti</button>`}</div>`)}
-  ${etapa(2, "r", "Resumo", "O essencial do assunto e como ele cai no ENEM", res ? `<div class="resumo"><ul>${res.pontos.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${res.comoCai ? `<p style="margin-top:10px"><b>Como cai no ENEM:</b> ${esc(res.comoCai)}</p>` : ""}${res.pegadinhas && res.pegadinhas.length ? `<p style="margin-top:8px"><b style="color:var(--red)">Pegadinhas:</b></p><ul>${res.pegadinhas.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>
+  ${etapa(2, "r", "Resumo", "O essencial do assunto e como ele cai no ENEM", rsDe(m, a) ? `<p class="rs-int" style="--c:${e.cor};margin:0 0 12px">${rsTxt(rsDe(m, a).i)}</p><div class="row" style="gap:10px">${rsBtn(m, a, "Ler o resumo completo", "")}<span class="small mute">${rsMin(rsDe(m, a))} min de leitura · fórmulas, macetes, pegadinhas e questões reais</span></div>
+      <div class="row" style="margin-top:10px">${t.r ? `<span class="small" style="color:var(--green);font-weight:700">Lido em ${fmtD(t.r)}</span>` : `<button class="btn ghost sm" data-act="trMarcar" data-m="${esc(m)}" data-a="${esc(a)}" data-k="r">${I("check")} Li o resumo</button>`}</div>`
+    : !RS && !RS_ERR ? (rsCarregar().then(render).catch(() => render()), carregando("Abrindo o resumo...")) : res ? `<div class="resumo"><ul>${res.pontos.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${res.comoCai ? `<p style="margin-top:10px"><b>Como cai no ENEM:</b> ${esc(res.comoCai)}</p>` : ""}${res.pegadinhas && res.pegadinhas.length ? `<p style="margin-top:8px"><b style="color:var(--red)">Pegadinhas:</b></p><ul>${res.pegadinhas.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>
       <div class="row" style="margin-top:10px">${t.r ? `<span class="small" style="color:var(--green);font-weight:700">Lido em ${fmtD(t.r)}</span>` : `<button class="btn ghost sm" data-act="trMarcar" data-m="${esc(m)}" data-a="${esc(a)}" data-k="r">${I("check")} Li o resumo</button>`}</div>`
     : U.trBusy ? carregando("Montando o resumo...") : IA ? `${U.trErr ? `<p class="err" style="margin-bottom:8px">${esc(U.trErr)}</p>` : ""}<button class="btn ghost sm" data-act="trResumo" data-m="${esc(m)}" data-a="${esc(a)}">${I("spark")} Gerar resumo</button>` : `<p class="small mute">Entre com sua conta Google para gerar o resumo com IA.</p><button class="btn ghost sm" style="margin-top:8px" data-act="trMarcar" data-m="${esc(m)}" data-a="${esc(a)}" data-k="r">Marcar como feito</button>`)}
   ${etapa(3, "q", "Questões", q.total ? `${q.meta} questões do ENEM deste assunto` : "Ainda não há questões deste assunto no banco", q.total ? `<div class="row between"><span><b class="num" style="font-size:22px">${Math.min(q.feitas, q.meta)}/${q.meta}</b> <span class="small mute">feitas${q.feitas ? ` · ${pct(q.ac, q.feitas)}% de acerto` : ""}</span></span><button class="btn sm" data-act="treinarAss" data-m="${esc(m)}" data-a="${esc(a)}">${I("play")} ${q.feitas ? "Continuar" : "Começar"}</button></div><span class="bar" style="margin-top:10px;display:block"><i style="width:${pct(Math.min(q.feitas, q.meta), q.meta)}%"></i></span>` : `<p class="small mute">Essa etapa conta como feita.</p>`)}
@@ -5225,14 +5268,14 @@ function qBlocos() {
 }
 function blocoPlayer() {
   const b = U.blk, r = S.blk[b.key] || {};
-  const head = (txt) => `<div class="row between" style="margin-bottom:12px"><button class="btn ghost sm" data-act="blkSair">‹ ${b.modo === "erros" ? "Caderno de erros" : "Blocos"}</button><b>${b.modo === "erros" ? "Refazer erros" : `Bloco ${b.n + 1} · ${AREAS[b.area].curta}`}</b>${txt || ""}</div>`;
+  const head = (txt) => `<div class="row between" style="margin-bottom:12px"><button class="btn ghost sm" data-act="blkSair">‹ ${b.modo === "erros" ? "Caderno de erros" : b.modo === "resumo" ? "Voltar ao resumo" : "Blocos"}</button><b>${b.modo === "erros" ? "Refazer erros" : b.modo === "resumo" ? "Questão do resumo" : `Bloco ${b.n + 1} · ${AREAS[b.area].curta}`}</b>${txt || ""}</div>`;
   if (b.i >= b.ids.length) {
     const n = b.ids.length, ac = b.ids.filter(id => r[id] === 1).length, fe = b.ids.filter(id => id in r).length, R0 = 54, C = 2 * Math.PI * R0, fa = fe ? ac / fe : 0;
-    return `${head()}<section class="card" style="max-width:720px;margin:0 auto;text-align:center"><h2>${b.modo === "erros" ? "Erros revisados" : "Bloco concluído"}</h2><p class="mute" style="margin:6px 0 14px">${ac} acertos de ${fe} ${fe === 1 ? "respondida" : "respondidas"}</p>
+    return `${head()}<section class="card" style="max-width:720px;margin:0 auto;text-align:center"><h2>${b.modo === "erros" ? "Erros revisados" : b.modo === "resumo" ? (ac ? "Acertou!" : fe ? "Dessa vez não foi" : "Questão pulada") : "Bloco concluído"}</h2><p class="mute" style="margin:6px 0 14px">${ac} acertos de ${fe} ${fe === 1 ? "respondida" : "respondidas"}</p>
       <svg viewBox="0 0 140 140" style="width:170px;height:170px"><circle cx="70" cy="70" r="${R0}" fill="none" stroke="var(--soft2)" stroke-width="16"/><g transform="rotate(-90 70 70)">${fa > 0 ? `<circle cx="70" cy="70" r="${R0}" fill="none" stroke="var(--green)" stroke-width="16" stroke-dasharray="${(C * fa).toFixed(2)} ${C.toFixed(2)}"/>` : ""}${fa < 1 && fe ? `<circle cx="70" cy="70" r="${R0}" fill="none" stroke="var(--red)" stroke-width="16" stroke-dasharray="${(C * (1 - fa)).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-C * fa).toFixed(2)}"/>` : ""}</g><text x="70" y="78" text-anchor="middle" style="font:800 28px var(--body);fill:var(--ink)">${pct(ac, fe)}%</text></svg>
       <div style="margin:10px 0 16px">${bolinhas(b.ids, r)}</div>
       ${fe < n ? `<p class="small mute" style="margin-bottom:12px">Você pulou ${n - fe} ${n - fe === 1 ? "questão" : "questões"}. Dá pra voltar nelas refazendo o bloco.</p>` : ""}
-      <div class="row" style="justify-content:center"><button class="btn ghost" data-act="blkRefazer">${I("redo")} Refazer pendentes</button>${!b.modo && b.n + 1 < blocosDe(b.area, b.tam).length ? `<button class="btn" data-act="blkAbrir" data-i="${b.n + 1}">Próximo bloco</button>` : ""}</div></section>`;
+      <div class="row" style="justify-content:center">${b.modo === "resumo" ? `<button class="btn" data-act="blkSair">Voltar ao resumo</button>` : `<button class="btn ghost" data-act="blkRefazer">${I("redo")} Refazer pendentes</button>`}${!b.modo && b.n + 1 < blocosDe(b.area, b.tam).length ? `<button class="btn" data-act="blkAbrir" data-i="${b.n + 1}">Próximo bloco</button>` : ""}</div></section>`;
   }
   const q = qById(b.ids[b.i]);
   if (U.qi !== q.id) { U.qi = q.id; U.qsel = null; U.qdone = false; U.qcdf = null; }
@@ -5274,7 +5317,7 @@ function discDetalhe(m) {
     }).join("")}</div></section>
   <aside class="stack">
     <section class="card"><h3 style="margin-bottom:10px">Aulas recomendadas</h3><div class="vlist">${ASSUNTOS[m].flatMap(s => videosDe(s, m).cur).filter((v, i, arr) => arr.findIndex(x => x.k === v.k) === i).slice(0, 8).map(vRow).join("") || `<p class="small mute">O Pedro Assaad ainda não tem aula gratuita específica dessa matéria. O botão “Aula” de cada assunto busca no canal dele.</p>`}</div></section>
-    ${mats.length ? `<section class="card"><h3 style="margin-bottom:10px">Resumos</h3><div class="stack">${mats.map(x => `<a class="row" href="#materiais" data-act="matIr" data-q="${esc(x.t)}" style="text-decoration:none;color:inherit;gap:10px"><span class="sicon" style="width:36px;height:36px;font-size:18px;background:var(--soft2)">${I("book")}</span><span style="flex:1"><b style="font-size:14.5px">${esc(x.t)}</b></span></a>`).join("")}</div></section>` : ""}
+    ${rsAside(m)}
   </aside></div>`;
 }
 
@@ -5675,7 +5718,7 @@ const ACT = {
   menuFechar: () => { $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); },
   vid: b => { const k = b.dataset.k; if (!S.vistos[k]) { S.vistos[k] = hoje(); ganhar(10, "Vídeo assistido"); setTimeout(render, 300); } },
   treinarAss: b => { const m = b.dataset.m, a = b.dataset.a; U.qtab = "resolver"; U.qf = { area: areaDe(m), mat: m, ass: a, fonte: "", st: "novas" }; U.qi = null; U.qdone = false; U.qsel = null; U.chat = null; if (location.hash !== "#questoes") location.hash = "questoes"; else render(); window.scrollTo(0, 0); },
-  trAbrir: b => { U.trilha = b.dataset.m + "|" + b.dataset.a; U.disc = b.dataset.m; U.trErr = ""; if (location.hash !== "#disciplinas") location.hash = "disciplinas"; else render(); window.scrollTo(0, 0); const k = U.trilha; if (IA && !RES.data[k]) trResumo(b.dataset.m, b.dataset.a); },
+  trAbrir: b => { U.trilha = b.dataset.m + "|" + b.dataset.a; U.disc = b.dataset.m; U.trErr = ""; if (location.hash !== "#disciplinas") location.hash = "disciplinas"; else render(); window.scrollTo(0, 0); const k = U.trilha; if (IA && !RES.data[k] && !rsDe(b.dataset.m, b.dataset.a) && RS) trResumo(b.dataset.m, b.dataset.a); },
   trMarcar: b => { const m = b.dataset.m, a = b.dataset.a; (S.trilha[trKey(m, a)] ||= {})[b.dataset.k] = hoje(); save(); trChecar(m, a); render(); },
   trResumo: b => trResumo(b.dataset.m, b.dataset.a),
   trFlash: b => trFlash(b.dataset.m, b.dataset.a),
@@ -6314,7 +6357,7 @@ function ckTopico(m, t, fi, ti) {
       <p><b style="color:${esc(m.cor)}">${esc(L[0])}</b> ${esc(t.c)}</p>
       <p style="margin-top:6px"><b style="color:${esc(m.cor)}">${esc(L[1])}</b></p><ul style="margin:4px 0 8px;padding-left:18px">${t.p.map(x => `<li style="margin:2px 0">${esc(x)}</li>`).join("")}</ul>
       <div class="grid g2" style="gap:8px"><p class="small" style="background:#F0FDF4;border-radius:10px;padding:8px 10px;margin:0"><b style="color:#15803D">${esc(L[2])}</b> ${esc(t.h)}</p><p class="small" style="background:#FFF7ED;border-radius:10px;padding:8px 10px;margin:0"><b style="color:#C2410C">${esc(L[3])}</b> ${esc(t.e)}</p></div>
-      <div class="row" style="margin-top:10px">${ass ? `<button class="btn sm" data-act="treinarAss" data-m="${esc(mat)}" data-a="${esc(ass)}">${I("target")} Treinar questões</button>` : ""}${(() => { const vv = videosDe(ass || t.t, mat), a0 = vv.cur[0] || vv.busca; return `<a class="btn ghost sm" href="${esc(a0.u)}" target="_blank" rel="noopener" data-act="vid" data-k="${esc(a0.k)}">${I("play")} ${vv.cur[0] ? "Assistir aula" : "Buscar aula"}</a>`; })()}</div></div>` : ""}
+      <div class="row" style="margin-top:10px">${(() => { const x = RS_CK[k]; return x ? rsBtn(x.split("|")[0], x.split("|")[1], "Resumo completo", "") : ""; })()}${(() => { const x = RS_CK[k] ? RS_CK[k].split("|") : ass ? [mat, ass] : null; return x ? `<button class="btn ${RS_CK[k] ? "ghost " : ""}sm" data-act="treinarAss" data-m="${esc(x[0])}" data-a="${esc(x[1])}">${I("target")} Treinar questões</button>` : ""; })()}${(() => { const vv = videosDe(ass || t.t, mat), a0 = vv.cur[0] || vv.busca; return `<a class="btn ghost sm" href="${esc(a0.u)}" target="_blank" rel="noopener" data-act="vid" data-k="${esc(a0.k)}">${I("play")} ${vv.cur[0] ? "Assistir aula" : "Buscar aula"}</a>`; })()}</div></div>` : ""}
   </div>`;
 }
 function ckQuiz(m, qs, base, xp, titulo, desc, cor) {
@@ -8702,7 +8745,7 @@ function vAssaad() {
   const capHTML = c => {
     const feitas = (v[c.tag] || []).length, vou = (hkP()[c.tag] || []).length, n = c.aulas.length, aberto = U.hkOpen === c.tag || (q && caps.length <= 6), md = hkMediaCap(c);
     const lista = aberto ? `<ol class="hk-aulas">${c.aulas.filter(a => !q || sem(c.cap + " " + c.tag).includes(q) || sem(a[1]).includes(q)).map(a => hkAulaHTML(c, a, noCr)).join("")}</ol>
-      <div class="row" style="gap:6px;margin-top:8px"><button class="btn ghost sm" data-act="hkCopiar" data-t="${esc(c.tag)}">Copiar ${esc(c.tag)}</button><button class="btn ghost sm" data-act="hkTodas" data-t="${esc(c.tag)}">${feitas === n ? "Desmarcar todas" : "Estudei todas"}</button>${c.ass ? `<button class="btn ghost sm" data-act="treinarAss" data-m="${esc(c.mat)}" data-a="${esc(c.ass)}">Questões</button>` : ""}</div>` : "";
+      <div class="row" style="gap:6px;margin-top:8px"><button class="btn ghost sm" data-act="hkCopiar" data-t="${esc(c.tag)}">Copiar ${esc(c.tag)}</button><button class="btn ghost sm" data-act="hkTodas" data-t="${esc(c.tag)}">${feitas === n ? "Desmarcar todas" : "Estudei todas"}</button>${c.ass ? rsBtn(c.mat, c.ass, "Resumo") : ""}${c.ass ? `<button class="btn ghost sm" data-act="treinarAss" data-m="${esc(c.mat)}" data-a="${esc(c.ass)}">Questões</button>` : ""}</div>` : "";
     return `<div class="hk-cap ${aberto ? "open" : ""}"><button class="hk-h" data-act="hkAbrir" data-t="${esc(c.tag)}" aria-expanded="${aberto}"><span class="hk-tag">${esc(c.tag)}</span><span class="hk-t"><b>${esc(c.cap)}</b><span class="small mute">${n} ${n > 1 ? "aulas" : "aula"}${vou ? ` · ${vou} pra estudar` : ""}${md != null ? ` · nota média ${String(md).replace(".", ",")}` : ""}${c.pdf ? ` · ${c.pdf} PDF` : ""}</span>${hkSelo(c) ? `<span class="hk-sl">${hkSelo(c)}</span>` : ""}</span><span class="hk-pr num">${feitas}/${n}</span></button>
       <span class="hk-bar"><i style="width:${pct(feitas, n)}%"></i></span>${lista}</div>`;
   };
@@ -9500,7 +9543,7 @@ function hjCorpo(b, di, bi) {
       return `<li><button class="hj-aula ${vis ? "ok" : ""}" data-act="hkNota" data-t="${esc(hk.tag)}" data-n="${a[0]}"><span class="hk-n">${a[0]}</span><span class="hj-at">${esc(a[1])}</span>${nt && typeof nt.n === "number" ? `<span class="hj-nt num">${String(nt.n).replace(".", ",")}</span>` : `<span class="hj-nt vazio">nota</span>`}</button></li>`; }).join("");
     return `<p class="small mute">No canal do Assaad no Telegram, pesquise <b>${esc(hk.tag)}</b>${hk.faixa ? ` (${esc(hk.faixa)})` : ""}. Toque numa aula pra dar nota e anotar.</p>
       <ol class="hj-aulas">${aulas}</ol>
-      <div class="hj-acts"><button class="btn ghost sm" data-act="hkCopiar" data-t="${esc(hk.tag)}">Copiar ${esc(hk.tag)}</button>${pas.length > 1 ? `<span class="small mute">${pas.slice(1).map(esc).join(" · ")}</span>` : ""}</div>`;
+      <div class="hj-acts"><button class="btn ghost sm" data-act="hkCopiar" data-t="${esc(hk.tag)}">Copiar ${esc(hk.tag)}</button>${(() => { const c = hkCap(hk.tag); return c && c.ass ? rsBtn(c.mat, c.ass, "Resumo do assunto") : ""; })()}${pas.length > 1 ? `<span class="small mute">${pas.slice(1).map(esc).join(" · ")}</span>` : ""}</div>`;
   }
   const qbtn = b.ass ? `<button class="btn sm" data-act="treinarAss" data-m="${esc(b.mat)}" data-a="${esc(b.ass)}">${I("play")} Fazer as questões</button>` : `<a class="btn sm" href="#questoes" data-act="qtab" data-k="treino">${I("play")} Treinar questões</a>`;
   if (b.tipo === "rev") {
@@ -9508,9 +9551,9 @@ function hjCorpo(b, di, bi) {
     const notas = c ? c.aulas.map(a => ({ a, nt: hkN()[tag + "|" + a[0]] })).filter(x => x.nt && x.nt.t).slice(0, 4) : [];
     return `${pas.length ? `<p class="small mute">${pas.map(esc).join(" → ")}</p>` : ""}
       ${notas.length ? `<div class="hj-notas"><span class="small mute">Suas anotações</span>${notas.map(x => `<p><b class="num">${x.a[0]}</b> ${esc(x.nt.t.slice(0, 220))}${x.nt.t.length > 220 ? "…" : ""}</p>`).join("")}</div>` : tag ? `<p class="small mute">Você ainda não anotou nada nesse capítulo. Dá pra anotar em Aulas do Assaad.</p>` : ""}
-      <div class="hj-acts">${qbtn}</div>`;
+      <div class="hj-acts">${qbtn}${rsBtn(b.mat, b.ass, "Reler o resumo")}</div>`;
   }
-  if (b.tipo === "est") return `${pas.length ? `<p class="small mute">${pas.map(esc).join(" → ")}</p>` : ""}<div class="hj-acts">${qbtn}${!hk && b.ass ? `<button class="btn ghost sm" data-act="trAbrir" data-m="${esc(b.mat)}" data-a="${esc(b.ass)}">Trilha do assunto</button>` : ""}</div>`;
+  if (b.tipo === "est") return `${pas.length ? `<p class="small mute">${pas.map(esc).join(" → ")}</p>` : ""}<div class="hj-acts">${qbtn}${rsBtn(b.mat, b.ass)}${!hk && b.ass ? `<button class="btn ghost sm" data-act="trAbrir" data-m="${esc(b.mat)}" data-a="${esc(b.ass)}">Trilha do assunto</button>` : ""}</div>`;
   const ir = { red: ["redacao", "Abrir a Oficina de Redação"], sim: ["simulado", "Abrir os simulados"], flash: ["flashcards", "Abrir os flashcards"] }[b.tipo] || ["questoes", "Abrir"];
   return `${pas.length ? `<p class="small mute">${pas.map(esc).join(" → ")}</p>` : ""}<div class="hj-acts"><a class="btn sm" href="#${ir[0]}">${I("play")} ${ir[1]}</a></div>`;
 }
@@ -10039,6 +10082,93 @@ document.head.insertAdjacentHTML("beforeend", `<style id="e10css">
 .e10-tg{gap:8px;align-items:flex-start}.e10-tg input{margin-top:3px}
 </style>`);
 /* ===== FIM ENTREGA 10 ===== */
+
+/* ================= RESUMOS COMPLETOS POR ASSUNTO (densos.json, escritos à mão, guardados no aparelho) ================= */
+var RS = null, RS_CK = {}, RS_P = null, RS_ERR = 0, rsQT = null;
+function rsCarregar() {
+  return RS_P || (RS_P = fetch("densos.json").then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+    if (!d || !Array.isArray(d.r)) throw 0;
+    RS_CK = d.ck || {}; RS = new Map(); d.r.forEach(x => { if (x && x.m && x.a) RS.set(x.m + "|" + x.a, x); }); RS_ERR = 0; return RS;
+  }).catch(e => { RS_P = null; RS_ERR = 1; throw e; }));
+}
+setTimeout(() => rsCarregar().then(() => { if (["resumos", "materiais", "disciplinas", "checklist", "assaad", "hoje"].includes(rota())) render(); }).catch(() => {}), 300);
+function rsDe(m, a) { return RS && RS.get(m + "|" + a); }
+function rsMin(r) { let w = (r.i || "").split(/\s+/).length + (r.cc || "").split(/\s+/).length; for (const s of r.s) for (const p of s.p) w += String(typeof p === "string" ? p : p.f).split(/\s+/).length; for (const x of [].concat(r.mc || [], r.pg || [], r.pd || [])) w += x.split(/\s+/).length; return Math.max(2, Math.round(w / 180)); }
+function rsTxt(t) { return esc(t).replace(/\^\(([^)]*)\)/g, "<sup>$1</sup>").replace(/\^([0-9A-Za-zα-ω−\-]+)/g, "<sup>$1</sup>"); }
+function rsLido(m, a) { return !!((S.trilha || {})[trKey(m, a)] || {}).r; }
+function rsBtn(m, a, rot, cls) { return m && a && (rsDe(m, a) || (!RS && (ASSUNTOS[m] || []).includes(a))) ? `<button class="btn ${cls || "ghost"} sm" data-act="rsAbrir" data-m="${esc(m)}" data-a="${esc(a)}">${I("book")} ${rot || "Resumo"}</button>` : ""; }
+function rsQLabel(q) { return q ? `ENEM ${esc(q.ano)}${q.n ? " · questão " + esc(q.n) : ""}` : ""; }
+function rsQPrev(q) { const t = String((String(q.txt || "").trim().length > 40 ? q.txt : q.cmd || q.txt || "")).replace(/\s+/g, " ").trim(); return t.length > 190 ? t.slice(0, 185).replace(/\s\S*$/, "") + "…" : t; }
+
+function vResumos() {
+  if (U.rsK) { const [m, a] = U.rsK.split("|"); if (RS && rsDe(m, a)) return rsDetalhe(m, a); if (RS) U.rsK = ""; }
+  const head = `<div class="top"><div><h1>Resumos</h1><p>Um resumo completo de cada assunto, do jeito que ele cai no ENEM: o essencial, as fórmulas, os macetes, as pegadinhas e questões reais das provas. Fica guardado no aparelho e abre sem internet.</p></div></div>`;
+  if (!RS) { rsCarregar().then(render).catch(() => render()); return head + (RS_ERR ? `<p class="err">Não consegui abrir os resumos agora.</p><button class="btn" data-act="rsTentar">Tentar de novo</button>` : `<p class="small mute"><span class="spin"></span> Abrindo os resumos...</p>`); }
+  const q = sem(U.rsQ || ""), ar = U.rsA || "", I0 = incid();
+  const todos = Object.keys(ASSUNTOS).flatMap(m => ASSUNTOS[m].map(a => rsDe(m, a)).filter(Boolean));
+  const casa = r => { if (ar && areaDe(r.m) !== ar) return false; if (!q) return true; return (r._q || (r._q = sem([r.a, r.m, r.i, r.cc].concat(r.s.flatMap(s => [s.t].concat(s.p.map(p => typeof p === "string" ? p : p.f))), r.mc || [], r.pg || [], r.pd || []).join(" ")))).includes(q); };
+  const lista = todos.filter(casa), lidos = todos.filter(r => rsLido(r.m, r.a)).length;
+  const linha = r => { const n = I0 ? (I0.a[r.m + "|" + r.a] || 0) : 0, li = rsLido(r.m, r.a);
+    return `<button class="rs-row ${li ? "ok" : ""}" data-act="rsAbrir" data-m="${esc(r.m)}" data-a="${esc(r.a)}"><span class="rs-ck">${li ? I("check") : ""}</span><span class="rs-rt"><b>${esc(r.a)}</b>${incChip(r.m, r.a)}<span class="small mute">${q ? esc(r.m) + " · " : ""}${rsMin(r)} min de leitura${n ? ` · ${fmt(n)} ${n === 1 ? "questão" : "questões"} nas provas` : ""}</span></span><span class="rs-go">›</span></button>`; };
+  const top = !q && I0 ? todos.filter(r => (!ar || areaDe(r.m) === ar) && I0.rank[r.m + "|" + r.a] != null && I0.rank[r.m + "|" + r.a] < 15).sort((x, y) => I0.rank[x.m + "|" + x.a] - I0.rank[y.m + "|" + y.a]) : [];
+  const mats = Object.keys(ASSUNTOS).filter(m => lista.some(r => r.m === m));
+  return `${head}
+  <div class="rs-fil"><input type="text" enterkeyhint="search" data-in="rsQ" value="${esc(U.rsQ || "")}" placeholder="Buscar assunto ou palavra (ex.: mitose, juros, Vargas)" aria-label="Buscar nos resumos">
+    <div class="seg"><button data-act="rsArea" data-k="" aria-pressed="${!ar}">Tudo</button>${Object.keys(AREAS).map(a => `<button data-act="rsArea" data-k="${a}" aria-pressed="${ar === a}">${AREAS[a].curta}</button>`).join("")}</div></div>
+  <p class="small mute" style="margin:0 0 14px">${lidos} de ${todos.length} resumos lidos. Marque “Li o resumo” no fim de cada um: conta como a etapa 2 da trilha do assunto.</p>
+  ${top.length ? `<section class="card rs-sec"><div class="sec-h"><h2>Comece pelos que mais caem</h2><span class="small mute">Os assuntos com mais questões nas provas oficiais</span></div><div class="rs-list">${top.map(linha).join("")}</div></section>` : ""}
+  ${mats.length ? mats.map(m => { const rs = lista.filter(r => r.m === m); return `<section class="card rs-sec"><div class="sec-h"><h2><span class="emo">${emo(m)}</span> ${esc(m)}</h2><span class="small mute">${rs.filter(r => rsLido(r.m, r.a)).length}/${rs.length} lidos</span></div><div class="rs-list">${rs.map(linha).join("")}</div></section>`; }).join("") : `<div class="empty">Nada encontrado para “${esc(U.rsQ)}”.</div>`}`;
+}
+
+function rsDetalhe(m, a) {
+  const r = rsDe(m, a), e = AREAS[areaDe(m)], I0 = incid(), n = I0 ? (I0.a[m + "|" + a] || 0) : 0, li = rsLido(m, a);
+  const ordem = Object.keys(ASSUNTOS).flatMap(mm => ASSUNTOS[mm].map(aa => mm + "|" + aa)).filter(k => RS.has(k)), ix = ordem.indexOf(m + "|" + a);
+  const prox = ordem[ix + 1] && ordem[ix + 1].split("|")[0] === m ? ordem[ix + 1].split("|") : null;
+  const ponto = p => typeof p === "string" ? `<li>${rsTxt(p)}</li>` : `<li class="rs-fl"><span class="rs-f">${rsTxt(p.f)}</span></li>`;
+  if (!HK) hkCarregar().then(render).catch(() => {});
+  const caps = (HK ? (r.au || []).map(t => hkCap(t)).filter(Boolean) : []);
+  const exs = (r.ex || []).map(x => ({ ...x, q: qById(x.id) })).filter(x => x.q);
+  return `<article class="rs-doc" style="--c:${e.cor}">
+  <div class="crumbs"><a href="#resumos" data-act="rsVoltar">Resumos</a><span>›</span><a href="#resumos" data-act="rsVoltar" data-k="${esc(m)}">${esc(m)}</a><span>›</span><b>${esc(a)}</b></div>
+  <section class="card rs-cab"><div class="row" style="gap:14px;flex-wrap:nowrap"><span class="sicon emo" style="width:56px;height:56px;font-size:30px;border-radius:16px;background:${tint(e.cor)}">${emo(m)}</span>
+    <div style="min-width:0"><span class="small mute">${esc(m)}</span><h1>${esc(a)}</h1>
+    <div class="row" style="margin-top:8px;gap:6px">${incChip(m, a).replace("margin-left:6px", "margin-left:0")}<span class="chip">${rsMin(r)} min de leitura</span>${n ? `<span class="chip">${fmt(n)} ${n === 1 ? "questão" : "questões"} nas provas de ${I0.anos} anos</span>` : ""}${li ? `<span class="chip" style="background:var(--greenS);color:var(--green)">${I("check")} Lido</span>` : ""}</div></div></div>
+    <p class="rs-int">${rsTxt(r.i)}</p></section>
+  ${r.s.map((s, i) => `<section class="card rs-s"><h2><span class="rs-n num">${i + 1}</span>${esc(s.t)}</h2><ul>${s.p.map(ponto).join("")}</ul></section>`).join("")}
+  <div class="grid g2 rs-mp">
+    ${r.mc && r.mc.length ? `<section class="card rs-mc"><h2>Macetes</h2><ul>${r.mc.map(x => `<li>${rsTxt(x)}</li>`).join("")}</ul></section>` : ""}
+    ${r.pg && r.pg.length ? `<section class="card rs-pg"><h2>Pegadinhas</h2><ul>${r.pg.map(x => `<li>${rsTxt(x)}</li>`).join("")}</ul></section>` : ""}
+  </div>
+  <section class="card rs-cc"><h2>Como cai no ENEM</h2><p>${rsTxt(r.cc)}</p>${r.pd && r.pd.length ? `<p class="rs-sub">O que costuma aparecer</p><ul>${r.pd.map(x => `<li>${rsTxt(x)}</li>`).join("")}</ul>` : ""}</section>
+  ${exs.length ? `<section class="card rs-ex"><h2>Questões reais das provas</h2><p class="small mute" style="margin:-4px 0 10px">Resolva primeiro. Depois abra o comentário.</p>${exs.map(x => `<div class="rs-q"><div class="row between" style="gap:8px"><b>${rsQLabel(x.q)}</b><button class="btn sm" data-act="rsQ" data-id="${esc(x.id)}" data-m="${esc(m)}" data-a="${esc(a)}">${I("play")} Resolver</button></div>
+      <p class="small rs-qp">${esc(rsQPrev(x.q))}</p><details><summary>Ver o comentário</summary><p>${rsTxt(x.r)}</p></details></div>`).join("")}</section>` : ""}
+  ${caps.length ? `<section class="card rs-au"><h2>Aulas do Assaad sobre isso</h2><div class="stack" style="gap:6px">${caps.map(c => `<button class="rs-cap" data-act="rsCap" data-t="${esc(c.tag)}"><span class="hk-tag">${esc(c.tag)}</span><span><b>${esc(c.cap)}</b><span class="small mute">${c.aulas.length} ${c.aulas.length > 1 ? "aulas" : "aula"}</span></span><span class="rs-go">›</span></button>`).join("")}</div></section>` : ""}
+  <section class="card rs-fim"><div class="row" style="gap:8px">${li ? `<span class="small" style="color:var(--green);font-weight:700">${I("check")} Lido em ${fmtD(((S.trilha || {})[trKey(m, a)] || {}).r)}</span>` : `<button class="btn green" data-act="rsLi" data-m="${esc(m)}" data-a="${esc(a)}">${I("check")} Li o resumo</button>`}
+    ${n ? `<button class="btn ghost" data-act="treinarAss" data-m="${esc(m)}" data-a="${esc(a)}">${I("target")} Treinar questões</button>` : ""}<button class="btn ghost" data-act="trAbrir" data-m="${esc(m)}" data-a="${esc(a)}">Trilha do assunto</button>
+    ${prox ? `<button class="btn ghost" data-act="rsAbrir" data-m="${esc(prox[0])}" data-a="${esc(prox[1])}">Próximo: ${esc(prox[1])} ›</button>` : ""}</div></section>
+  </article>`;
+}
+function rsAside(m) {
+  const as = (ASSUNTOS[m] || []).filter(a => !RS || rsDe(m, a)); if (!as.length) return "";
+  return `<section class="card"><div class="sec-h"><h3>Resumos completos</h3><span class="small mute">${as.filter(a => rsLido(m, a)).length}/${as.length} lidos</span></div><div class="rs-list">${as.map(a => `<button class="rs-row sm ${rsLido(m, a) ? "ok" : ""}" data-act="rsAbrir" data-m="${esc(m)}" data-a="${esc(a)}"><span class="rs-ck">${rsLido(m, a) ? I("check") : ""}</span><span class="rs-rt"><b>${esc(a)}</b></span><span class="rs-go">›</span></button>`).join("")}</div></section>`;
+}
+VIEWS.resumos = vResumos; VIEWS.materiais = vResumos; ROTAS.push(["resumos"]);
+{ const i = NAV.findIndex(x => x[0] === "materiais"); if (i >= 0) NAV[i] = ["resumos", "Resumos", "book"]; else if (!NAV.some(x => x[0] === "resumos")) NAV.push(["resumos", "Resumos", "book"]); }
+ACT.rsAbrir = b => { U.rsK = b.dataset.m + "|" + b.dataset.a; if (location.hash !== "#resumos") location.hash = "resumos"; else render(); window.scrollTo(0, 0); };
+ACT.rsVoltar = b => { U.rsK = ""; if (b.dataset.k) { U.rsQ = ""; U.rsA = areaDe(b.dataset.k); } if (location.hash !== "#resumos") location.hash = "resumos"; else render(); window.scrollTo(0, 0); };
+ACT.rsArea = b => { U.rsA = b.dataset.k; render(); };
+ACT.rsTentar = () => { RS_ERR = 0; render(); };
+ACT.rsLi = b => { const m = b.dataset.m, a = b.dataset.a; (S.trilha[trKey(m, a)] ||= {}).r = hoje(); save(); trChecar(m, a); render(); };
+ACT.rsQ = b => { const id = b.dataset.id, q = qById(id); if (!q) return; U.rsVolta = b.dataset.m + "|" + b.dataset.a; U.qtab = "blocos"; U.blk = { key: "res-" + id, ids: [id], i: 0, n: 0, area: q.area, tam: 1, modo: "resumo" }; U.qi = null; U.qsel = null; U.qdone = false; U.qcdf = null; U.chat = null; if (location.hash !== "#questoes") location.hash = "questoes"; else render(); window.scrollTo(0, 0); };
+ACT.rsCap = b => { const c = hkCap(b.dataset.t); if (!c) return; U.hkC = c.ciclo; U.hkA = ""; U.hkQ = ""; U.hkOpen = c.tag; location.hash = "assaad"; window.scrollTo(0, 0); };
+{ const sair = ACT.blkSair; ACT.blkSair = b => { const v = U.blk && U.blk.modo === "resumo" && U.rsVolta; sair(b); if (v) { U.rsK = v; location.hash = "resumos"; } }; }
+document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href="#resumos"]:not([data-act])'); if (a) U.rsK = ""; }, true);
+document.addEventListener("input", e => {
+  const el = e.target.closest('[data-in="rsQ"]'); if (!el) return;
+  U.rsQ = el.value.slice(0, 60); clearTimeout(rsQT);
+  rsQT = setTimeout(() => { const pos = el.selectionStart; render(); const n = document.querySelector('[data-in="rsQ"]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch {} } }, 220);
+});
+
 
 try { if (S.crono && S.crono.inicio !== segunda(hoje())) { planVirada(); arquivarSemana(); if (S.plan) planSemana(); else gerarSemana(); save(); } } catch (e) { console.error(e); reportarErro(e, "virada"); }
 try { conquistasCheck(); } catch (e) { console.error(e); }
