@@ -20,7 +20,7 @@ const firebaseConfig = {
    A chave secreta fica só no console do Firebase, nunca aqui. */
 const RECAPTCHA_SITE = "6Le-9lEuAAAAALcE4yEKASs3ZdD2bOsqBFpnx-JH";
 /* Chave do reCAPTCHA no Google Cloud (Fraud Defense). Quando preenchida, ela é usada no lugar da v3 clássica. */
-const RECAPTCHA_ENT = "";
+const RECAPTCHA_ENT = "6Le-9lEuAAAAALcE4yEKASs3ZdD2bOsqBFpnx-JH";
 /* Limite de pedidos à IA por aluno por dia. Precisa bater com o número das regras do Firestore (coleção uso). */
 const LIMITE_IA_DIA = 150;
 
