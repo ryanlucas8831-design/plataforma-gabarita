@@ -5960,31 +5960,34 @@ function hoeRow(a) {
 function hoeMarcar(k) { if (!String(k).startsWith("hoe:")) return; const a = hoeLista().find(x => "hoe:" + x.id === k); if (a && !a.visto) { a.visto = hoje(); save(); } }
 
 /* ---------- O que mais cai ---------- */
+/* 🔥 por matéria: em cada matéria, os assuntos mais cobrados que, somados, dão pelo menos 40% das questões dela (no máximo 4) */
+const FOGO_PARTE = .4, FOGO_MAX = 4;
 let INC = null, INCK = "";
 function incid() {
   if (!ENEM_OK || !ENEM.length) return null;
   if (INC && INCK === ENEM.length + (S.lingua || "")) return INC;
-  const a = {}, anos = new Set(), mx = {};
+  const a = {}, anos = new Set(), mx = {}, tot = {}, porM = {};
   for (const q of ENEM) { if (q.mat === LINGUA_OUTRA()) continue; const k = q.mat + "|" + q.assunto; a[k] = (a[k] || 0) + 1; anos.add(q.ano); }
-  for (const k in a) { const m = k.split("|")[0]; mx[m] = Math.max(mx[m] || 0, a[k]); }
+  for (const k in a) { const m = k.split("|")[0]; mx[m] = Math.max(mx[m] || 0, a[k]); tot[m] = (tot[m] || 0) + a[k]; }
   const top = Object.entries(a).sort((x, y) => y[1] - x[1]);
-  INC = { a, mx, anos: anos.size || 1, top, rank: Object.fromEntries(top.map(([k], i) => [k, i])) }; INCK = ENEM.length + (S.lingua || "");
+  for (const [k, n] of top) { const [m, s] = k.split("|"); (porM[m] || (porM[m] = [])).push([s, n]); }
+  const fogo = new Set();
+  for (const m in porM) { let c = 0; for (let i = 0; i < porM[m].length && i < FOGO_MAX && c < FOGO_PARTE * tot[m]; i++) { fogo.add(m + "|" + porM[m][i][0]); c += porM[m][i][1]; } }
+  INC = { a, mx, tot, porM, fogo, anos: anos.size || 1, top, rank: Object.fromEntries(top.map(([k], i) => [k, i])) }; INCK = ENEM.length + (S.lingua || "");
   return INC;
 }
 const incN = (m, s) => { const I0 = incid(); if (!I0) return .5; return (I0.a[m + "|" + s] || 0) / (I0.mx[m] || 1); };
+const incFogo = (m, s) => { const I0 = incid(); return !!(I0 && m && s && I0.fogo.has(m + "|" + s)); };
+const incParte = (m, s) => { const I0 = incid(); if (!I0 || !I0.tot[m]) return 0; return Math.round((I0.a[m + "|" + s] || 0) / I0.tot[m] * 100); };
 function incChip(m, s) {
-  const I0 = incid(); if (!I0) return "";
-  const n = I0.a[m + "|" + s] || 0, r = I0.rank[m + "|" + s];
-  if (!n) return "";
-  return r < 15 ? `<span class="chip" style="background:#FFF1E2;color:#B45309;margin-left:6px">🔥 cai muito</span>` : "";
+  return incFogo(m, s) ? `<span class="chip" style="background:#FFF1E2;color:#B45309;margin-left:6px">🔥 cai muito</span>` : "";
 }
 function incHTML() {
   const I0 = incid(); if (!I0) return "";
-  const top = I0.top.slice(0, U.incN || 12), mx = top[0] ? top[0][1] : 1;
-  return `<section class="card" style="margin-bottom:24px"><div class="sec-h"><h2>O que mais cai no ENEM</h2><span class="small mute">${fmt(ENEM.length)} questões de ${I0.anos} anos de prova</span></div>
-    <p class="small mute" style="margin-bottom:10px">Os assuntos com mais questões nas provas oficiais. O cronograma e o treino inteligente já dão prioridade pra eles.</p>
-    ${top.map(([k, n], i) => { const [m, s] = k.split("|"); return `<div class="arow" style="grid-template-columns:22px minmax(0,1.4fr) minmax(0,1fr) auto auto;gap:10px"><span class="small mute">${i + 1}</span><span><b style="font-size:14px">${esc(s)}</b><br><span class="small mute">${esc(m)} · ~${(n / I0.anos).toFixed(1).replace(".", ",")} por prova</span></span><span class="bar"><i style="width:${n / mx * 100}%;background:${AREAS[areaDe(m)].cor}"></i></span><span class="num">${n}</span><button class="btn ghost sm" data-act="treinarAss" data-m="${esc(m)}" data-a="${esc(s)}">Treinar</button></div>`; }).join("")}
-    ${I0.top.length > (U.incN || 12) ? `<div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost sm" data-act="incMais">Ver mais</button></div>` : ""}</section>`;
+  const mats = Object.keys(AREAS).flatMap(ar => MATERIAS[ar]).filter(m => I0.porM[m]);
+  return `<section class="card" style="margin-bottom:24px"><div class="sec-h"><h2>O que mais cai em cada matéria</h2><span class="small mute">${fmt(ENEM.length)} questões de ${I0.anos} anos de prova</span></div>
+    <p class="small mute" style="margin-bottom:10px">Os assuntos com 🔥 são os que, somados, dão quase metade das questões de cada matéria nas provas oficiais. A porcentagem é a parte das questões da matéria. Toque pra treinar.</p>
+    ${mats.map(m => { const fs = I0.porM[m].filter(([s]) => I0.fogo.has(m + "|" + s)); return `<div class="arow" style="grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0"><span><b style="font-size:14px"><span class="emo">${emo(m)}</span> ${esc(m)}</b> <span class="small mute">· ${fmt(I0.tot[m])} questões</span></span><span class="row" style="gap:6px;flex-wrap:wrap">${fs.map(([s, n]) => `<button class="chip" style="background:#FFF1E2;color:#B45309;border:0;cursor:pointer;font:600 13px var(--body);white-space:normal;text-align:left" data-act="treinarAss" data-m="${esc(m)}" data-a="${esc(s)}" title="${n} questões, ~${(n / I0.anos).toFixed(1).replace(".", ",")} por prova">🔥 ${esc(s)} · ${incParte(m, s)}%</button>`).join("")}</span></div>`; }).join("")}</section>`;
 }
 
 /* ---------- Nota estimada (TRI aproximada) + meta ---------- */
@@ -9854,7 +9857,7 @@ ACT.metaQ = b => { S.metas.q = Math.min(100, Math.max(5, (S.metas.q || 15) + +b.
 
 /* ---------- Hoje: contagem, 🔥 cai muito, revisar erros, domingo de redação, pouco tempo ---------- */
 function provaData() { return (S.plan && S.plan.cfg && S.plan.cfg.prova) || S.prova || (S.pcfg && S.pcfg.prova) || ""; }
-function hjIncTop(mat, ass) { const I0 = incid(); if (!I0 || !mat || !ass) return false; const r = I0.rank[mat + "|" + ass]; return r != null && r < 25; }
+function hjIncTop(mat, ass) { return incFogo(mat, ass); }
 { const hl0 = hjLinha; hjLinha = function (b) {
   const h = hl0.apply(this, arguments);
   if (b && b.tipo === "est" && !/cai muito/.test(h) && hjIncTop(b.mat, b.ass)) return h.replace(/(<span class="hj-tp">[^<]*)(<\/span>)/, `$1 · <span class="hj-fogo">🔥 cai muito</span>$2`);
@@ -10110,16 +10113,16 @@ function vResumos() {
   const todos = Object.keys(ASSUNTOS).flatMap(m => ASSUNTOS[m].map(a => rsDe(m, a)).filter(Boolean));
   const casa = r => { if (ar && areaDe(r.m) !== ar) return false; if (!q) return true; return (r._q || (r._q = sem([r.a, r.m, r.i, r.cc].concat(r.s.flatMap(s => [s.t].concat(s.p.map(p => typeof p === "string" ? p : p.f))), r.mc || [], r.pg || [], r.pd || []).join(" ")))).includes(q); };
   const lista = todos.filter(casa), lidos = todos.filter(r => rsLido(r.m, r.a)).length;
-  const linha = r => { const n = I0 ? (I0.a[r.m + "|" + r.a] || 0) : 0, li = rsLido(r.m, r.a);
-    return `<button class="rs-row ${li ? "ok" : ""}" data-act="rsAbrir" data-m="${esc(r.m)}" data-a="${esc(r.a)}"><span class="rs-ck">${li ? I("check") : ""}</span><span class="rs-rt"><b>${esc(r.a)}</b>${incChip(r.m, r.a)}<span class="small mute">${q ? esc(r.m) + " · " : ""}${rsMin(r)} min de leitura${n ? ` · ${fmt(n)} ${n === 1 ? "questão" : "questões"} nas provas` : ""}</span></span><span class="rs-go">›</span></button>`; };
-  const top = !q && I0 ? todos.filter(r => (!ar || areaDe(r.m) === ar) && I0.rank[r.m + "|" + r.a] != null && I0.rank[r.m + "|" + r.a] < 15).sort((x, y) => I0.rank[x.m + "|" + x.a] - I0.rank[y.m + "|" + y.a]) : [];
+  const linha = (r, comM) => { const n = I0 ? (I0.a[r.m + "|" + r.a] || 0) : 0, li = rsLido(r.m, r.a);
+    return `<button class="rs-row ${li ? "ok" : ""}" data-act="rsAbrir" data-m="${esc(r.m)}" data-a="${esc(r.a)}"><span class="rs-ck">${li ? I("check") : ""}</span><span class="rs-rt"><b>${esc(r.a)}</b>${incChip(r.m, r.a)}<span class="small mute">${q || comM ? esc(r.m) + " · " : ""}${rsMin(r)} min de leitura${n ? ` · ${fmt(n)} ${n === 1 ? "questão" : "questões"} nas provas` : ""}</span></span><span class="rs-go">›</span></button>`; };
+  const top = !q && I0 ? todos.filter(r => (!ar || areaDe(r.m) === ar) && incFogo(r.m, r.a)).sort((x, y) => (I0.a[y.m + "|" + y.a] || 0) / (I0.tot[y.m] || 1) - (I0.a[x.m + "|" + x.a] || 0) / (I0.tot[x.m] || 1)).filter((r, i, l) => ar || l.findIndex(z => z.m === r.m) === i).sort((x, y) => Object.keys(ASSUNTOS).indexOf(x.m) - Object.keys(ASSUNTOS).indexOf(y.m)) : [];
   const mats = Object.keys(ASSUNTOS).filter(m => lista.some(r => r.m === m));
   return `${head}
   <div class="rs-fil"><input type="text" enterkeyhint="search" data-in="rsQ" value="${esc(U.rsQ || "")}" placeholder="Buscar assunto ou palavra (ex.: mitose, juros, Vargas)" aria-label="Buscar nos resumos">
     <div class="seg"><button data-act="rsArea" data-k="" aria-pressed="${!ar}">Tudo</button>${Object.keys(AREAS).map(a => `<button data-act="rsArea" data-k="${a}" aria-pressed="${ar === a}">${AREAS[a].curta}</button>`).join("")}</div></div>
   <p class="small mute" style="margin:0 0 14px">${lidos} de ${todos.length} resumos lidos. Marque “Li o resumo” no fim de cada um: conta como a etapa 2 da trilha do assunto.</p>
-  ${top.length ? `<section class="card rs-sec"><div class="sec-h"><h2>Comece pelos que mais caem</h2><span class="small mute">Os assuntos com mais questões nas provas oficiais</span></div><div class="rs-list">${top.map(linha).join("")}</div></section>` : ""}
-  ${mats.length ? mats.map(m => { const rs = lista.filter(r => r.m === m); return `<section class="card rs-sec"><div class="sec-h"><h2><span class="emo">${emo(m)}</span> ${esc(m)}</h2><span class="small mute">${rs.filter(r => rsLido(r.m, r.a)).length}/${rs.length} lidos</span></div><div class="rs-list">${rs.map(linha).join("")}</div></section>`; }).join("") : `<div class="empty">Nada encontrado para “${esc(U.rsQ)}”.</div>`}`;
+  ${top.length ? `<section class="card rs-sec"><div class="sec-h"><h2>Comece pelos que mais caem</h2><span class="small mute">${ar ? "Os 🔥 de cada matéria desta área" : "O que mais cai em cada matéria"}</span></div><div class="rs-list">${top.map(r => linha(r, 1)).join("")}</div></section>` : ""}
+  ${mats.length ? mats.map(m => { const rs = lista.filter(r => r.m === m); return `<section class="card rs-sec"><div class="sec-h"><h2><span class="emo">${emo(m)}</span> ${esc(m)}</h2><span class="small mute">${rs.filter(r => rsLido(r.m, r.a)).length}/${rs.length} lidos</span></div><div class="rs-list">${rs.map(r => linha(r)).join("")}</div></section>`; }).join("") : `<div class="empty">Nada encontrado para “${esc(U.rsQ)}”.</div>`}`;
 }
 
 function rsDetalhe(m, a) {
