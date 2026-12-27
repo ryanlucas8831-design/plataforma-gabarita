@@ -3492,8 +3492,10 @@ const LINGUA_OUTRA = () => (S.lingua || "Inglês") === "Inglês" ? "Espanhol" : 
 const QALL = () => QUESTOES.concat(ENEM, QIA).filter(q => q.mat !== LINGUA_OUTRA());
 const qById = id => ENEM_MAP.get(id) || QUESTOES.find(q => q.id === id) || QIA.find(q => q.id === id);
 fetch("enem.json").then(r => r.ok ? r.json() : []).then(arr => {
-  ENEM = (Array.isArray(arr) ? arr : []).filter(q => q && q.id && Array.isArray(q.alts) && q.alts.length === 5);
-  ENEM.forEach(q => { q.exp = q.exp || ""; ENEM_MAP.set(q.id, q); });
+  const TODAS = (Array.isArray(arr) ? arr : []).filter(q => q && q.id && Array.isArray(q.alts) && q.alts.length === 5);
+  /* "ocu" = questão cujas alternativas são figuras: some dos treinos, mas continua aberta pelo id (histórico e caderno de erros) */
+  TODAS.forEach(q => { q.exp = q.exp || ""; ENEM_MAP.set(q.id, q); });
+  ENEM = TODAS.filter(q => !q.ocu);
   ENEM_OK = true; render();
 }).catch(() => { ENEM_OK = true; });
 let qiaT = null, NUVEMQ = null;
